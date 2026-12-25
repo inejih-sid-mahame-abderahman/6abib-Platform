@@ -4,8 +4,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>جميع الموارد | تمهيدي Temhidi</title>
-  <meta name="description" content="تصفح جميع الموارد التعليمية المتاحة على منصة تمهيدي.">
+  <title>جميع الموارد الطبية | 6abibi</title>
+  <meta name="description" content="تصفح جميع الموارد التعليمية الطبية المتاحة على منصة 6abibi.">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -14,11 +14,11 @@
 
   <style>
     :root {
-      --emerald-900: #063C2B;
-      --emerald-800: #0B6B4F;
-      --emerald-700: #0E8562;
-      --emerald-500: #2FA97C;
-      --emerald-100: #E4F5EC;
+      --emerald-900: #003D52;
+      --emerald-800: #006A85;
+      --emerald-700: #0085AD;
+      --emerald-500: #2FA0C4;
+      --emerald-100: #E4F5FC;
       --bg: #F6F4EE;
       --surface: #FFFFFF;
       --surface-2: #EFEDE4;
@@ -195,11 +195,11 @@
   <div class="wrap nav-inner">
     <a href="{% url 'home' %}" class="brand">
       <img class="brand-logo"
-           src="https://res.cloudinary.com/dobbzalqp/image/upload/v1794746301/btnhrwqkgkwvmdlprr13.jpg"
-           alt="Temhidi"/>
+           src="https://res.cloudinary.com/dobbzalqp/image/upload/v1798213448/srn6qqxcy9zto1biqmny.png"
+           alt="6abibi"/>
       <span>
-        <span class="brand-text-ar">تمهيدي</span>
-        <span class="brand-latin">TEMHIDI</span>
+        <span class="brand-text-ar">6abibi</span>
+        <span class="brand-latin">6ABIBI PLATFORM</span>
       </span>
     </a>
     <div style="display:flex; gap:10px; align-items:center;">
@@ -217,10 +217,10 @@
   <div class="wrap">
     <span class="eyebrow">
       <span class="material-symbols-outlined" style="font-size:16px;">folder_open</span>
-      كل الموارد
+      كل الموارد الطبية
     </span>
-    <h1>مكتبة الموارد الكاملة</h1>
-    <p>{{ total_resources }} مورد تعليمي متاح للتحميل</p>
+    <h1>مكتبة الموارد الطبية الكاملة</h1>
+    <p>{{ total_resources }} مورد تعليمي طبي متاح للتحميل</p>
   </div>
 </header>
 
@@ -263,15 +263,15 @@
     {% empty %}
       <div class="empty-state">
         <span class="material-symbols-outlined">folder_off</span>
-        <p style="margin-top:12px; font-size:18px; font-weight:600;">لا توجد موارد متاحة حالياً</p>
-        <p style="margin-top:6px;">عُد قريباً لمشاهدة الموارد الجديدة</p>
+        <p style="margin-top:12px; font-size:18px; font-weight:600;">لا توجد موارد طبية متاحة حالياً</p>
+        <p style="margin-top:6px;">عُد قريباً لمشاهدة الموارد الطبية الجديدة</p>
       </div>
     {% endfor %}
   </div>
 </main>
 
 <footer>
-  <div class="wrap">© 2026 تمهيدي — جميع الحقوق محفوظة</div>
+  <div class="wrap">© 2026 6abibi — جميع الحقوق محفوظة</div>
 </footer>
 
 </body>
