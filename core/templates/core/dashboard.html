@@ -1,7 +1,7 @@
 {% extends 'core/base.html' %}
 {% load static %}
 
-{% block title %}تمهيدي - لوحة التحكم{% endblock %}
+{% block title %}6abibi - لوحة التحكم{% endblock %}
 
 {% block content %}
 <div class="space-y-xl">
@@ -9,14 +9,14 @@
     <section class="flex flex-col sm:flex-row sm:items-center justify-between gap-md">
         <div>
             <h2 class="font-headline-lg text-headline-lg font-bold text-on-background mb-xs">مرحباً، {{ user.get_full_name|default:user.username }} 👋</h2>
-            <p class="font-body-lg text-body-lg text-secondary">جاهز لاختبار استعدادك اليوم؟</p>
+            <p class="font-body-lg text-body-lg text-secondary">جاهز لاختبار استعدادك الطبي اليوم؟</p>
         </div>
 
         <!-- ====== CREDIT BALANCE ====== -->
         <a href="{% url 'referral_dashboard' %}" class="inline-flex items-center gap-3 bg-amber-50 border border-amber-200 rounded-xl px-md py-sm hover:bg-amber-100 transition-colors shrink-0">
             <span class="material-symbols-outlined text-amber-600 text-2xl icon-fill">redeem</span>
             <div>
-                <p class="font-label-md text-label-md text-amber-600 text-xs">رصيد تمهيدي</p>
+                <p class="font-label-md text-label-md text-amber-600 text-xs">رصيد 6abibi</p>
                 <p class="font-numeral-md text-numeral-md text-amber-700 font-bold">{{ user.naje7_credit.balance|default:0|floatformat:2 }} MRU</p>
             </div>
         </a>
@@ -46,8 +46,8 @@
                         </span>
                     </div>
                     <p class="font-body-md text-body-md text-on-surface-variant text-sm mb-2">
-                        لا تفوّت العروض الجديدة والمواد! فعّل الإشعارات ليصلك كل شيء لحظة نزوله —
-                        <strong class="text-primary">العروض، المواد، نتائج الاختبارات</strong>.
+                        لا تفوّت العروض الجديدة والمواد الطبية! فعّل الإشعارات ليصلك كل شيء لحظة نزوله —
+                        <strong class="text-primary">العروض، المواد الطبية، نتائج الاختبارات</strong>.
                     </p>
                     <div class="flex items-center gap-3 text-xs text-on-surface-variant font-label-md flex-wrap">
                         <span class="flex items-center gap-1">
@@ -87,7 +87,7 @@
                 <span class="material-symbols-outlined text-amber-600 icon-fill">redeem</span>
             </div>
             <div>
-                <h3 class="font-headline-md text-headline-md text-amber-800 font-bold mb-1">🎁 اربح مادة مجانية!</h3>
+                <h3 class="font-headline-md text-headline-md text-amber-800 font-bold mb-1">🎁 اربح مادة طبية مجانية!</h3>
                 <p class="font-body-md text-body-md text-amber-700 text-sm">
                     ادعُ 3 أصدقاء وهم يدفعون، ستحصل على مادة مجانية. ابدأ الآن!
                 </p>
@@ -100,7 +100,7 @@
     </div>
 
     <!-- ============================================================ -->
-    <!-- STATS GRID (REDESIGNED — bigger cards, icon on top) -->
+    <!-- STATS GRID -->
     <!-- ============================================================ -->
     <section class="grid grid-cols-2 md:grid-cols-4 gap-md">
         <!-- Subjects card -->
@@ -160,9 +160,9 @@
     </section>
 
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-lg">
-        <!-- Left Column (Main Content) -->
+        <!-- Left Column -->
         <div class="lg:col-span-2 space-y-xl">
-            <!-- My Subjects (REDESIGNED) -->
+            <!-- My Subjects -->
             <section>
                 <div class="flex justify-between items-center mb-md">
                     <h3 class="font-headline-md text-headline-md font-bold text-on-surface">موادي</h3>
@@ -176,11 +176,11 @@
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-md">
                     {% for access in user_concours %}
                     <div class="group bg-surface rounded-2xl border border-outline-variant overflow-hidden hover:shadow-md hover:border-primary/40 transition-all flex flex-col">
-                        <!-- Gradient Header (redesigned) -->
+                        <!-- Gradient Header -->
                         <div class="relative h-24 bg-gradient-to-br from-primary/15 via-primary/8 to-transparent flex items-center justify-between px-md overflow-hidden">
                             <div class="absolute -top-6 -left-6 w-24 h-24 bg-primary/10 rounded-full blur-2xl pointer-events-none"></div>
                             <div class="relative w-14 h-14 rounded-2xl bg-primary text-on-primary flex items-center justify-center shadow-md group-hover:scale-110 transition-transform">
-                                <span class="material-symbols-outlined text-2xl icon-fill">school</span>
+                                <span class="material-symbols-outlined text-2xl icon-fill">medical_services</span>
                             </div>
                             <span class="relative {% if access.is_active %}bg-emerald-500 text-white{% else %}bg-slate-400 text-white{% endif %} text-xs font-bold px-3 py-1 rounded-full flex items-center gap-1">
                                 <span class="material-symbols-outlined" style="font-size:14px;">{% if access.is_active %}check_circle{% else %}pause_circle{% endif %}</span>
@@ -224,16 +224,16 @@
                     <p class="font-body-md text-body-md text-secondary mb-3">ليس لديك مواد مسجلة بعد</p>
                     <a href="{% url 'explore_concours_studentdashbaord' %}" class="inline-flex items-center gap-2 bg-primary text-on-primary px-md py-2 rounded-lg font-bold text-sm hover:bg-primary-container transition-colors">
                         <span class="material-symbols-outlined text-sm">explore</span>
-                        استكشف المواد المتاحة
+                        استكشف المواد الطبية المتاحة
                     </a>
                 </div>
                 {% endif %}
             </section>
 
-            <!-- Available Subjects (REDESIGNED) -->
+            <!-- Available Subjects -->
             <section>
                 <div class="flex justify-between items-center mb-md">
-                    <h3 class="font-headline-md text-headline-md font-bold text-on-surface">المواد المتاحة</h3>
+                    <h3 class="font-headline-md text-headline-md font-bold text-on-surface">المواد الطبية المتاحة</h3>
                     <span class="bg-primary-container text-on-primary-container text-xs font-bold px-3 py-1 rounded-full">
                         {{ available_concours|length }} مادة
                     </span>
@@ -248,7 +248,7 @@
                             <div class="absolute -top-6 -left-6 w-28 h-28 bg-primary/15 rounded-full blur-2xl pointer-events-none"></div>
                             <div class="absolute -bottom-6 -right-6 w-24 h-24 bg-tertiary/10 rounded-full blur-2xl pointer-events-none"></div>
                             <div class="relative w-16 h-16 rounded-2xl bg-primary text-on-primary flex items-center justify-center shadow-lg group-hover:scale-110 group-hover:rotate-3 transition-all duration-300">
-                                <span class="material-symbols-outlined text-3xl icon-fill">menu_book</span>
+                                <span class="material-symbols-outlined text-3xl icon-fill">medical_services</span>
                             </div>
                             <!-- Price tag -->
                             <div class="absolute top-3 left-3 bg-white/95 backdrop-blur-sm border border-primary/20 rounded-full px-2.5 py-1 flex items-center gap-1 shadow-sm">
@@ -358,7 +358,7 @@
 </div>
 
 <!-- ============================================================ -->
-<!-- MODAL 1: 50% OFF (logic untouched) -->
+<!-- MODAL 1: 50% OFF -->
 <!-- ============================================================ -->
 <div id="offer1Modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 p-4">
     <div class="bg-white rounded-2xl max-w-md w-full shadow-2xl overflow-hidden max-h-[90vh] overflow-y-auto">
@@ -373,7 +373,7 @@
         </div>
 
         <div class="p-lg space-y-md">
-            <p class="text-sm text-secondary">اختر المادة التي تريد الاشتراك بها، وسنرسل طلبك مباشرة لفريق تمهيدي عبر واتساب.</p>
+            <p class="text-sm text-secondary">اختر المادة التي تريد الاشتراك بها، وسنرسل طلبك مباشرة لفريق 6abibi عبر واتساب.</p>
 
             <div>
                 <label class="block font-label-md text-label-md text-on-surface mb-1">📚 المادة</label>
@@ -461,7 +461,7 @@
 </div>
 
 <!-- ============================================================ -->
-<!-- MODAL 2: PAY WHAT YOU CAN (logic untouched) -->
+<!-- MODAL 2: PAY WHAT YOU CAN -->
 <!-- ============================================================ -->
 <div id="offer2Modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 p-4">
     <div class="bg-white rounded-2xl max-w-md w-full shadow-2xl overflow-hidden max-h-[90vh] overflow-y-auto">
@@ -719,7 +719,7 @@
     const DEBUG = true;
 
     function log(...args) {
-        if (DEBUG) console.log('[Temhidi Notif]', ...args);
+        if (DEBUG) console.log('[6abibi Notif]', ...args);
     }
 
     function shouldShowBanner() {
@@ -787,12 +787,12 @@
             if (perm === 'granted') {
                 hideBanner();
                 localStorage.setItem(DISMISS_KEY, 'granted');
-                showActivationToast('✅ تم تفعيل الإشعارات بنجاح! ستصلك كل العروض الجديدة.');
+                showActivationToast('✅ تم تفعيل الإشعارات بنجاح! ستصلك كل العروض الطبية الجديدة.');
 
                 try {
-                    new Notification('🎉 تم تفعيل إشعارات تمهيدي!', {
-                        body: 'ستصلك العروض الجديدة والمواد فور نزولها.',
-                        icon: 'https://res.cloudinary.com/dobbzalqp/image/upload/v1794746301/btnhrwqkgkwvmdlprr13.jpg',
+                    new Notification('🎉 تم تفعيل إشعارات 6abibi!', {
+                        body: 'ستصلك العروض الجديدة والمواد الطبية فور نزولها.',
+                        icon: 'https://res.cloudinary.com/dobbzalqp/image/upload/v1798213448/srn6qqxcy9zto1biqmny.png',
                         dir: 'rtl',
                         lang: 'ar',
                     });
