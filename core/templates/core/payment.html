@@ -1,7 +1,7 @@
 {% extends 'core/base.html' %}
 {% load static %}
 
-{% block title %}الدفع - تمهيدي{% endblock %}
+{% block title %}الدفع - 6abibi{% endblock %}
 
 {% block extra_head %}
 <style>
@@ -34,13 +34,13 @@
         border-radius: 50%;
         transform: scale(0);
         transition: 120ms transform ease-in-out;
-        box-shadow: inset 1em 1em #006948;
+        box-shadow: inset 1em 1em #006A85;
     }
     input[type="radio"]:checked::before {
         transform: scale(1);
     }
     input[type="radio"]:checked {
-        border-color: #006948;
+        border-color: #006A85;
     }
 
     /* Payment cards */
@@ -50,13 +50,13 @@
         min-height: 210px;
     }
     .payment-card:hover {
-        border-color: #006948;
+        border-color: #006A85;
         background-color: #eff4ff;
     }
     .payment-card-selected {
-        border-color: #006948 !important;
+        border-color: #006A85 !important;
         background-color: #eff4ff !important;
-        box-shadow: 0 0 0 3px rgba(0, 105, 72, 0.12);
+        box-shadow: 0 0 0 3px rgba(0, 106, 133, 0.12);
     }
 
     .payment-logo {
@@ -95,8 +95,8 @@
         padding: 8px 12px;
         border-radius: 10px;
         background: #ffffff;
-        border: 1.5px solid #006948;
-        color: #006948;
+        border: 1.5px solid #006A85;
+        color: #006A85;
         cursor: pointer;
         transition: all 0.15s ease;
         font-family: 'IBM Plex Sans Arabic', sans-serif;
@@ -105,7 +105,7 @@
         line-height: 1;
     }
     .card-copy-btn:hover {
-        background: #006948;
+        background: #006A85;
         color: #ffffff;
     }
     .card-copy-btn:active { transform: scale(0.97); }
@@ -145,8 +145,8 @@
         position: relative;
         z-index: 1;
     }
-    .step-circle.active { background: #006948; color: white; }
-    .step-circle.completed { background: #006948; color: white; }
+    .step-circle.active { background: #006A85; color: white; }
+    .step-circle.completed { background: #006A85; color: white; }
     .step-circle.inactive {
         background: #f1f5f9;
         color: #64748b;
@@ -158,7 +158,7 @@
         background: #e2e8f0;
         position: relative;
     }
-    .step-connector.active { background: #006948; }
+    .step-connector.active { background: #006A85; }
 
     /* Toast */
     #copy-toast {
@@ -236,7 +236,7 @@
             </div>
         </div>
 
-        <!-- Payment Details (no form now) -->
+        <!-- Payment Details -->
         <div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-lg shadow-sm">
             <h1 class="font-headline-lg text-headline-lg text-on-surface mb-sm">تأكيد الدفع</h1>
             <p class="font-body-md text-body-md text-secondary mb-lg">
@@ -253,9 +253,7 @@
             </div>
             {% endif %}
 
-            <!-- ============================================================
-                 PAYMENT METHODS — each card has its own copy button
-                 ============================================================ -->
+            <!-- PAYMENT METHODS -->
             <div class="mb-lg">
                 <h2 class="font-headline-md text-headline-md text-on-surface mb-md">اختر طريقة الدفع</h2>
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-sm" id="payment-methods">
@@ -329,9 +327,7 @@
                 </div>
             </div>
 
-            <!-- ============================================================
-                 ACTION AREA — WhatsApp is now the single, main CTA
-                 ============================================================ -->
+            <!-- ACTION AREA — WhatsApp main CTA -->
             <div class="flex flex-col gap-sm">
                 <p class="font-label-md text-label-md text-on-surface-variant bg-surface-container-low p-sm rounded-lg flex items-start gap-xs">
                     <span class="material-symbols-outlined text-primary text-[20px]">info</span>
@@ -367,7 +363,7 @@
             <div class="flex flex-col gap-md">
                 <div class="flex items-start gap-sm">
                     <div class="w-12 h-12 rounded bg-primary-container flex items-center justify-center flex-shrink-0">
-                        <span class="material-symbols-outlined text-primary">school</span>
+                        <span class="material-symbols-outlined text-primary">medical_services</span>
                     </div>
                     <div class="flex-grow min-w-0">
                         <h4 class="font-body-md text-body-md font-bold text-on-surface truncate">{{ concours.name }}</h4>
@@ -417,9 +413,7 @@
 {% block extra_js %}
 <script>
     document.addEventListener('DOMContentLoaded', function() {
-        // ============================================================
         // Payment method selection styling
-        // ============================================================
         const radios = document.querySelectorAll('input[name="payment_method"]');
         const cards = document.querySelectorAll('.payment-card');
         const accountNumber = document.getElementById('account-number');
@@ -449,12 +443,9 @@
             radio.addEventListener('change', updatePaymentMethod);
         });
 
-        // Initialize with first selection
         updatePaymentMethod();
 
-        // ============================================================
-        // COPY NUMBER BUTTONS — one per card
-        // ============================================================
+        // COPY NUMBER BUTTONS
         const toast = document.getElementById('copy-toast');
 
         function showToast() {
@@ -488,7 +479,6 @@
 
         document.querySelectorAll('.copy-number-btn').forEach(btn => {
             btn.addEventListener('click', function(e) {
-                // Prevent the label from toggling the radio when clicking the copy button
                 e.preventDefault();
                 e.stopPropagation();
 

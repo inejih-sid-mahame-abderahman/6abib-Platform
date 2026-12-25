@@ -1,7 +1,7 @@
 {% extends 'core/base.html' %}
 {% load static %}
 
-{% block title %}موادي | تمهيدي{% endblock %}
+{% block title %}موادي | 6abibi{% endblock %}
 
 {% block content %}
 <div class="max-w-6xl mx-auto">
@@ -9,7 +9,7 @@
     <div class="flex justify-between items-center mb-lg">
         <div>
             <h1 class="font-headline-lg text-headline-lg text-on-surface">موادي</h1>
-            <p class="font-body-md text-body-md text-secondary mt-1">جميع المواد التي اشتركت فيها</p>
+            <p class="font-body-md text-body-md text-secondary mt-1">جميع المواد الطبية التي اشتركت فيها</p>
         </div>
         <a href="{% url 'dashboard' %}" class="bg-primary text-on-primary px-sm py-2 rounded-lg font-label-md text-label-md hover:bg-tertiary-container transition-colors flex items-center gap-2">
             <span class="material-symbols-outlined text-sm">add</span>
@@ -32,12 +32,12 @@
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-md mb-lg">
         {% for item in concours_data %}
         <div class="group bg-surface rounded-2xl border border-outline-variant overflow-hidden hover:shadow-lg hover:border-primary/50 transition-all">
-            <!-- Gradient header (redesigned) -->
+            <!-- Gradient header -->
             <div class="relative h-24 bg-gradient-to-br from-primary/15 via-primary/8 to-transparent flex items-center px-md overflow-hidden border-b border-outline-variant">
                 <div class="absolute -top-6 -left-6 w-24 h-24 bg-primary/10 rounded-full blur-2xl pointer-events-none"></div>
                 <div class="relative flex items-center gap-3 min-w-0">
                     <div class="w-12 h-12 rounded-xl bg-primary text-on-primary flex items-center justify-center shrink-0 shadow-sm group-hover:scale-110 transition-transform">
-                        <span class="material-symbols-outlined icon-fill">menu_book</span>
+                        <span class="material-symbols-outlined icon-fill">medical_services</span>
                     </div>
                     <div class="flex-1 min-w-0">
                         <h3 class="font-headline-md text-headline-md text-on-surface text-base font-bold truncate">{{ item.concours.name }}</h3>
@@ -84,7 +84,7 @@
                     {% endif %}
                 </div>
 
-                <!-- Actions (logic untouched) -->
+                <!-- Actions -->
                 <div class="flex gap-2">
                     {% if item.attempt %}
                     <a href="{% url 'qcm' %}?concours_id={{ item.concours.id }}&new=1"
@@ -113,10 +113,10 @@
                 <span class="material-symbols-outlined text-4xl">library_books</span>
             </div>
             <h3 class="font-headline-md text-headline-md text-on-surface">لا توجد مواد بعد</h3>
-            <p class="font-body-md text-body-md text-secondary mt-2">اشترك في مادة لبدء رحلتك التعليمية</p>
+            <p class="font-body-md text-body-md text-secondary mt-2">اشترك في مادة طبية لبدء رحلتك التعليمية</p>
             <a href="{% url 'dashboard' %}" class="inline-flex items-center gap-2 mt-4 bg-primary text-on-primary px-lg py-2 rounded-lg font-label-md text-label-md hover:bg-tertiary-container transition-colors font-bold">
                 <span class="material-symbols-outlined text-sm">explore</span>
-                استكشف المواد
+                استكشف المواد الطبية
             </a>
         </div>
         {% endfor %}
@@ -125,7 +125,7 @@
     <!-- Available Subjects (Not Accessed Yet) -->
     {% if available_concours %}
     <div class="mb-lg">
-        <h2 class="font-headline-md text-headline-md text-on-surface mb-md">مواد متاحة لك</h2>
+        <h2 class="font-headline-md text-headline-md text-on-surface mb-md">مواد طبية متاحة لك</h2>
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-md">
             {% for concours in available_concours %}
             <div class="bg-surface rounded-2xl border border-outline-variant p-md hover:shadow-lg hover:border-primary/50 transition-all">
