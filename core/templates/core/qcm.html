@@ -1,7 +1,7 @@
 {% extends 'core/base.html' %}
 {% load static %}
 
-{% block title %}{{ concours.name }} - الامتحان التجريبي - تمهيدي{% endblock %}
+{% block title %}{{ concours.name }} - الامتحان التجريبي - 6abibi{% endblock %}
 
 {% block extra_head %}
 <style>
@@ -17,25 +17,25 @@
         cursor: pointer;
     }
     .option-btn:hover:not(.selected) {
-        border-color: #006948;
+        border-color: #006A85;
         background-color: #eff4ff;
     }
     .option-btn.selected {
-        border-color: #006948 !important;
-        background-color: #d1fae5 !important;
+        border-color: #006A85 !important;
+        background-color: #d1f0fa !important;
         border-width: 2px !important;
     }
     .option-btn.selected .option-letter {
-        background-color: #006948 !important;
+        background-color: #006A85 !important;
         color: white !important;
     }
     
     .question-map-btn { transition: all 0.2s ease; cursor: pointer; }
     .question-map-btn:hover:not(.answered):not(.current) { transform: scale(1.05); }
-    .question-map-btn.answered { background-color: #006948; color: white; border-color: #006948; }
+    .question-map-btn.answered { background-color: #006A85; color: white; border-color: #006A85; }
     .question-map-btn.current {
-        border-color: #006948; border-width: 3px;
-        box-shadow: 0 0 0 2px rgba(0,105,72,0.2);
+        border-color: #006A85; border-width: 3px;
+        box-shadow: 0 0 0 2px rgba(0,106,133,0.2);
         background-color: #f8f9ff; color: #0b1c30;
     }
     .question-map-btn.flagged { position: relative; }
@@ -48,8 +48,8 @@
 
     .difficulty-card { transition: all 0.3s ease; position: relative; overflow: hidden; }
     .difficulty-card.clickable { cursor: pointer; }
-    .difficulty-card.clickable:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(0,105,72,0.15); }
-    .difficulty-card.completed { border-color: #006948; background: linear-gradient(135deg, #ECFDF5 0%, #D1FAE5 100%); }
+    .difficulty-card.clickable:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(0,106,133,0.15); }
+    .difficulty-card.completed { border-color: #006A85; background: linear-gradient(135deg, #ECFDF5 0%, #D1FAE5 100%); }
     .difficulty-card.easy { border-top: 4px solid #22C55E; }
     .difficulty-card.medium { border-top: 4px solid #F59E0B; }
     .difficulty-card.hard { border-top: 4px solid #EF4444; }
@@ -68,7 +68,7 @@
 
             {% if show_difficulty_selection %}
             <!-- ============================================ -->
-            <!-- DIFFICULTY SELECTION SCREEN - ALL LEVELS OPEN -->
+            <!-- DIFFICULTY SELECTION SCREEN -->
             <!-- ============================================ -->
             <div class="flex-1 flex flex-col items-center justify-center p-4 sm:p-lg overflow-y-auto">
                 <div class="max-w-3xl w-full">
@@ -84,7 +84,7 @@
                     
                     <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
                         
-                        <!-- ============ EASY ============ -->
+                        <!-- EASY -->
                         <div class="difficulty-card easy bg-surface-container-lowest border-2 border-outline-variant rounded-2xl p-5 
                                     {% if easy_complete %}completed{% endif %}
                                     {% if not easy_complete and easy_total > 0 %}clickable{% endif %}"
@@ -116,7 +116,7 @@
                             {% endif %}
                         </div>
                         
-                        <!-- ============ MEDIUM ============ -->
+                        <!-- MEDIUM -->
                         <div class="difficulty-card medium bg-surface-container-lowest border-2 border-outline-variant rounded-2xl p-5 
                                     {% if medium_complete %}completed{% endif %}
                                     {% if not medium_complete and medium_total > 0 %}clickable{% endif %}"
@@ -148,7 +148,7 @@
                             {% endif %}
                         </div>
                         
-                        <!-- ============ HARD ============ -->
+                        <!-- HARD -->
                         <div class="difficulty-card hard bg-surface-container-lowest border-2 border-outline-variant rounded-2xl p-5 
                                     {% if hard_complete %}completed{% endif %}
                                     {% if not hard_complete and hard_total > 0 %}clickable{% endif %}"
@@ -250,7 +250,6 @@
                         <span class="font-label-md text-label-md hidden md:inline">تحديد للمراجعة</span>
                     </button>
 
-                    <!-- ✅ Top action button (mobile only) -->
                     {% if difficulty_complete %}
                     <form method="post" action="{% url 'qcm_feedback' %}" class="md:hidden">
                         {% csrf_token %}
@@ -294,7 +293,6 @@
                         </h2>
                     </div>
 
-                    <!-- ✅ OPTIONS CONTAINER -->
                     <div class="flex flex-col gap-sm mt-auto pb-lg" id="options-container">
                         {% for choice in choices %}
                         <button class="option-btn w-full text-right p-3 sm:p-md rounded-xl border border-outline-variant bg-surface-container-lowest transition-all flex items-start gap-3 sm:gap-md 
@@ -374,7 +372,6 @@
 
                 <div class="flex items-center gap-2 sm:gap-md">
                     {% if difficulty_complete %}
-                    <!-- ✅ INSTANT FEEDBACK per level -->
                     <form method="post" action="{% url 'qcm_feedback' %}">
                         {% csrf_token %}
                         <input type="hidden" name="attempt_id" value="{{ attempt.id }}">
@@ -428,9 +425,6 @@
     let isSubmitting = false;
     let feedbackRedirecting = false;
 
-    // ============================================================
-    // ✅ LIVE UI UPDATER
-    // ============================================================
     function updateLiveCounters(newAnsweredCount) {
         answeredCount = newAnsweredCount;
         const progress = Math.round((answeredCount / totalQuestions) * 100);
@@ -446,9 +440,6 @@
         if (ftBar) ftBar.style.width = progress + '%';
     }
 
-    // ============================================================
-    // ✅ AUTO-SUBMIT FEEDBACK FORM (instant feedback per level)
-    // ============================================================
     function goToFeedback() {
         if (feedbackRedirecting) return;
         feedbackRedirecting = true;
@@ -464,9 +455,6 @@
         form.submit();
     }
 
-    // ============================================================
-    // TIMER
-    // ============================================================
     function updateTimer() {
         if (!timerDisplay) return;
         const hours = Math.floor(seconds / 3600);
@@ -480,9 +468,6 @@
     }
     if (timerDisplay) setInterval(updateTimer, 1000);
 
-    // ============================================================
-    // ✅ SELECT OPTION — with instant feedback redirect
-    // ============================================================
     function selectOption(choiceId) {
         const btn = document.querySelector(`[data-choice-id="${choiceId}"]`);
         if (!btn) return Promise.resolve(false);
@@ -526,7 +511,6 @@
                     mapBtn.classList.add('answered');
                 }
 
-                // ✅ INSTANT FEEDBACK when level complete
                 if (data.difficulty_complete) {
                     setTimeout(() => goToFeedback(), 700);
                 }
@@ -545,9 +529,6 @@
         });
     }
 
-    // ============================================================
-    // NAVIGATE
-    // ============================================================
     function goToQuestion(index) {
         if (index < 0 || index >= totalQuestions) return;
         if (feedbackRedirecting) return;
@@ -570,9 +551,6 @@
         }
     }
 
-    // ============================================================
-    // FLAG TOGGLE
-    // ============================================================
     document.getElementById('flag-toggle')?.addEventListener('click', function() {
         fetch("{% url 'qcm' %}", {
             method: 'POST',
@@ -598,9 +576,6 @@
         });
     });
 
-    // ============================================================
-    // MOBILE MAP DRAWER
-    // ============================================================
     document.getElementById('map-drawer-btn')?.addEventListener('click', function() {
         document.getElementById('map-drawer')?.classList.remove('-translate-x-full');
     });
