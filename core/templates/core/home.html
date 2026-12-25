@@ -1,11 +1,11 @@
-<!DOCTYPE html>
+{% load static %}<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
 
   <title>تمهيدي | Temhidi - منصة التحضير لمواد كلية الاقتصاد والتسيير</title>
-  <meta name="description" content="تمهيدي Temhidi هي منصة موريتانية رقمية تساعد طلاب كلية الاقتصاد والتسيير على التدرب على موادهم عبر اختبارات QCM للفصل الأول — L1 وL12.">
+  <meta name="description" content="تمهيدي Temhidi هي منصة موريتانية رقمية تساعد طلاب كلية الاقتصاد والتسيير على التدرب على موادهم عبر اختبارات QCM للفصل الأول — L1 وL2.">
   <meta name="keywords" content="تمهيدي, Temhidi, مواد, كلية الاقتصاد والتسيير, QCM موريتانيا, L1 L2">
   <meta name="author" content="Temhidi">
   <meta name="robots" content="index, follow">
@@ -19,11 +19,11 @@
   <meta property="og:type" content="website">
   <meta property="og:title" content="تمهيدي | Temhidi - استعد لموادك بثقة">
   <meta property="og:description" content="منصة موريتانية رقمية للتدرب على مواد كلية الاقتصاد والتسيير بنظام QCM — L1 وL2.">
-  <meta property="og:image" content="https://res.cloudinary.com/dobbzalqp/image/upload/v1794746301/btnhrwqkgkwvmdlprr13.jpg">
+  <meta property="og:image" content="https://res.cloudinary.com/dobbzalqp/image/upload/v1798213448/srn6qqxcy9zto1biqmny.png">
   <meta property="og:site_name" content="Temhidi">
 
-  <link rel="apple-touch-icon" href="https://res.cloudinary.com/dobbzalqp/image/upload/v1794746301/btnhrwqkgkwvmdlprr13.jpg">
-  <link rel="icon" type="image/jpeg" href="https://res.cloudinary.com/dobbzalqp/image/upload/v1794746301/btnhrwqkgkwvmdlprr13.jpg">
+  <link rel="apple-touch-icon" href="https://res.cloudinary.com/dobbzalqp/image/upload/v1798213448/srn6qqxcy9zto1biqmny.png">
+  <link rel="icon" type="image/png" href="https://res.cloudinary.com/dobbzalqp/image/upload/v1798213448/srn6qqxcy9zto1biqmny.png">
 
   <script src="https://cdn.tailwindcss.com"></script>
 
@@ -207,6 +207,18 @@
     .upcoming-note{margin-top:var(--space-lg);padding:14px 18px;background:var(--emerald-100);border:1px solid var(--emerald-300);border-radius:var(--radius-md);display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600;color:var(--emerald-900);flex-wrap:wrap}
     html[data-theme="dark"] .upcoming-note{background:var(--surface-3);border-color:var(--emerald-700);color:var(--emerald-300)}
     .upcoming-note .material-symbols-outlined{font-size:20px;flex-shrink:0}
+
+    /* ============ SUBJECTS & MODULES (STATIC, NEW — right after CTA) ============ */
+    .modules{padding-block:var(--space-xl);background:var(--bg)}
+    .modules-grid{display:grid;grid-template-columns:1fr;gap:var(--space-md)}
+    .module-subject{background:var(--surface);border:1.5px solid var(--border);border-radius:var(--radius-lg);padding:var(--space-md);display:flex;flex-direction:column;gap:14px;position:relative;overflow:hidden}
+    .module-subject::before{content:"";position:absolute;top:0;inset-inline:0;height:4px;background:linear-gradient(90deg,var(--emerald-700),var(--emerald-500));border-radius:var(--radius-lg) var(--radius-lg) 0 0}
+    .module-subject-name{font-size:19px;font-weight:700;color:var(--text);font-family:var(--font-latin);display:flex;align-items:center;gap:10px}
+    .module-subject-name .material-symbols-outlined{font-size:24px;color:var(--emerald-700)}
+    .module-list{display:flex;flex-direction:column;gap:10px}
+    .module-item{display:flex;align-items:center;gap:10px;padding:12px 14px;background:var(--surface-2);border:1px solid var(--border);border-radius:var(--radius-md);font-size:15px;font-weight:600;color:var(--text)}
+    .module-item .material-symbols-outlined{font-size:20px;color:var(--emerald-700);flex-shrink:0}
+    .module-item .module-name{font-family:var(--font-latin)}
 
     /* WHY */
     .why{padding-block:var(--space-xl)}
@@ -507,7 +519,7 @@
 <nav class="navbar" id="navbar">
   <div class="wrap nav-inner">
     <a href="{% url 'home' %}" class="brand">
-      <img class="brand-logo" src="https://res.cloudinary.com/dobbzalqp/image/upload/v1794746301/btnhrwqkgkwvmdlprr13.jpg" alt="Temhidi">
+      <img class="brand-logo" src="https://res.cloudinary.com/dobbzalqp/image/upload/v1798213448/srn6qqxcy9zto1biqmny.png" alt="Temhidi">
       <span>
         <span class="brand-ar">تمهيدي</span>
         <span class="brand-latin">TEMHIDI</span>
@@ -569,7 +581,7 @@
 <!-- ============ HERO ============ -->
 <header class="hero" id="top">
   <video class="hero-video" autoplay muted loop playsinline preload="metadata"
-         poster="https://res.cloudinary.com/dobbzalqp/image/upload/v1794746301/btnhrwqkgkwvmdlprr13.jpg">
+         poster="https://res.cloudinary.com/dobbzalqp/image/upload/v1798213448/srn6qqxcy9zto1biqmny.png">
     <source src="https://videos.pexels.com/video-files/3255275/3255275-uhd_2560_1440_25fps.mp4" type="video/mp4">
   </video>
   <div class="hero-video-overlay"></div>
@@ -827,6 +839,37 @@
     <div class="upcoming-note reveal">
       <span class="material-symbols-outlined icon-fill">info</span>
       <span>⚡ عرض فلاش: كل مادة بـ <strong>50 MRU</strong> بدلاً من 150 MRU — 24 ساعة فقط! التصحيح فوري، وملاحظتك الأفضل تُحفظ على هاتفك لكل مادة.</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SUBJECTS & MODULES (STATIC — NEW, AFTER CTA) ============ -->
+<section class="modules" id="subjects-modules">
+  <div class="wrap">
+    <div class="section-head center reveal">
+      <span class="eyebrow">
+        <span class="material-symbols-outlined" style="font-size:16px;">layers</span>
+        <span>المواد والوحدات</span>
+      </span>
+      <h2>المواد ووحداتها</h2>
+      <p>كل مادة ووحداتها (modules) — حالياً مادة واحدة متاحة.</p>
+    </div>
+
+    <div class="modules-grid reveal">
+      <!-- Subject 1 -->
+      <div class="module-subject">
+        <div class="module-subject-name">
+          <span class="material-symbols-outlined">functions</span>
+          <span>Mathématiques — L1</span>
+        </div>
+        <div class="module-list">
+          <!-- Module 1 -->
+          <div class="module-item">
+            <span class="material-symbols-outlined">function</span>
+            <span class="module-name">Fonctions d'une variable : limites et dérivation</span>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -1292,7 +1335,7 @@
     <div class="footer-top">
       <div class="footer-brand">
         <a href="{% url 'home' %}" class="brand">
-          <img class="brand-logo" src="https://res.cloudinary.com/dobbzalqp/image/upload/v1794746301/btnhrwqkgkwvmdlprr13.jpg" alt="Temhidi">
+          <img class="brand-logo" src="https://res.cloudinary.com/dobbzalqp/image/upload/v1798213448/srn6qqxcy9zto1biqmny.png" alt="Temhidi">
           <span>
             <span class="brand-ar">تمهيدي</span>
             <span class="brand-latin">TEMHIDI</span>
@@ -1425,11 +1468,11 @@
           </div>
           <span class="material-symbols-outlined copy-icon">content_copy</span>
         </div>
-        <div class="wa-pay-card" data-method="Sedad" data-number="41882214" onclick="selectPaymentCard(this)">
-          <div class="wa-pay-logo"><img src="https://res.cloudinary.com/dobbzalqp/image/upload/v1789464497/yau8yruich0sebr18qax.jpg" alt="Sedad"></div>
+        <div class="wa-pay-card" data-method="Sedad" data-number="31708835" onclick="selectPaymentCard(this)">
+          <div class="wa-pay-logo"><img src="https://res.cloudinary.com/dobbzalqp/image/upload/v1784469745/b57m9kq2jqvw2u9r6lmi.png" alt="Sedad"></div>
           <div class="wa-pay-info">
             <div class="wa-pay-name">سداد</div>
-            <div class="wa-pay-num" dir="ltr">41882214</div>
+            <div class="wa-pay-num" dir="ltr">31708835</div>
           </div>
           <span class="material-symbols-outlined copy-icon">content_copy</span>
         </div>
@@ -1437,292 +1480,240 @@
 
       <div class="wa-info">
         <span class="material-symbols-outlined">info</span>
-        <span>اضغط على بطاقة الدفع لاختيارها ونسخ الرقم. بعد التحويل، أرسل إثبات الدفع عبر واتساب إلى الرقم <strong dir="ltr">+222 31708835</strong>.</span>
+        <span>اضغط على بطاقة الدفع لنسخ الرقم. بعد التحويل، أرسل إثبات الدفع عبر واتساب.</span>
       </div>
 
-      <button type="button" class="wa-send-btn" onclick="sendWhatsApp()">
-        <span class="material-symbols-outlined icon-fill">chat</span>
-        إرسال الطلب عبر واتساب
+      <button type="button" class="wa-send-btn" onclick="sendWhatsAppOrder()">
+        <span class="material-symbols-outlined">send</span>
+        <span>أرسل الطلب عبر واتساب</span>
       </button>
     </div>
   </div>
 </div>
 
 <script>
-// ============ THEME ============
-const themeToggle = document.getElementById('themeToggle');
-const themeToggleMobile = document.getElementById('themeToggleMobile');
-const themeIcon = document.getElementById('themeIcon');
-const themeIconMobile = document.getElementById('themeIconMobile');
-
-function applyTheme(theme) {
-  document.documentElement.setAttribute('data-theme', theme);
-  const icon = theme === 'dark' ? 'light_mode' : 'dark_mode';
-  if (themeIcon) themeIcon.textContent = icon;
-  if (themeIconMobile) themeIconMobile.textContent = icon;
-  localStorage.setItem('temhidi-theme', theme);
-}
-applyTheme(localStorage.getItem('temhidi-theme') || 'light');
-[themeToggle, themeToggleMobile].forEach(btn => {
-  btn?.addEventListener('click', () => {
-    const current = document.documentElement.getAttribute('data-theme');
-    applyTheme(current === 'dark' ? 'light' : 'dark');
-  });
-});
-
-// ============ MOBILE MENU ============
-const hamburger = document.getElementById('hamburgerBtn');
-const mobilePanel = document.getElementById('mobilePanel');
-const hamburgerIcon = document.getElementById('hamburgerIcon');
-hamburger?.addEventListener('click', () => {
-  const isOpen = mobilePanel.classList.toggle('open');
-  hamburger.setAttribute('aria-expanded', isOpen);
-  if (hamburgerIcon) hamburgerIcon.textContent = isOpen ? 'close' : 'menu';
-});
-mobilePanel?.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
-  mobilePanel.classList.remove('open');
-  if (hamburgerIcon) hamburgerIcon.textContent = 'menu';
-}));
-
-// ============ SCROLL REVEAL ============
-const revealEls = document.querySelectorAll('.reveal');
-const io = new IntersectionObserver((entries) => {
-  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
-}, { threshold: 0.1 });
-revealEls.forEach(el => io.observe(el));
-
-// ============ LIGHTBOX ============
-const lightbox = document.getElementById('lightbox');
-const lightboxImg = document.getElementById('lightboxImg');
-const lightboxCaption = document.getElementById('lightboxCaption');
-function openLightbox(src, caption) {
-  if (!lightbox || !lightboxImg) return;
-  lightboxImg.src = src;
-  lightboxCaption.textContent = caption || '';
-  lightbox.classList.add('open');
-}
-function closeLightbox() { lightbox?.classList.remove('open'); }
-lightbox?.addEventListener('click', (e) => { if (e.target === lightbox) closeLightbox(); });
-document.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape') { closeLightbox(); closeWaModal(); }
-});
-
-// ============ FAQ ACCORDION ============
-document.querySelectorAll('.faq-q').forEach(btn => {
-  btn.addEventListener('click', () => {
-    const item = btn.parentElement;
-    const isOpen = item.getAttribute('data-open') === 'true';
-    document.querySelectorAll('.faq-item').forEach(i => i.setAttribute('data-open', 'false'));
-    item.setAttribute('data-open', isOpen ? 'false' : 'true');
-  });
-});
-
-// ============ NAVBAR SHRINK ============
-const navbar = document.getElementById('navbar');
-window.addEventListener('scroll', () => {
-  navbar?.classList.toggle('is-compact', window.scrollY > 20);
-}, { passive: true });
-
-// ============ FLASH SALE COUNTDOWN ============
-const FLASH_KEY = 'temhidi-flash-start';
-const FLASH_DURATION = 24 * 60 * 60 * 1000;
-let flashEndTime;
-let flashTimer;
-
-function initFlashSale() {
-  let start = parseInt(localStorage.getItem(FLASH_KEY) || '0', 10);
-  if (!start || isNaN(start)) {
-    start = Date.now();
-    localStorage.setItem(FLASH_KEY, String(start));
-  }
-  flashEndTime = start + FLASH_DURATION;
-  updateFlashCountdown();
-  flashTimer = setInterval(updateFlashCountdown, 1000);
-}
-
-function updateFlashCountdown() {
-  const diff = flashEndTime - Date.now();
-  const hEl = document.getElementById('cdHours');
-  const mEl = document.getElementById('cdMinutes');
-  const sEl = document.getElementById('cdSeconds');
-  if (!hEl || !mEl || !sEl) return;
-
-  if (diff <= 0) {
-    hEl.textContent = '00';
-    mEl.textContent = '00';
-    sEl.textContent = '00';
-    clearInterval(flashTimer);
-    return;
-  }
-  const hours = Math.floor(diff / (1000 * 60 * 60));
-  const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
-  const seconds = Math.floor((diff % (1000 * 60)) / 1000);
-  hEl.textContent = String(hours).padStart(2, '0');
-  mEl.textContent = String(minutes).padStart(2, '0');
-  sEl.textContent = String(seconds).padStart(2, '0');
-}
-initFlashSale();
-
-// ============ WHATSAPP MODAL ============
-const WA_NUMBER = '22231708835';
-let waCurrentItem = { name: '', price: '50' };
-let selectedPayment = { method: 'Bankily', number: '31708835' };
-
-function updateWaSummary() {
-  const sel = document.getElementById('waSubject');
-  const opt = sel.options[sel.selectedIndex];
-  const name = sel.value;
-  const price = opt?.dataset?.price || '50';
-  document.getElementById('waItemName').textContent = name || '—';
-  document.getElementById('waItemPrice').textContent = name ? price : '—';
-  // Show strikethrough old price only for flash subjects (50)
-  const oldPriceEl = document.getElementById('waItemOldPrice');
-  if (oldPriceEl) {
-    if (name && price === '50') {
-      oldPriceEl.style.display = 'inline';
-    } else {
-      oldPriceEl.style.display = 'none';
+  /* ============ THEME ============ */
+  (function(){
+    const html = document.documentElement;
+    const saved = localStorage.getItem('temhidi-theme');
+    if(saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches)){
+      html.setAttribute('data-theme','dark');
     }
-  }
-  waCurrentItem = { name: name, price: price };
-}
+    function syncIcons(){
+      const dark = html.getAttribute('data-theme') === 'dark';
+      const icons = document.querySelectorAll('#themeIcon,#themeIconMobile');
+      icons.forEach(i => i.textContent = dark ? 'light_mode' : 'dark_mode');
+    }
+    syncIcons();
+    function toggleTheme(){
+      const dark = html.getAttribute('data-theme') === 'dark';
+      html.setAttribute('data-theme', dark ? 'light' : 'dark');
+      localStorage.setItem('temhidi-theme', dark ? 'light' : 'dark');
+      syncIcons();
+    }
+    document.getElementById('themeToggle')?.addEventListener('click', toggleTheme);
+    document.getElementById('themeToggleMobile')?.addEventListener('click', toggleTheme);
+  })();
 
-function openWhatsAppModal(name, price) {
-  const sel = document.getElementById('waSubject');
-  // Try to pre-select the subject
-  let found = false;
-  if (name) {
-    for (let i = 0; i < sel.options.length; i++) {
-      if (sel.options[i].value === name) {
-        sel.selectedIndex = i;
-        found = true;
-        break;
+  /* ============ LANG SWITCH (visual toggle only) ============ */
+  document.querySelectorAll('.lang-switch button').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.lang-switch button').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll(`.lang-switch button[data-lang="${btn.dataset.lang}"]`).forEach(b => b.classList.add('active'));
+      document.documentElement.lang = btn.dataset.lang;
+      document.documentElement.dir = btn.dataset.lang === 'ar' ? 'rtl' : 'ltr';
+    });
+  });
+
+  /* ============ NAVBAR COMPACT ============ */
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('is-compact', window.scrollY > 20);
+  }, { passive: true });
+
+  /* ============ HAMBURGER ============ */
+  const hamburgerBtn = document.getElementById('hamburgerBtn');
+  const hamburgerIcon = document.getElementById('hamburgerIcon');
+  const mobilePanel = document.getElementById('mobilePanel');
+  hamburgerBtn?.addEventListener('click', () => {
+    const open = mobilePanel.classList.toggle('open');
+    hamburgerBtn.setAttribute('aria-expanded', open);
+    hamburgerIcon.textContent = open ? 'close' : 'menu';
+  });
+  mobilePanel?.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    mobilePanel.classList.remove('open');
+    hamburgerBtn.setAttribute('aria-expanded', 'false');
+    hamburgerIcon.textContent = 'menu';
+  }));
+
+  /* ============ FLASH COUNTDOWN (24H) ============ */
+  (function(){
+    const KEY = 'temhidi-flash-end';
+    let end = parseInt(localStorage.getItem(KEY) || '0', 10);
+    const now = Date.now();
+    if(!end || end <= now){
+      end = now + 24 * 60 * 60 * 1000;
+      localStorage.setItem(KEY, end);
+    }
+    const hEl = document.getElementById('cdHours');
+    const mEl = document.getElementById('cdMinutes');
+    const sEl = document.getElementById('cdSeconds');
+    function tick(){
+      const diff = Math.max(0, end - Date.now());
+      const totalSec = Math.floor(diff / 1000);
+      const h = Math.floor(totalSec / 3600);
+      const m = Math.floor((totalSec % 3600) / 60);
+      const s = totalSec % 60;
+      if(hEl) hEl.textContent = String(h).padStart(2,'0');
+      if(mEl) mEl.textContent = String(m).padStart(2,'0');
+      if(sEl) sEl.textContent = String(s).padStart(2,'0');
+    }
+    tick();
+    setInterval(tick, 1000);
+  })();
+
+  /* ============ REVEAL ON SCROLL ============ */
+  (function(){
+    const els = document.querySelectorAll('.reveal');
+    if(!('IntersectionObserver' in window)){
+      els.forEach(e => e.classList.add('in'));
+      return;
+    }
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(en => {
+        if(en.isIntersecting){
+          en.target.classList.add('in');
+          io.unobserve(en.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    els.forEach(e => io.observe(e));
+  })();
+
+  /* ============ FAQ ACCORDION ============ */
+  document.querySelectorAll('.faq-item').forEach(item => {
+    const q = item.querySelector('.faq-q');
+    q?.addEventListener('click', () => {
+      const open = item.getAttribute('data-open') === 'true';
+      document.querySelectorAll('.faq-item').forEach(i => i.setAttribute('data-open','false'));
+      item.setAttribute('data-open', open ? 'false' : 'true');
+    });
+  });
+
+  /* ============ LIGHTBOX ============ */
+  function openLightbox(src, caption){
+    const lb = document.getElementById('lightbox');
+    document.getElementById('lightboxImg').src = src;
+    document.getElementById('lightboxCaption').textContent = caption || '';
+    lb.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeLightbox(){
+    document.getElementById('lightbox').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  document.getElementById('lightbox')?.addEventListener('click', (e) => {
+    if(e.target.id === 'lightbox') closeLightbox();
+  });
+  document.addEventListener('keydown', (e) => {
+    if(e.key === 'Escape') closeLightbox();
+  });
+
+  /* ============ WHATSAPP MODAL ============ */
+  const WA_NUMBER = '22231708835';
+  let selectedPayment = { method: 'Bankily', number: '31708835' };
+
+  function openWhatsAppModal(subject, price){
+    const modal = document.getElementById('waModal');
+    const sel = document.getElementById('waSubject');
+    if(subject){
+      // Try to select matching option
+      let found = false;
+      for(const opt of sel.options){
+        if(opt.value === subject){ sel.value = subject; found = true; break; }
+      }
+      if(!found){
+        const o = document.createElement('option');
+        o.value = subject;
+        o.textContent = `${subject} — ${price || '50'} MRU`;
+        o.dataset.price = price || '50';
+        sel.appendChild(o);
+        sel.value = subject;
       }
     }
-  }
-  if (!found) sel.selectedIndex = 0;
-  updateWaSummary();
-  document.getElementById('waName').value = '';
-  document.getElementById('waPhone').value = '';
-  document.querySelectorAll('.wa-pay-card').forEach(c => {
-    c.classList.remove('copied');
-    c.classList.remove('selected');
-  });
-  // Default select Bankily
-  const firstCard = document.querySelector('.wa-pay-card');
-  if (firstCard) {
-    firstCard.classList.add('selected');
-    selectedPayment = {
-      method: firstCard.dataset.method,
-      number: firstCard.dataset.number
-    };
-  }
-  document.getElementById('waModal').classList.add('open');
-  document.body.style.overflow = 'hidden';
-}
-
-function closeWaModal() {
-  document.getElementById('waModal').classList.remove('open');
-  document.body.style.overflow = '';
-}
-
-function selectPaymentCard(card) {
-  // Set selected
-  document.querySelectorAll('.wa-pay-card').forEach(c => c.classList.remove('selected'));
-  card.classList.add('selected');
-  selectedPayment = {
-    method: card.dataset.method,
-    number: card.dataset.number
-  };
-  // Copy number
-  copyPayNumber(card.dataset.number, card);
-}
-
-function copyPayNumber(num, card) {
-  const showToast = () => {
-    const toast = document.getElementById('copyToast');
-    toast.classList.add('show');
-    setTimeout(() => toast.classList.remove('show'), 1500);
-  };
-  if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(num).then(() => {
-      card.classList.add('copied');
-      showToast();
-    }).catch(() => fallbackCopy(num, card, showToast));
-  } else {
-    fallbackCopy(num, card, showToast);
-  }
-}
-
-function fallbackCopy(num, card, showToast) {
-  const ta = document.createElement('textarea');
-  ta.value = num;
-  ta.style.position = 'fixed';
-  ta.style.opacity = '0';
-  document.body.appendChild(ta);
-  ta.select();
-  try { document.execCommand('copy'); card.classList.add('copied'); showToast(); } catch(e) {}
-  document.body.removeChild(ta);
-}
-
-function sendWhatsApp() {
-  const name = document.getElementById('waName').value.trim();
-  const phone = document.getElementById('waPhone').value.trim();
-  const subjectName = waCurrentItem.name;
-  const subjectPrice = waCurrentItem.price;
-
-  if (!subjectName) {
-    alert('الرجاء اختيار المادة أولاً.');
-    document.getElementById('waSubject').focus();
-    return;
-  }
-  if (!name) {
-    alert('الرجاء إدخال الاسم الكامل.');
-    document.getElementById('waName').focus();
-    return;
-  }
-  if (!phone || phone.replace(/\D/g,'').length < 8) {
-    alert('الرجاء إدخال رقم هاتف صحيح (8 أرقام على الأقل).');
-    document.getElementById('waPhone').focus();
-    return;
-  }
-
-  const isFlash = subjectPrice === '50';
-  const flashLine = isFlash ? '🔥 عرض فلاش: 50 MRU بدلاً من 150 MRU\n' : '';
-
-  const msg =
-`مرحباً، أريد الاشتراك في "${subjectName}".
-
-👤 الاسم: ${name}
-📞 رقم الهاتف: ${phone}
-📚 المادة/الباقة: ${subjectName}
-💰 السعر: ${subjectPrice} أوقية جديدة
-${flashLine}💳 طريقة الدفع: ${selectedPayment.method} (${selectedPayment.number})
-
-✅ سأرسل إثبات الدفع بعد التحويل.`;
-
-  const url = 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(msg);
-  window.open(url, '_blank');
-  closeWaModal();
-}
-
-// ============ LANGUAGE SWITCHER ============
-document.querySelectorAll('.lang-switch button').forEach(btn => {
-  btn.addEventListener('click', () => {
-    const lang = btn.dataset.lang;
-    document.querySelectorAll('.lang-switch').forEach(sw => {
-      sw.querySelectorAll('button').forEach(b => b.classList.toggle('active', b.dataset.lang === lang));
-    });
-    if (typeof window.setLanguage === 'function') {
-      window.setLanguage(lang);
-    } else if (typeof window.i18n === 'object' && typeof window.i18n.setLanguage === 'function') {
-      window.i18n.setLanguage(lang);
-    } else {
-      document.documentElement.lang = lang;
-      document.documentElement.dir = (lang === 'ar') ? 'rtl' : 'ltr';
+    if(price){
+      const opt = sel.options[sel.selectedIndex];
+      if(opt) opt.dataset.price = price;
     }
-  });
-});
+    updateWaSummary();
+    modal.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeWaModal(){
+    document.getElementById('waModal').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  function updateWaSummary(){
+    const sel = document.getElementById('waSubject');
+    const opt = sel.options[sel.selectedIndex];
+    const nameEl = document.getElementById('waItemName');
+    const priceEl = document.getElementById('waItemPrice');
+    const oldEl = document.getElementById('waItemOldPrice');
+    if(!sel.value){
+      nameEl.textContent = '—';
+      priceEl.textContent = '—';
+      oldEl.style.display = 'none';
+      return;
+    }
+    const price = opt?.dataset?.price || '50';
+    nameEl.textContent = sel.value;
+    priceEl.textContent = price;
+    if(parseInt(price,10) === 50){
+      oldEl.style.display = 'inline';
+      oldEl.textContent = '150 MRU';
+    } else {
+      oldEl.style.display = 'none';
+    }
+  }
+  function selectPaymentCard(card){
+    document.querySelectorAll('.wa-pay-card').forEach(c => c.classList.remove('selected'));
+    card.classList.add('selected');
+    selectedPayment = {
+      method: card.dataset.method,
+      number: card.dataset.number
+    };
+    // Copy number
+    navigator.clipboard?.writeText(card.dataset.number).then(() => {
+      showCopyToast();
+      card.classList.add('copied');
+      setTimeout(() => card.classList.remove('copied'), 1200);
+    }).catch(()=>{});
+  }
+  function showCopyToast(){
+    const t = document.getElementById('copyToast');
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 1600);
+  }
+  function sendWhatsAppOrder(){
+    const subject = document.getElementById('waSubject').value;
+    const name = document.getElementById('waName').value.trim();
+    const phone = document.getElementById('waPhone').value.trim();
+    const price = document.getElementById('waItemPrice').textContent;
+    if(!subject){ alert('الرجاء اختيار المادة'); return; }
+    if(!name){ alert('الرجاء إدخال الاسم الكامل'); return; }
+    if(!phone){ alert('الرجاء إدخال رقم الهاتف'); return; }
+    const msg =
+`مرحباً تمهيدي 👋
+أريد الاشتراك في: ${subject}
+السعر: ${price} MRU
+الاسم: ${name}
+الهاتف: ${phone}
+طريقة الدفع: ${selectedPayment.method} — ${selectedPayment.number}
+
+(أرسل هذه الرسالة بعد إتمام التحويل)`;
+    const url = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`;
+    window.open(url, '_blank');
+  }
 </script>
 
 </body>
