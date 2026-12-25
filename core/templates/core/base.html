@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8"/>
     <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-    <title>{% block title %}تمهيدي - منصة التحضير لمواد كلية الاقتصاد{% endblock %}</title>
+    <title>{% block title %}6abibi - منصة التحضير لطلاب كلية الطب{% endblock %}</title>
     <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
     <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;family=IBM+Plex+Sans:wght@400;600&amp;display=swap" rel="stylesheet"/>
@@ -17,20 +17,20 @@
                         "on-tertiary": "#ffffff",
                         "error-container": "#ffdad6",
                         "surface-container-lowest": "#ffffff",
-                        "on-primary-fixed-variant": "#005137",
+                        "on-primary-fixed-variant": "#003d52",
                         "on-secondary": "#ffffff",
-                        "inverse-primary": "#68dba9",
+                        "inverse-primary": "#6fd6ff",
                         "on-secondary-container": "#5c647a",
                         "on-error-container": "#93000a",
                         "inverse-surface": "#213145",
                         "surface-bright": "#f8f9ff",
                         "tertiary-fixed": "#6ffbbe",
-                        "surface-tint": "#006c4a",
+                        "surface-tint": "#006a85",
                         "on-error": "#ffffff",
                         "on-primary": "#ffffff",
                         "tertiary-container": "#00855b",
-                        "primary-container": "#00855d",
-                        "on-primary-container": "#f5fff7",
+                        "primary-container": "#0085ad",
+                        "on-primary-container": "#f5fbff",
                         "tertiary": "#006947",
                         "on-tertiary-fixed-variant": "#005236",
                         "surface-container": "#e5eeff",
@@ -46,11 +46,11 @@
                         "on-secondary-fixed-variant": "#3f465c",
                         "on-tertiary-fixed": "#002113",
                         "surface-container-low": "#eff4ff",
-                        "primary-fixed-dim": "#68dba9",
+                        "primary-fixed-dim": "#6fd6ff",
                         "tertiary-fixed-dim": "#4edea3",
                         "on-surface-variant": "#3d4a42",
-                        "primary-fixed": "#85f8c4",
-                        "primary": "#006948",
+                        "primary-fixed": "#85e6ff",
+                        "primary": "#006a85",
                         "surface-dim": "#cbdbf5",
                         "on-background": "#0b1c30",
                         "secondary": "#565e74",
@@ -58,7 +58,7 @@
                         "on-secondary-fixed": "#131b2e",
                         "outline-variant": "#bccac0",
                         "inverse-on-surface": "#eaf1ff",
-                        "on-primary-fixed": "#002114",
+                        "on-primary-fixed": "#001f2a",
                         "error": "#ba1a1a",
                         "secondary-fixed": "#dae2fd"
                     },
@@ -116,8 +116,8 @@
             font-variation-settings: 'FILL' 1; 
         }
         .sidebar-link-active {
-            background-color: #00855d;
-            color: #f5fff7;
+            background-color: #0085ad;
+            color: #f5fbff;
             font-weight: 700;
         }
         .sidebar-link-active .material-symbols-outlined {
@@ -131,7 +131,7 @@
             border-radius: 4px;
         }
         .scrollable-content::-webkit-scrollbar-thumb {
-            background: #006948;
+            background: #006a85;
             border-radius: 4px;
         }
         .pb-safe {
@@ -153,8 +153,8 @@
 <!-- SideNavBar -->
 <aside class="hidden md:flex flex-col bg-surface border-l border-outline-variant w-sidebar-width h-full fixed right-0 top-0 py-lg px-sm shrink-0 z-40">
     <div class="mb-lg px-sm flex items-center gap-2">
-        <img src="https://res.cloudinary.com/dobbzalqp/image/upload/v1794746301/btnhrwqkgkwvmdlprr13.jpg" alt="Temhidi" class="sidebar-logo"/>
-        <span class="font-headline-md text-headline-md text-primary font-bold">تمهيدي</span>
+        <img src="https://res.cloudinary.com/dobbzalqp/image/upload/v1798213448/srn6qqxcy9zto1biqmny.png" alt="6abibi" class="sidebar-logo"/>
+        <span class="font-headline-md text-headline-md text-primary font-bold">6abibi</span>
     </div>
     
     <nav class="flex-1 overflow-y-auto">
@@ -192,7 +192,7 @@
             <li>
                 <a href="{% url 'ai_helper' %}" class="flex items-center gap-sm px-md py-sm rounded-xl text-secondary hover:bg-surface-container-high font-label-md text-label-md transition-all duration-200 ease-in-out">
                     <span class="material-symbols-outlined">smart_toy</span>
-                    مساعد تمهيدي
+                    مساعد 6abibi
                 </a>
             </li>
             <li>
@@ -216,7 +216,7 @@
             <div class="flex-1 min-w-0">
                 <p class="font-label-md text-label-md font-bold text-on-surface truncate">{{ user.get_full_name|default:user.username }}</p>
                 <p class="font-label-md text-label-md text-secondary text-sm">
-                    {% if user.role == 'admin' %}مدير{% else %}طالب{% endif %}
+                    {% if user.role == 'admin' %}مدير{% else %}طالب طب{% endif %}
                 </p>
             </div>
         </div>
@@ -242,8 +242,8 @@
                 <span class="material-symbols-outlined">menu</span>
             </button>
             <div class="flex items-center gap-2">
-                <img src="https://res.cloudinary.com/dobbzalqp/image/upload/v1794746301/btnhrwqkgkwvmdlprr13.jpg" alt="Temhidi" class="logo-img hidden sm:block"/>
-                <span class="font-headline-md text-headline-md text-primary font-bold">تمهيدي</span>
+                <img src="https://res.cloudinary.com/dobbzalqp/image/upload/v1798213448/srn6qqxcy9zto1biqmny.png" alt="6abibi" class="logo-img hidden sm:block"/>
+                <span class="font-headline-md text-headline-md text-primary font-bold">6abibi</span>
             </div>
         </div>
         
@@ -251,7 +251,7 @@
         
         <div class="flex items-center gap-3">
             <!-- ====== CREDIT BALANCE BADGE ====== -->
-            <a href="{% url 'referral_dashboard' %}" class="hidden sm:flex items-center gap-2 bg-amber-50 border border-amber-200 rounded-full px-md py-1.5 hover:bg-amber-100 transition-colors" title="رصيد تمهيدي">
+            <a href="{% url 'referral_dashboard' %}" class="hidden sm:flex items-center gap-2 bg-amber-50 border border-amber-200 rounded-full px-md py-1.5 hover:bg-amber-100 transition-colors" title="رصيد 6abibi">
                 <span class="material-symbols-outlined text-amber-600 text-lg icon-fill">redeem</span>
                 <span class="font-numeral-md text-numeral-md text-amber-700 font-bold">{{ user.naje7_credit.balance|default:0|floatformat:2 }}</span>
                 <span class="font-label-md text-label-md text-amber-600 text-xs">MRU</span>
@@ -303,7 +303,7 @@
     <!-- FAB for AI Assistant (Mobile only) — REMOVED -->
 </div>
 
-<!-- Mobile Bottom Navigation Bar (4 tabs only) -->
+<!-- Mobile Bottom Navigation Bar -->
 <nav class="md:hidden fixed bottom-0 left-0 right-0 bg-surface border-t border-outline-variant z-50 flex justify-around items-center h-[72px] px-sm pb-safe">
     <a href="{% url 'dashboard' %}" class="flex flex-col items-center justify-center gap-1 {% if request.resolver_match.url_name == 'dashboard' %}text-primary{% else %}text-secondary{% endif %} w-16 group">
         <div class="px-4 py-1 rounded-full {% if request.resolver_match.url_name == 'dashboard' %}bg-primary-container{% endif %} mb-1 group-active:scale-95 transition-transform">
@@ -365,7 +365,7 @@
         <div class="flex-1 min-w-0">
             <h4 class="font-bold text-sm text-on-surface mb-1">🔔 فعّل الإشعارات!</h4>
             <p class="text-xs text-secondary mb-3 leading-relaxed">
-                احصل على تنبيهات فورية بالمواد الجديدة والعروض لحظة نزولها.
+                احصل على تنبيهات فورية بالمواد الطبية الجديدة والعروض لحظة نزولها.
             </p>
             <div class="flex gap-2">
                 <button type="button" onclick="enableBrowserNotifications()"
@@ -437,7 +437,6 @@ async function loadNotifications() {
         renderNotifications(data.notifications || []);
         updateBadge(data.unread_count || 0);
 
-        /* Fire browser notifications for the newest unread one (once per id) */
         if (data.notifications && data.notifications.length) {
             maybeShowBrowserNotif(data.notifications);
         }
@@ -553,12 +552,11 @@ document.addEventListener('click', function (e) {
 /* ============================================================
    BROWSER NOTIFICATIONS
    ============================================================ */
-const NJE7_LOGO = "https://res.cloudinary.com/dobbzalqp/image/upload/v1794746301/btnhrwqkgkwvmdlprr13.jpg";
+const NJE7_LOGO = "https://res.cloudinary.com/dobbzalqp/image/upload/v1798213448/srn6qqxcy9zto1biqmny.png";
 let nje7ShownIds = JSON.parse(sessionStorage.getItem('nje7_shown_notifs') || '[]');
 
 function maybeShowBrowserNotif(list) {
     if (!('Notification' in window) || Notification.permission !== 'granted') return;
-    // Only fire for the FIRST unread item to avoid spam
     const fresh = list.find(n => !n.is_read && !nje7ShownIds.includes(n.id));
     if (!fresh) return;
     nje7ShownIds.push(fresh.id);
@@ -597,10 +595,9 @@ function checkNotifPermissionBanner() {
     if (localStorage.getItem('nje7_notif_dismissed') === '1') return;
 
     if (Notification.permission === 'default') {
-        // Wait 4 seconds so the page settles before interrupting the user
         setTimeout(() => banner.classList.remove('hidden'), 4000);
     } else if (Notification.permission === 'granted') {
-        // Already granted — no need to nag
+        // Already granted
     }
 }
 
@@ -613,8 +610,8 @@ function enableBrowserNotifications() {
         dismissNotifBanner();
         if (perm === 'granted') {
             showBrowserNotification(
-                '✅ تم تفعيل إشعارات تمهيدي',
-                'ستصلك المواد الجديدة والعروض فور نزولها.'
+                '✅ تم تفعيل إشعارات 6abibi',
+                'ستصلك المواد الطبية الجديدة والعروض فور نزولها.'
             );
         }
     });
@@ -642,14 +639,11 @@ document.head.appendChild(nje7Style);
 
 /* ---------- Boot ---------- */
 document.addEventListener('DOMContentLoaded', function () {
-    // Only run for authenticated users (base.html is rendered only when logged in anyway)
     loadNotifications();
     checkNotifPermissionBanner();
 
-    // Poll every 60 seconds
     notifPollTimer = setInterval(loadNotifications, 60000);
 
-    // Refresh when tab becomes visible again (cheap & smart)
     document.addEventListener('visibilitychange', function () {
         if (document.visibilityState === 'visible') loadNotifications();
     });
