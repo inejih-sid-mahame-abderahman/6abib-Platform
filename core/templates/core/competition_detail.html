@@ -1,7 +1,7 @@
 {% extends 'core/base.html' %}
 {% load static %}
 
-{% block title %}{{ concours.name }} - تمهيدي{% endblock %}
+{% block title %}{{ concours.name }} - 6abibi{% endblock %}
 
 {% block extra_head %}
 <style>
@@ -19,7 +19,7 @@
         transition: all 0.3s ease;
     }
     .action-card:hover {
-        box-shadow: 0 8px 30px rgba(0,105,72,0.12);
+        box-shadow: 0 8px 30px rgba(0,106,133,0.12);
     }
     .badge-new {
         animation: pulse-badge 2s infinite;
@@ -60,8 +60,6 @@
 
     <!-- ══════════════════════════════════════════════════════════════
          ACTION CARD
-         - Desktop (lg+): right column (col-span-4), sticky, order-2
-         - Mobile (<lg):  appears FIRST (order: -1), no sticky
          ══════════════════════════════════════════════════════════════ -->
     <div class="lg:col-span-4 lg:order-2 mobile-order-action flex flex-col gap-lg">
         <div class="action-card bg-surface-container-lowest border-2 {% if has_access %}border-primary{% else %}border-outline-variant{% endif %} rounded-xl p-lg lg:sticky lg:top-6 shadow-sm">
@@ -128,7 +126,7 @@
                 </div>
                 <div class="flex items-center gap-sm text-on-surface font-body-md text-body-md">
                     <span class="material-symbols-outlined text-primary text-[20px] icon-fill">check_circle</span>
-                    <span>مساعد الذكاء الاصطناعي "تمهيدي"</span>
+                    <span>مساعد الذكاء الاصطناعي "6abibi"</span>
                 </div>
             </div>
 
@@ -156,7 +154,7 @@
     </div>
 
     <!-- ══════════════════════════════════════════════════════════════
-         CONTENT COLUMN — Hero, Stats, Description, Resources
+         CONTENT COLUMN
          ══════════════════════════════════════════════════════════════ -->
     <div class="lg:col-span-8 lg:order-1 mobile-order-content flex flex-col gap-lg">
 
@@ -172,7 +170,7 @@
                         {% if concours.concours_type %}
                             {{ concours.concours_type }}
                         {% else %}
-                            مادة جامعية
+                            مادة طبية
                         {% endif %}
                     </span>
                     <h1 class="font-headline-lg text-headline-lg text-white mb-xs">{{ concours.name }}</h1>
@@ -270,7 +268,6 @@
 {% block extra_js %}
 <script>
     document.addEventListener('DOMContentLoaded', function() {
-        // Smooth scroll for resource links
         document.querySelectorAll('a[href^="#"]').forEach(anchor => {
             anchor.addEventListener('click', function (e) {
                 e.preventDefault();
