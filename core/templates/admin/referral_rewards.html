@@ -1,0 +1,90 @@
+{% extends 'admin/admin_base.html' %}
+{% load static %}
+
+{% block title %}طلبات المكافآت | Naje7 Admin{% endblock %}
+
+{% block content %}
+<div class="max-w-[1400px] mx-auto">
+    <!-- Page Header -->
+    <div class="flex justify-between items-center mb-lg">
+        <div>
+            <h1 class="font-headline-lg text-headline-lg text-on-surface">طلبات المكافآت</h1>
+            <p class="font-body-md text-body-md text-on-surface-variant mt-1">مراجعة طلبات الحصول على المسابقات المجانية</p>
+        </div>
+        <a href="{% url 'admin_referral_list' %}" class="border border-outline-variant text-on-surface-variant px-sm py-2 rounded-lg hover:bg-surface-container transition-colors">
+            العودة للإحالات
+        </a>
+    </div>
+    
+    <!-- Pending Requests -->
+    <div class="bg-surface-container-lowest rounded-xl border border-outline-variant overflow-hidden mb-lg">
+        <div class="p-md border-b border-outline-variant">
+            <h2 class="font-headline-md text-headline-md text-on-surface">طلبات معلقة ({{ pending_count }})</h2>
+        </div>
+        
+        <div class="divide-y divide-outline-variant">
+            {% for request in reward_requests %}
+            <div class="p-md flex flex-col md:flex-row justify-between items-start md:items-center gap-md">
+                <div class="flex-1">
+                    <div class="flex items-center gap-3 mb-2">
+                        <div class="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center">
+                            <span class="material-symbols-outlined text-primary">person</span>
+                        </div>
+                        <div>
+                            <p class="font-body-md text-body-md font-bold text-on-surface">{{ request.user.get_full_name|default:request.user.username }}</p>
+                            <p class="font-label-md text-label-md text-secondary text-xs" dir="ltr">{{ request.user.phone_number }}</p>
+                        </div>
+                    </div>
+                    <p class="font-body-md text-body-md text-secondary">المسابقة: <span class="font-bold text-on-surface">{{ request.concours.name }}</span></p>
+                    <div class="flex gap-4 mt-2 text-sm">
+                        <span class="text-secondary">التكلفة: <span class="font-bold text-on-surface">{{ request.cost }} MRU</span></span>
+                        <span class="text-secondary">الرصيد: <span class="font-bold text-primary">{{ request.user.naje7_credit.balance|floatformat:2 }} MRU</span></span>
+                        <span class="text-secondary">المتبقي: <span class="font-bold text-on-surface">{{ request.user.naje7_credit.balance|add:"-250"|floatformat:2 }} MRU</span></span>
+                    </div>
+                </div>
+                <div class="flex gap-2">
+                    <form method="POST" class="inline">
+                        {% csrf_token %}
+                        <input type="hidden" name="request_id" value="{{ request.id }}">
+                        <input type="hidden" name="action" value="approve">
+                        <button type="submit" class="bg-[#059669] text-white px-lg py-2 rounded-lg font-label-md text-label-md hover:bg-[#047857] transition-colors">
+                            موافقة
+                        </button>
+                    </form>
+                    <form method="POST" class="inline">
+                        {% csrf_token %}
+                        <input type="hidden" name="request_id" value="{{ request.id }}">
+                        <input type="hidden" name="action" value="reject">
+                        <button type="submit" class="bg-error text-white px-lg py-2 rounded-lg font-label-md text-label-md hover:bg-error-container transition-colors">
+                            رفض
+                        </button>
+                    </form>
+                </div>
+            </div>
+            {% empty %}
+            <div class="p-md text-center py-8 text-secondary">لا توجد طلبات معلقة</div>
+            {% endfor %}
+        </div>
+    </div>
+    
+    <!-- Approved Requests -->
+    <div class="bg-surface-container-lowest rounded-xl border border-outline-variant overflow-hidden">
+        <div class="p-md border-b border-outline-variant">
+            <h2 class="font-headline-md text-headline-md text-on-surface">آخر الطلبات الموافق عليها</h2>
+        </div>
+        <div class="divide-y divide-outline-variant">
+            {% for request in approved_requests %}
+            <div class="p-md flex justify-between items-center">
+                <div>
+                    <p class="font-body-md text-body-md font-bold text-on-surface">{{ request.user.get_full_name|default:request.user.username }}</p>
+                    <p class="font-body-md text-body-md text-secondary">{{ request.concours.name }}</p>
+                </div>
+                <span class="inline-flex px-2 py-1 rounded-full text-xs font-semibold bg-[#d1fae5] text-[#065f46]">✅ تم التفعيل</span>
+            </div>
+            {% empty %}
+            <div class="p-md text-center py-8 text-secondary">لا توجد طلبات موافق عليها</div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endblock %}

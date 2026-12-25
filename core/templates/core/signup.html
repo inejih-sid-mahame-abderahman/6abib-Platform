@@ -1,0 +1,261 @@
+{% load static %}
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+
+    <title>أنشئ حسابك في تمهيدي | Temhidi</title>
+    <meta name="description" content="سجل في تمهيدي - منصة موريتانية رقمية للتحضير لمواد كلية الاقتصاد والتسيير عبر اختبارات QCM.">
+    <meta name="keywords" content="تمهيدي, Temhidi, مواد, كلية الاقتصاد والتسيير, QCM Mauritanie">
+    <meta name="author" content="Temhidi">
+    <meta name="robots" content="index, follow">
+
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="أنشئ حسابك في تمهيدي | Temhidi">
+    <meta property="og:description" content="انضم إلى آلاف الطلبة وابدأ رحلة الاستعداد لموادك.">
+    <meta property="og:image" content="https://res.cloudinary.com/dobbzalqp/image/upload/v1794746301/btnhrwqkgkwvmdlprr13.jpg">
+    <meta property="og:site_name" content="Temhidi">
+    <meta property="og:locale" content="ar_MR">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="أنشئ حسابك في تمهيدي | Temhidi">
+    <meta name="twitter:description" content="انضم إلى آلاف الطلبة وابدأ رحلة الاستعداد لموادك.">
+    <meta name="twitter:image" content="https://res.cloudinary.com/dobbzalqp/image/upload/v1794746301/btnhrwqkgkwvmdlprr13.jpg">
+
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="Temhidi">
+    <link rel="apple-touch-icon" href="https://res.cloudinary.com/dobbzalqp/image/upload/v1794746301/btnhrwqkgkwvmdlprr13.jpg">
+    <link rel="icon" href="https://res.cloudinary.com/dobbzalqp/image/upload/v1794746301/btnhrwqkgkwvmdlprr13.jpg" type="image/jpeg">
+    <meta name="theme-color" content="#0B3D2E">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+
+    <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#006948",
+                        "primary-container": "#00855d",
+                        "primary-fixed": "#85f8c4",
+                        "on-primary": "#ffffff",
+                        "on-primary-container": "#f5fff7",
+                        "surface": "#f8f9ff",
+                        "on-surface": "#0b1c30",
+                        "surface-container": "#e5eeff",
+                        "surface-container-lowest": "#ffffff",
+                        "outline-variant": "#bccac0",
+                        "on-surface-variant": "#3d4a42",
+                        "error": "#ba1a1a",
+                        "error-container": "#ffdad6",
+                        "on-error-container": "#93000a",
+                        "secondary": "#565e74",
+                    },
+                    fontFamily: {
+                        arabic: ['IBM Plex Sans Arabic', 'sans-serif'],
+                        numeral: ['IBM Plex Sans', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body { font-family: 'IBM Plex Sans Arabic', sans-serif; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        input[type="text"], input[type="password"], input[type="tel"], input[type="email"] {
+            text-align: right;
+        }
+        input::placeholder { color: #9ca3af; }
+    </style>
+</head>
+<body class="min-h-screen bg-gradient-to-b from-[#f0fdf4] via-[#f8f9ff] to-[#e5eeff] flex items-center justify-center p-4 antialiased">
+
+    <div class="w-full max-w-md">
+
+        <!-- Logo & Header -->
+        <div class="text-center mb-6">
+            <a href="/" class="inline-flex flex-col items-center justify-center gap-2 mb-3">
+                <img src="https://res.cloudinary.com/dobbzalqp/image/upload/v1794746301/btnhrwqkgkwvmdlprr13.jpg"
+                     alt="Temhidi"
+                     class="w-14 h-14 rounded-xl object-cover shadow-md"/>
+                <span class="text-3xl font-bold text-primary">تمهيدي</span>
+            </a>
+            <h1 class="text-2xl font-bold text-on-surface mb-1">أنشئ حسابك</h1>
+            <p class="text-sm text-secondary">انضم إلينا وابدأ رحلتك نحو النجاح</p>
+        </div>
+
+        <!-- Card -->
+        <div class="bg-white rounded-2xl shadow-lg border border-outline-variant overflow-hidden">
+
+            <!-- Messages -->
+            {% if messages %}
+            <div class="px-6 pt-5 space-y-2">
+                {% for message in messages %}
+                <div class="p-3 rounded-lg text-sm {% if message.tags == 'error' %}bg-error-container text-on-error-container{% else %}bg-[#ecfdf5] text-primary{% endif %}">
+                    {{ message }}
+                </div>
+                {% endfor %}
+            </div>
+            {% endif %}
+
+            <!-- Form -->
+            <form method="post" class="p-6 space-y-5">
+                {% csrf_token %}
+
+                <!-- Full Name -->
+                <div>
+                    <label for="id_full_name" class="block text-sm font-semibold text-on-surface mb-2">
+                        الاسم الكامل
+                    </label>
+                    <div class="relative">
+                        <span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-secondary text-[20px] pointer-events-none">person</span>
+                        <input type="text"
+                               name="full_name"
+                               id="id_full_name"
+                               required
+                               value="{{ form.full_name.value|default:'' }}"
+                               placeholder="مثال: محمد أحمد"
+                               class="w-full rounded-xl border border-outline-variant bg-white py-3 pr-11 pl-3 text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none transition-colors text-base">
+                    </div>
+                    {% if form.full_name.errors %}
+                    <p class="text-error text-xs mt-1">{{ form.full_name.errors.0 }}</p>
+                    {% endif %}
+                </div>
+
+                <!-- Phone Number -->
+                <div>
+                    <label for="id_phone_number" class="block text-sm font-semibold text-on-surface mb-2">
+                        رقم الهاتف
+                    </label>
+                    <div class="relative">
+                        <span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-secondary text-[20px] pointer-events-none">phone</span>
+                        <input type="tel"
+                               name="phone_number"
+                               id="id_phone_number"
+                               required
+                               value="{{ form.phone_number.value|default:'' }}"
+                               placeholder="مثال: 3XXXXXXX"
+                               dir="ltr"
+                               style="text-align: left; padding-left: 3rem; padding-right: 3rem;"
+                               class="w-full rounded-xl border border-outline-variant bg-white py-3 text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none transition-colors text-base">
+                        <span class="absolute left-3 top-1/2 -translate-y-1/2 text-xs font-bold text-secondary pointer-events-none">MR</span>
+                    </div>
+                    <p class="text-xs text-secondary mt-1">سيتم استخدام هذا الرقم لتسجيل الدخول</p>
+                    {% if form.phone_number.errors %}
+                    <p class="text-error text-xs mt-1">{{ form.phone_number.errors.0 }}</p>
+                    {% endif %}
+                </div>
+
+                <!-- Password -->
+                <div>
+                    <label for="id_password1" class="block text-sm font-semibold text-on-surface mb-2">
+                        كلمة المرور
+                    </label>
+                    <div class="relative">
+                        <span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-secondary text-[20px] pointer-events-none">lock</span>
+                        <input type="password"
+                               name="password1"
+                               id="id_password1"
+                               required
+                               placeholder="••••••••"
+                               class="w-full rounded-xl border border-outline-variant bg-white py-3 pr-11 pl-11 text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none transition-colors text-base">
+                        <button type="button"
+                                onclick="togglePassword('id_password1', 'eye1')"
+                                class="absolute left-3 top-1/2 -translate-y-1/2 text-secondary hover:text-primary focus:outline-none">
+                            <span class="material-symbols-outlined text-[20px]" id="eye1">visibility_off</span>
+                        </button>
+                    </div>
+                    {% if form.password1.errors %}
+                    <p class="text-error text-xs mt-1">{{ form.password1.errors.0 }}</p>
+                    {% endif %}
+                </div>
+
+                <!-- Confirm Password -->
+                <div>
+                    <label for="id_password2" class="block text-sm font-semibold text-on-surface mb-2">
+                        تأكيد كلمة المرور
+                    </label>
+                    <div class="relative">
+                        <span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-secondary text-[20px] pointer-events-none">lock_reset</span>
+                        <input type="password"
+                               name="password2"
+                               id="id_password2"
+                               required
+                               placeholder="••••••••"
+                               class="w-full rounded-xl border border-outline-variant bg-white py-3 pr-11 pl-3 text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none transition-colors text-base">
+                    </div>
+                    {% if form.password2.errors %}
+                    <p class="text-error text-xs mt-1">{{ form.password2.errors.0 }}</p>
+                    {% endif %}
+                </div>
+
+                <!-- Terms -->
+                <div class="flex items-start gap-2 pt-1">
+                    <input type="checkbox"
+                           name="terms"
+                           id="id_terms"
+                           required
+                           class="mt-1 w-4 h-4 rounded border-outline-variant text-primary focus:ring-primary cursor-pointer">
+                    <label for="id_terms" class="text-xs text-secondary cursor-pointer leading-relaxed">
+                        أوافق على <a href="#" class="text-primary font-semibold hover:underline">شروط الاستخدام</a> و <a href="#" class="text-primary font-semibold hover:underline">سياسة الخصوصية</a>
+                    </label>
+                </div>
+                {% if form.terms.errors %}
+                <p class="text-error text-xs">{{ form.terms.errors.0 }}</p>
+                {% endif %}
+
+                <!-- Submit -->
+                <button type="submit"
+                        class="w-full py-3.5 rounded-xl bg-primary hover:bg-primary-container text-white font-bold text-base transition-all shadow-md hover:shadow-lg active:scale-[0.98] flex items-center justify-center gap-2">
+                    <span class="material-symbols-outlined text-[20px]">person_add</span>
+                    إنشاء الحساب
+                </button>
+            </form>
+
+            <!-- Divider -->
+            <div class="px-6">
+                <div class="flex items-center gap-3">
+                    <div class="flex-1 h-px bg-outline-variant"></div>
+                    <span class="text-xs text-secondary">أو</span>
+                    <div class="flex-1 h-px bg-outline-variant"></div>
+                </div>
+            </div>
+
+            <!-- Login Link -->
+            <div class="p-6 text-center">
+                <p class="text-sm text-secondary">
+                    لديك حساب بالفعل؟
+                    <a href="{% url 'login' %}" class="text-primary font-bold hover:underline">سجل دخولك</a>
+                </p>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <p class="text-center text-xs text-secondary mt-6">
+            © 2026 تمهيدي — منصة التحضير لمواد كلية الاقتصاد والتسيير
+        </p>
+    </div>
+
+    <script>
+        function togglePassword(inputId, iconId) {
+            const input = document.getElementById(inputId);
+            const icon = document.getElementById(iconId);
+            if (input.type === 'password') {
+                input.type = 'text';
+                icon.textContent = 'visibility';
+            } else {
+                input.type = 'password';
+                icon.textContent = 'visibility_off';
+            }
+        }
+    </script>
+</body>
+</html>

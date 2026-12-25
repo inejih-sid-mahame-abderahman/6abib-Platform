@@ -1,0 +1,20 @@
+{% extends 'admin/admin_base.html' %}
+
+{% block title %}حذف سجل — Naje7 Admin{% endblock %}
+
+{% block content %}
+<div class="max-w-lg mx-auto text-center py-12">
+    <div class="w-16 h-16 bg-error-container rounded-full flex items-center justify-center mx-auto mb-4">
+        <span class="material-symbols-outlined text-error text-3xl">warning</span>
+    </div>
+    <h2 class="font-headline-lg text-headline-lg font-bold text-on-surface mb-2">تأكيد الحذف</h2>
+    <p class="font-body-md text-body-md text-secondary mb-6">
+        هل أنت متأكد من حذف سجل الدفعة للمورد "{{ record.resource.title }}" ({{ record.amount }} MRU)؟
+    </p>
+    <form method="post" class="flex gap-3 justify-center">
+        {% csrf_token %}
+        <button type="submit" class="bg-error text-on-error px-lg py-3 rounded-lg font-label-md text-label-md font-bold">نعم، احذف</button>
+        <a href="{% url 'admin_paid_resource_list' %}" class="px-lg py-3 rounded-lg border border-outline-variant font-label-md text-label-md">إلغاء</a>
+    </form>
+</div>
+{% endblock %}

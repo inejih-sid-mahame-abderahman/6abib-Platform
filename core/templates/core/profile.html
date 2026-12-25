@@ -1,0 +1,139 @@
+{% extends 'core/base.html' %}
+{% load static %}
+
+{% block title %}الملف الشخصي | تمهيدي{% endblock %}
+
+{% block content %}
+<div class="max-w-4xl mx-auto">
+    <!-- Page Header -->
+    <div class="bg-surface rounded-xl border border-outline-variant p-lg mb-lg">
+        <div class="flex flex-col md:flex-row items-center gap-lg">
+            <!-- Avatar -->
+            <div class="w-24 h-24 rounded-full bg-surface-container-highest overflow-hidden border-2 border-primary flex items-center justify-center text-primary text-4xl font-bold shrink-0">
+                {% if user.profile_picture %}
+                    <img src="{{ user.profile_picture.url }}" alt="{{ user.get_full_name }}" class="w-full h-full object-cover"/>
+                {% else %}
+                    {{ user.first_name|first|default:user.username|first|upper }}
+                {% endif %}
+            </div>
+
+            <!-- User Info -->
+            <div class="flex-1 text-center md:text-right">
+                <h1 class="font-headline-lg text-headline-lg text-on-surface mb-2">
+                    {{ user.get_full_name|default:user.username }}
+                </h1>
+                <div class="flex flex-wrap justify-center md:justify-start gap-md">
+                    <span class="flex items-center gap-1 text-secondary">
+                        <span class="material-symbols-outlined text-sm">phone</span>
+                        <span dir="ltr">{{ user.phone_number }}</span>
+                    </span>
+                    {% if user.email %}
+                    <span class="flex items-center gap-1 text-secondary">
+                        <span class="material-symbols-outlined text-sm">email</span>
+                        <span dir="ltr">{{ user.email }}</span>
+                    </span>
+                    {% endif %}
+                    <span class="flex items-center gap-1 text-secondary">
+                        <span class="material-symbols-outlined text-sm">calendar_today</span>
+                        عضو منذ {{ user.date_joined|date:"Y/m" }}
+                    </span>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="flex flex-wrap gap-2">
+                <a href="#" class="bg-primary text-on-primary px-sm py-2 rounded-lg font-label-md text-label-md hover:bg-tertiary-container transition-colors flex items-center gap-2">
+                    <span class="material-symbols-outlined text-sm">edit</span>
+                    تعديل الملف
+                </a>
+                <a href="{% url 'logout' %}" class="bg-error text-on-error px-sm py-2 rounded-lg font-label-md text-label-md hover:bg-error-container hover:text-on-error-container transition-colors flex items-center gap-2">
+                    <span class="material-symbols-outlined text-sm">logout</span>
+                    تسجيل الخروج
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Stats Grid -->
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-md mb-lg">
+        <div class="bg-surface rounded-xl border border-outline-variant p-md text-center">
+            <p class="font-numeral-xl text-numeral-xl text-primary font-bold">{{ total_attempts }}</p>
+            <p class="font-label-md text-label-md text-secondary mt-1">إجمالي المحاولات</p>
+        </div>
+        <div class="bg-surface rounded-xl border border-outline-variant p-md text-center">
+            <p class="font-numeral-xl text-numeral-xl text-[#059669] font-bold">{{ completed_count }}</p>
+            <p class="font-label-md text-label-md text-secondary mt-1">مكتملة</p>
+        </div>
+        <div class="bg-surface rounded-xl border border-outline-variant p-md text-center">
+            <p class="font-numeral-xl text-numeral-xl text-[#F59E0B] font-bold">{{ avg_score }}</p>
+            <p class="font-label-md text-label-md text-secondary mt-1">متوسط الدرجات</p>
+        </div>
+        <div class="bg-surface rounded-xl border border-outline-variant p-md text-center">
+            <p class="font-numeral-xl text-numeral-xl text-primary font-bold">{{ accuracy }}%</p>
+            <p class="font-label-md text-label-md text-secondary mt-1">الدقة</p>
+        </div>
+    </div>
+
+    <!-- My Subjects -->
+    <div class="bg-surface rounded-xl border border-outline-variant p-lg mb-lg">
+        <div class="flex justify-between items-center mb-md">
+            <h2 class="font-headline-md text-headline-md text-on-surface">موادي</h2>
+            <a href="{% url 'my_concours' %}" class="text-primary font-label-md text-label-md hover:underline flex items-center gap-1">
+                عرض الكل
+                <span class="material-symbols-outlined text-sm">arrow_back</span>
+            </a>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-md">
+            {% for access in user_accesses|slice:":4" %}
+            <div class="bg-surface-container-low rounded-xl border border-outline-variant p-md flex items-center gap-md">
+                <div class="w-12 h-12 rounded-lg bg-surface-container-high flex items-center justify-center shrink-0">
+                    <span class="material-symbols-outlined text-primary">emoji_events</span>
+                </div>
+                <div class="flex-1 min-w-0">
+                    <p class="font-body-md text-body-md text-on-surface font-bold truncate">{{ access.concours.name }}</p>
+                    <p class="font-label-md text-label-md text-secondary text-xs">{{ access.concours.question_count }} سؤال</p>
+                </div>
+                <a href="{% url 'competition_detail' access.concours.id %}" class="text-primary hover:text-primary-container">
+                    <span class="material-symbols-outlined">chevron_left</span>
+                </a>
+            </div>
+            {% empty %}
+            <div class="md:col-span-2 text-center py-8">
+                <span class="material-symbols-outlined text-4xl text-secondary">library_books</span>
+                <p class="font-body-md text-body-md text-secondary mt-2">لا توجد مواد مشتركة بعد</p>
+                <a href="{% url 'dashboard' %}" class="text-primary font-label-md text-label-md hover:underline">استكشف المواد</a>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <!-- Recent Payments -->
+    <div class="bg-surface rounded-xl border border-outline-variant p-lg">
+        <h2 class="font-headline-md text-headline-md text-on-surface mb-md">سجل المدفوعات</h2>
+
+        <div class="divide-y divide-outline-variant">
+            {% for payment in payments %}
+            <div class="py-3 flex justify-between items-center">
+                <div>
+                    <p class="font-body-md text-body-md text-on-surface">{{ payment.concours.name }}</p>
+                    <p class="font-label-md text-label-md text-secondary text-xs">{{ payment.created_at|date:"Y/m/d H:i" }}</p>
+                </div>
+                <div class="text-left">
+                    <p class="font-numeral-md text-numeral-md text-primary">{{ payment.amount }} MRU</p>
+                    {% if payment.status == 'approved' %}
+                    <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-semibold bg-[#d1fae5] text-[#065f46]">مكتمل</span>
+                    {% elif payment.status == 'pending' %}
+                    <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-semibold bg-[#fef3c7] text-[#92400e]">معلق</span>
+                    {% else %}
+                    <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-semibold bg-[#fee2e2] text-[#991b1b]">مرفوض</span>
+                    {% endif %}
+                </div>
+            </div>
+            {% empty %}
+            <p class="text-center text-secondary py-4">لا توجد مدفوعات</p>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endblock %}

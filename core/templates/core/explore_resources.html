@@ -1,0 +1,278 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>جميع الموارد | تمهيدي Temhidi</title>
+  <meta name="description" content="تصفح جميع الموارد التعليمية المتاحة على منصة تمهيدي.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,300..500,0..1,-25..0" rel="stylesheet">
+
+  <style>
+    :root {
+      --emerald-900: #063C2B;
+      --emerald-800: #0B6B4F;
+      --emerald-700: #0E8562;
+      --emerald-500: #2FA97C;
+      --emerald-100: #E4F5EC;
+      --bg: #F6F4EE;
+      --surface: #FFFFFF;
+      --surface-2: #EFEDE4;
+      --surface-3: #E3E0D4;
+      --border: #DAD6C8;
+      --text: #12211D;
+      --text-muted: #54655F;
+      --text-soft: #7C8B84;
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 22px;
+      --radius-full: 999px;
+      --shadow-md: 0 8px 24px rgba(10,26,34,.08);
+      --font-ar: 'IBM Plex Sans Arabic', sans-serif;
+      --font-mono: 'IBM Plex Mono', monospace;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-ar);
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    .material-symbols-outlined {
+      font-family: 'Material Symbols Outlined';
+      font-size: 24px;
+      line-height: 1;
+      display: inline-block;
+      direction: ltr;
+      -webkit-font-feature-settings: 'liga';
+      -webkit-font-smoothing: antialiased;
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    .wrap { max-width: 1240px; margin-inline: auto; padding-inline: 24px; }
+    @media (max-width:640px){ .wrap { padding-inline: 16px; } }
+
+    .navbar {
+      position: sticky; top: 0; z-index: 100;
+      height: 76px; display: flex; align-items: center;
+      background: rgba(255,255,255,.88);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 22px; }
+    .brand-logo {
+      width: 40px; height: 40px; border-radius: 10px;
+      object-fit: cover; box-shadow: var(--shadow-sm); flex-shrink: 0;
+      background: var(--surface-2);
+    }
+    .brand-text-ar { font-size: 20px; font-weight: 700; line-height: 1.2; display: block; }
+    .brand-latin {
+      font-family: 'IBM Plex Sans', sans-serif; color: var(--emerald-700);
+      font-size: 12px; font-weight: 600; letter-spacing: .08em;
+      display: block; line-height: 1.2;
+    }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      font-weight: 600; font-size: 15px; padding: 12px 22px;
+      border-radius: var(--radius-md); border: 1.5px solid transparent;
+      transition: all .18s ease; cursor: pointer; white-space: nowrap;
+    }
+    .btn-primary { background: var(--emerald-800); color: #fff; }
+    .btn-primary:hover { background: var(--emerald-700); }
+    .btn-secondary { background: transparent; color: var(--text); border-color: var(--border); }
+    .btn-secondary:hover { border-color: var(--emerald-700); color: var(--emerald-700); background: var(--emerald-100); }
+    .btn-sm { padding: 9px 16px; font-size: 14px; }
+
+    .hero-mini {
+      padding-block: 60px 40px;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+    }
+    .hero-mini .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 13px; font-weight: 600;
+      color: var(--emerald-700); background: var(--emerald-100);
+      padding: 6px 14px; border-radius: var(--radius-full);
+    }
+    .hero-mini h1 {
+      font-size: clamp(28px, 4vw, 42px);
+      font-weight: 700; line-height: 1.3;
+      margin: 16px 0 12px;
+    }
+    .hero-mini p { color: var(--text-muted); font-size: 17px; }
+
+    .resources-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      padding-block: 48px;
+    }
+    @media (max-width:980px) { .resources-grid { grid-template-columns: 1fr 1fr; } }
+    @media (max-width:640px) { .resources-grid { grid-template-columns: 1fr; } }
+
+    .resource-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      display: flex; flex-direction: column;
+      transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+      cursor: pointer;
+    }
+    .resource-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-md); border-color: var(--emerald-500); }
+    .resource-visual {
+      height: 140px;
+      background: linear-gradient(135deg, var(--surface-3), var(--surface-2));
+      display: flex; align-items: center; justify-content: center;
+      position: relative;
+    }
+    .resource-visual .material-symbols-outlined { font-size: 48px; color: var(--emerald-700); opacity: 0.8; }
+    .resource-lock {
+      position: absolute; top: 12px; inset-inline-end: 12px;
+      background: rgba(0,0,0,0.65); color: #fff;
+      width: 34px; height: 34px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      backdrop-filter: blur(4px);
+      border: 1px solid rgba(255,255,255,0.2);
+    }
+    .resource-lock .material-symbols-outlined { font-size: 18px; color: #fff; opacity: 1; }
+
+    .resource-body {
+      padding: 24px;
+      display: flex; flex-direction: column; gap: 10px;
+      flex: 1;
+    }
+    .resource-body h3 { font-size: 17px; font-weight: 700; line-height: 1.4; margin: 0; }
+    .resource-desc {
+      font-size: 14px; color: var(--text-muted); line-height: 1.6;
+      flex: 1;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .resource-meta {
+      display: flex; gap: 10px;
+      font-size: 12.5px; color: var(--text-soft);
+      font-weight: 600; text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .resource-meta span { display: flex; align-items: center; gap: 4px; }
+    .resource-meta .material-symbols-outlined { font-size: 15px; }
+    .resource-footer {
+      margin-top: auto; padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+    .resource-footer .btn { width: 100%; font-size: 14px; padding: 10px 16px; }
+
+    .empty-state {
+      text-align: center; padding: 80px 20px; color: var(--text-muted);
+      grid-column: 1/-1;
+    }
+    .empty-state .material-symbols-outlined { font-size: 60px; opacity: .4; }
+
+    footer {
+      padding-block: 40px;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      color: var(--text-soft);
+      font-size: 14px;
+      margin-top: 40px;
+    }
+  </style>
+</head>
+<body>
+
+<!-- ============ NAVBAR ============ -->
+<nav class="navbar">
+  <div class="wrap nav-inner">
+    <a href="{% url 'home' %}" class="brand">
+      <img class="brand-logo"
+           src="https://res.cloudinary.com/dobbzalqp/image/upload/v1794746301/btnhrwqkgkwvmdlprr13.jpg"
+           alt="Temhidi"/>
+      <span>
+        <span class="brand-text-ar">تمهيدي</span>
+        <span class="brand-latin">TEMHIDI</span>
+      </span>
+    </a>
+    <div style="display:flex; gap:10px; align-items:center;">
+      <a href="{% url 'home' %}" class="btn btn-secondary btn-sm">
+        <span class="material-symbols-outlined" style="font-size:18px;">arrow_forward</span>
+        <span>رجوع للرئيسية</span>
+      </a>
+      <a href="{% url 'signup' %}" class="btn btn-primary btn-sm">تسجيل جديد</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ============ HERO ============ -->
+<header class="hero-mini">
+  <div class="wrap">
+    <span class="eyebrow">
+      <span class="material-symbols-outlined" style="font-size:16px;">folder_open</span>
+      كل الموارد
+    </span>
+    <h1>مكتبة الموارد الكاملة</h1>
+    <p>{{ total_resources }} مورد تعليمي متاح للتحميل</p>
+  </div>
+</header>
+
+<!-- ============ GRID ============ -->
+<main class="wrap">
+  <div class="resources-grid">
+    {% for resource in resources %}
+      <div class="resource-card" onclick="window.location.href='{% url 'resource_detail' resource.id %}'">
+        <div class="resource-visual">
+          <div class="resource-lock" title="يتطلب شراء مادة">
+            <span class="material-symbols-outlined">lock</span>
+          </div>
+          {% if resource.resource_type == 'pdf' %}
+            <span class="material-symbols-outlined">picture_as_pdf</span>
+          {% elif resource.resource_type == 'doc' %}
+            <span class="material-symbols-outlined">description</span>
+          {% elif resource.resource_type == 'video' %}
+            <span class="material-symbols-outlined">play_circle</span>
+          {% elif resource.resource_type == 'link' %}
+            <span class="material-symbols-outlined">link</span>
+          {% else %}
+            <span class="material-symbols-outlined">folder</span>
+          {% endif %}
+        </div>
+        <div class="resource-body">
+          <div class="resource-meta">
+            <span><span class="material-symbols-outlined">category</span>{{ resource.category|default:"عام" }}</span>
+            <span><span class="material-symbols-outlined">label</span>{{ resource.get_resource_type_display|default:"ملف" }}</span>
+          </div>
+          <h3>{{ resource.title }}</h3>
+          <p class="resource-desc">{{ resource.description|default:"لا يوجد وصف متاح." }}</p>
+          <div class="resource-footer">
+            <a href="{% url 'resource_detail' resource.id %}" class="btn btn-secondary" onclick="event.stopPropagation();">
+              <span class="material-symbols-outlined" style="font-size:18px;">lock_open</span>
+              <span>اشترِ مادة للوصول</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    {% empty %}
+      <div class="empty-state">
+        <span class="material-symbols-outlined">folder_off</span>
+        <p style="margin-top:12px; font-size:18px; font-weight:600;">لا توجد موارد متاحة حالياً</p>
+        <p style="margin-top:6px;">عُد قريباً لمشاهدة الموارد الجديدة</p>
+      </div>
+    {% endfor %}
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">© 2026 تمهيدي — جميع الحقوق محفوظة</div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,518 @@
+{% extends 'core/base.html' %}
+{% load static %}
+
+{% block title %}الدفع - تمهيدي{% endblock %}
+
+{% block extra_head %}
+<style>
+    .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    .fill-icon {
+        font-variation-settings: 'FILL' 1;
+    }
+
+    /* Minimalist Radio Button Styling */
+    input[type="radio"] {
+        appearance: none;
+        background-color: #fff;
+        margin: 0;
+        font: inherit;
+        color: currentColor;
+        width: 1.15em;
+        height: 1.15em;
+        border: 2px solid #bccac0;
+        border-radius: 50%;
+        display: grid;
+        place-content: center;
+        cursor: pointer;
+    }
+    input[type="radio"]::before {
+        content: "";
+        width: 0.65em;
+        height: 0.65em;
+        border-radius: 50%;
+        transform: scale(0);
+        transition: 120ms transform ease-in-out;
+        box-shadow: inset 1em 1em #006948;
+    }
+    input[type="radio"]:checked::before {
+        transform: scale(1);
+    }
+    input[type="radio"]:checked {
+        border-color: #006948;
+    }
+
+    /* Payment cards */
+    .payment-card {
+        transition: all 0.2s ease-in-out;
+        cursor: pointer;
+        min-height: 210px;
+    }
+    .payment-card:hover {
+        border-color: #006948;
+        background-color: #eff4ff;
+    }
+    .payment-card-selected {
+        border-color: #006948 !important;
+        background-color: #eff4ff !important;
+        box-shadow: 0 0 0 3px rgba(0, 105, 72, 0.12);
+    }
+
+    .payment-logo {
+        width: 64px;
+        height: 64px;
+        border-radius: 14px;
+        object-fit: contain;
+        background: white;
+        padding: 6px;
+        border: 1px solid #e1e2ed;
+        flex-shrink: 0;
+    }
+    @media (max-width: 480px) {
+        .payment-logo {
+            width: 56px;
+            height: 56px;
+            padding: 4px;
+        }
+    }
+
+    .card-account-number {
+        font-family: 'IBM Plex Sans', sans-serif;
+        font-weight: 700;
+        letter-spacing: 0.1em;
+        color: #0b1c30;
+        font-size: 15px;
+        direction: ltr;
+    }
+
+    .card-copy-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        width: 100%;
+        padding: 8px 12px;
+        border-radius: 10px;
+        background: #ffffff;
+        border: 1.5px solid #006948;
+        color: #006948;
+        cursor: pointer;
+        transition: all 0.15s ease;
+        font-family: 'IBM Plex Sans Arabic', sans-serif;
+        font-weight: 700;
+        font-size: 14px;
+        line-height: 1;
+    }
+    .card-copy-btn:hover {
+        background: #006948;
+        color: #ffffff;
+    }
+    .card-copy-btn:active { transform: scale(0.97); }
+    .card-copy-btn .material-symbols-outlined {
+        font-size: 20px;
+        font-variation-settings: 'FILL' 0;
+    }
+    .card-copy-btn.copied {
+        background: #059669;
+        color: #ffffff;
+        border-color: #059669;
+    }
+
+    /* WhatsApp — now the main CTA, bigger + animated */
+    .whatsapp-btn {
+        background: #25D366;
+        transition: all 0.2s ease;
+        box-shadow: 0 6px 20px rgba(37, 211, 102, 0.35);
+    }
+    .whatsapp-btn:hover {
+        background: #128C7E;
+        transform: scale(1.01);
+        box-shadow: 0 8px 26px rgba(18, 140, 126, 0.45);
+    }
+
+    /* Step indicator */
+    .step-circle {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 600;
+        font-size: 18px;
+        transition: all 0.3s ease;
+        position: relative;
+        z-index: 1;
+    }
+    .step-circle.active { background: #006948; color: white; }
+    .step-circle.completed { background: #006948; color: white; }
+    .step-circle.inactive {
+        background: #f1f5f9;
+        color: #64748b;
+        border: 2px solid #e2e8f0;
+    }
+    .step-connector {
+        flex: 1;
+        height: 2px;
+        background: #e2e8f0;
+        position: relative;
+    }
+    .step-connector.active { background: #006948; }
+
+    /* Toast */
+    #copy-toast {
+        position: fixed;
+        bottom: 32px;
+        left: 50%;
+        transform: translateX(-50%) translateY(20px);
+        background: #0b1c30;
+        color: #ffffff;
+        padding: 14px 28px;
+        border-radius: 14px;
+        font-family: 'IBM Plex Sans Arabic', sans-serif;
+        font-size: 16px;
+        font-weight: 600;
+        box-shadow: 0 12px 32px rgba(0,0,0,0.25);
+        z-index: 9999;
+        opacity: 0;
+        pointer-events: none;
+        transition: all 0.3s ease;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+    #copy-toast.show {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0);
+    }
+    #copy-toast .material-symbols-outlined {
+        font-size: 22px;
+        font-variation-settings: 'FILL' 1;
+        color: #68dba9;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="flex flex-col lg:flex-row gap-lg">
+    <!-- Left Column: Payment Details & Flow -->
+    <div class="w-full lg:w-2/3 flex flex-col gap-lg">
+        <!-- Step Indicator -->
+        <div class="flex items-center w-full relative mb-2">
+            <div class="flex flex-col items-center gap-1">
+                <div class="step-circle {% if current_step >= 1 %}completed{% else %}active{% endif %}">
+                    {% if current_step > 1 %}
+                    <span class="material-symbols-outlined text-[20px] fill-icon">check</span>
+                    {% else %}
+                    1
+                    {% endif %}
+                </div>
+                <span class="font-label-md text-label-md {% if current_step >= 1 %}text-primary font-bold{% else %}text-secondary{% endif %}">اختيار الباقة</span>
+            </div>
+            <div class="step-connector {% if current_step > 1 %}active{% endif %}"></div>
+
+            <div class="flex flex-col items-center gap-1">
+                <div class="step-circle {% if current_step > 2 %}completed{% elif current_step == 2 %}active{% else %}inactive{% endif %}">
+                    {% if current_step > 2 %}
+                    <span class="material-symbols-outlined text-[20px] fill-icon">check</span>
+                    {% else %}
+                    2
+                    {% endif %}
+                </div>
+                <span class="font-label-md text-label-md {% if current_step >= 2 %}text-primary font-bold{% else %}text-secondary{% endif %}">طريقة الدفع</span>
+            </div>
+            <div class="step-connector {% if current_step > 2 %}active{% endif %}"></div>
+
+            <div class="flex flex-col items-center gap-1">
+                <div class="step-circle {% if current_step > 3 %}completed{% elif current_step == 3 %}active{% else %}inactive{% endif %}">
+                    {% if current_step > 3 %}
+                    <span class="material-symbols-outlined text-[20px] fill-icon">check</span>
+                    {% else %}
+                    3
+                    {% endif %}
+                </div>
+                <span class="font-label-md text-label-md {% if current_step >= 3 %}text-primary font-bold{% else %}text-secondary{% endif %}">إرسال الإيصال</span>
+            </div>
+        </div>
+
+        <!-- Payment Details (no form now) -->
+        <div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-lg shadow-sm">
+            <h1 class="font-headline-lg text-headline-lg text-on-surface mb-sm">تأكيد الدفع</h1>
+            <p class="font-body-md text-body-md text-secondary mb-lg">
+                اختر طريقة الدفع، ثم اضغط على زر <strong>"نسخ الرقم"</strong> لنسخ رقم الحساب مباشرة، وحوّل المبلغ، ثم أرسل لقطة الشاشة عبر الواتساب.
+            </p>
+
+            {% if messages %}
+            <div class="mb-md space-y-2">
+                {% for message in messages %}
+                <div class="{% if message.tags == 'success' %}bg-[#ECFDF5] border-[#A7F3D0] text-[#059669]{% elif message.tags == 'error' %}bg-error-container border-error text-error{% else %}bg-surface-container border-outline-variant text-on-surface{% endif %} rounded-lg border p-3 font-body-md text-body-md">
+                    {{ message }}
+                </div>
+                {% endfor %}
+            </div>
+            {% endif %}
+
+            <!-- ============================================================
+                 PAYMENT METHODS — each card has its own copy button
+                 ============================================================ -->
+            <div class="mb-lg">
+                <h2 class="font-headline-md text-headline-md text-on-surface mb-md">اختر طريقة الدفع</h2>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-sm" id="payment-methods">
+                    {% for method in payment_methods %}
+                    <div class="relative">
+                        <input type="radio"
+                               name="payment_method"
+                               value="{{ method.id }}"
+                               id="pm-{{ method.id }}"
+                               {% if forloop.first %}checked{% endif %}
+                               class="peer sr-only"
+                               data-account="{{ method.account_number }}"
+                               data-name="{{ method.account_name }}">
+
+                        <label for="pm-{{ method.id }}"
+                               class="payment-card border {% if forloop.first %}border-primary bg-surface-container-low payment-card-selected{% else %}border-outline-variant bg-surface-container-lowest{% endif %} rounded-xl p-md flex flex-col items-center gap-sm transition-all h-full cursor-pointer">
+
+                            <img src="{{ method.logo }}" alt="{{ method.name }}" class="payment-logo" onerror="this.style.display='none'">
+
+                            <span class="font-headline-md text-headline-md text-on-surface font-bold">{{ method.name }}</span>
+
+                            {% if method.description %}
+                            <span class="font-label-md text-label-md text-secondary text-center text-xs">{{ method.description }}</span>
+                            {% endif %}
+
+                            <div class="w-full mt-1 pt-3 border-t border-outline-variant flex flex-col items-center gap-1">
+                                <span class="font-label-md text-label-md text-secondary text-xs">رقم الحساب:</span>
+                                <span class="card-account-number">{{ method.account_number }}</span>
+                            </div>
+
+                            <button type="button"
+                                    class="card-copy-btn copy-number-btn mt-1"
+                                    data-account="{{ method.account_number }}"
+                                    aria-label="نسخ رقم الحساب">
+                                <span class="material-symbols-outlined">content_copy</span>
+                                <span class="copy-label">نسخ الرقم</span>
+                            </button>
+                        </label>
+                    </div>
+                    {% empty %}
+                    <div class="col-span-4 text-center py-8 text-secondary">
+                        <span class="material-symbols-outlined text-4xl">credit_card_off</span>
+                        <p class="font-body-md text-body-md mt-2">لا توجد طرق دفع متاحة حالياً</p>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <!-- Account Details Panel -->
+            <div class="bg-surface-variant rounded-lg p-md mb-lg" id="account-details">
+                <h3 class="font-headline-md text-headline-md text-on-surface mb-sm">معلومات التحويل</h3>
+                <div class="flex flex-col gap-xs">
+                    <div class="flex justify-between items-center border-b border-outline-variant pb-xs gap-2">
+                        <span class="font-body-md text-body-md text-secondary shrink-0">رقم الهاتف / الحساب:</span>
+                        <span class="font-numeral-md text-numeral-md text-on-surface font-bold tracking-widest" id="account-number">
+                            {% if payment_methods %}{{ payment_methods.0.account_number }}{% else %}---{% endif %}
+                        </span>
+                    </div>
+                    <div class="flex justify-between items-center pt-xs">
+                        <span class="font-body-md text-body-md text-secondary">اسم المستفيد:</span>
+                        <span class="font-body-md text-body-md text-on-surface font-bold" id="account-name">
+                            {% if payment_methods %}{{ payment_methods.0.account_name }}{% else %}---{% endif %}
+                        </span>
+                    </div>
+                    <div class="flex justify-between items-center pt-xs border-t border-outline-variant mt-2 pt-2">
+                        <span class="font-body-md text-body-md text-secondary">المبلغ:</span>
+                        <span class="font-numeral-md text-numeral-md text-primary font-bold" id="payment-amount">
+                            {{ concours.price|floatformat:0 }} MRU
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ============================================================
+                 ACTION AREA — WhatsApp is now the single, main CTA
+                 ============================================================ -->
+            <div class="flex flex-col gap-sm">
+                <p class="font-label-md text-label-md text-on-surface-variant bg-surface-container-low p-sm rounded-lg flex items-start gap-xs">
+                    <span class="material-symbols-outlined text-primary text-[20px]">info</span>
+                    <span>بعد إتمام التحويل في تطبيق الدفع، اضغط على الزر الأخضر أدناه لإرسال لقطة الشاشة (Screenshot) عبر الواتساب وتفعيل اشتراكك فوراً.</span>
+                </p>
+
+                <a href="https://wa.me/{{ whatsapp_number|default:'22231708835' }}?text={{ whatsapp_message|urlencode }}"
+                   target="_blank"
+                   class="whatsapp-btn text-white rounded-xl py-lg px-lg flex items-center justify-center gap-md shadow-sm font-headline-md text-headline-md font-bold w-full">
+                    <span class="material-symbols-outlined fill-icon text-[32px]">send</span>
+                    <span>إرسال الإيصال عبر واتساب</span>
+                </a>
+
+                <p class="text-center font-label-md text-label-md text-secondary mt-1">
+                    سيتم فتح واتساب مباشرة مع رسالة جاهزة تحتوي على اسمك ورقم هاتفك والمادة.
+                </p>
+            </div>
+        </div>
+
+        <!-- Back Button -->
+        <div>
+            <a href="{% url 'dashboard' %}" class="inline-flex items-center gap-xs text-secondary hover:text-primary transition-colors font-label-md text-label-md">
+                <span class="material-symbols-outlined">arrow_forward</span>
+                العودة إلى لوحة التحكم
+            </a>
+        </div>
+    </div>
+
+    <!-- Right Column: Order Summary -->
+    <div class="w-full lg:w-1/3">
+        <div class="sticky top-6 bg-surface-container-lowest border border-outline-variant rounded-xl p-md shadow-sm">
+            <h3 class="font-headline-md text-headline-md text-on-surface border-b border-outline-variant pb-sm mb-md">ملخص الطلب</h3>
+            <div class="flex flex-col gap-md">
+                <div class="flex items-start gap-sm">
+                    <div class="w-12 h-12 rounded bg-primary-container flex items-center justify-center flex-shrink-0">
+                        <span class="material-symbols-outlined text-primary">school</span>
+                    </div>
+                    <div class="flex-grow min-w-0">
+                        <h4 class="font-body-md text-body-md font-bold text-on-surface truncate">{{ concours.name }}</h4>
+                        <p class="font-label-md text-label-md text-secondary line-clamp-2">{{ concours.description|truncatechars:60 }}</p>
+                    </div>
+                </div>
+
+                <div class="h-px w-full bg-outline-variant"></div>
+
+                <div class="space-y-2">
+                    <div class="flex justify-between items-center">
+                        <span class="font-body-md text-body-md text-secondary">سعر المادة</span>
+                        <span class="font-numeral-md text-numeral-md text-on-surface">{{ concours.price|floatformat:0 }} MRU</span>
+                    </div>
+                    <div class="flex justify-between items-center">
+                        <span class="font-body-md text-body-md text-secondary">رسوم الخدمة</span>
+                        <span class="font-numeral-md text-numeral-md text-secondary">0 MRU</span>
+                    </div>
+                </div>
+
+                <div class="h-px w-full bg-outline-variant"></div>
+
+                <div class="flex justify-between items-center">
+                    <span class="font-body-lg text-body-lg font-bold text-on-surface">المبلغ الإجمالي</span>
+                    <div class="flex items-end gap-xs">
+                        <span class="font-numeral-xl text-numeral-xl text-primary">{{ concours.price|floatformat:0 }}</span>
+                        <span class="font-label-md text-label-md text-primary mb-1">أوقية جديدة</span>
+                    </div>
+                </div>
+
+                <div class="bg-surface-container-low rounded-lg p-xs flex items-center gap-xs mt-sm">
+                    <span class="material-symbols-outlined text-secondary text-[16px]">verified_user</span>
+                    <span class="font-label-md text-label-md text-secondary">دفع آمن وموثوق</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Copy Toast -->
+<div id="copy-toast">
+    <span class="material-symbols-outlined">check_circle</span>
+    <span>تم نسخ رقم الحساب بنجاح</span>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // ============================================================
+        // Payment method selection styling
+        // ============================================================
+        const radios = document.querySelectorAll('input[name="payment_method"]');
+        const cards = document.querySelectorAll('.payment-card');
+        const accountNumber = document.getElementById('account-number');
+        const accountName = document.getElementById('account-name');
+
+        function updatePaymentMethod() {
+            radios.forEach((radio, index) => {
+                const card = cards[index];
+                if (!card) return;
+                if (radio.checked) {
+                    card.classList.add('payment-card-selected');
+                    card.classList.remove('border-outline-variant', 'bg-surface-container-lowest');
+                    if (radio.dataset.account) {
+                        accountNumber.textContent = radio.dataset.account;
+                    }
+                    if (radio.dataset.name) {
+                        accountName.textContent = radio.dataset.name;
+                    }
+                } else {
+                    card.classList.remove('payment-card-selected');
+                    card.classList.add('border-outline-variant', 'bg-surface-container-lowest');
+                }
+            });
+        }
+
+        radios.forEach(radio => {
+            radio.addEventListener('change', updatePaymentMethod);
+        });
+
+        // Initialize with first selection
+        updatePaymentMethod();
+
+        // ============================================================
+        // COPY NUMBER BUTTONS — one per card
+        // ============================================================
+        const toast = document.getElementById('copy-toast');
+
+        function showToast() {
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 1800);
+        }
+
+        function fallbackCopy(text) {
+            const temp = document.createElement('textarea');
+            temp.value = text;
+            temp.style.position = 'fixed';
+            temp.style.opacity = '0';
+            document.body.appendChild(temp);
+            temp.focus();
+            temp.select();
+            try { document.execCommand('copy'); } catch (e) { console.warn('Copy failed', e); }
+            document.body.removeChild(temp);
+        }
+
+        function copyNumber(text) {
+            return new Promise((resolve) => {
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(text).then(() => resolve(true)).catch(() => {
+                        fallbackCopy(text); resolve(true);
+                    });
+                } else {
+                    fallbackCopy(text); resolve(true);
+                }
+            });
+        }
+
+        document.querySelectorAll('.copy-number-btn').forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                // Prevent the label from toggling the radio when clicking the copy button
+                e.preventDefault();
+                e.stopPropagation();
+
+                const text = (this.dataset.account || '').trim();
+                if (!text) return;
+
+                copyNumber(text).then(() => {
+                    const icon = this.querySelector('.material-symbols-outlined');
+                    const label = this.querySelector('.copy-label');
+                    const oldLabel = label ? label.textContent : '';
+
+                    this.classList.add('copied');
+                    if (icon) icon.textContent = 'check';
+                    if (label) label.textContent = 'تم النسخ!';
+                    showToast();
+
+                    setTimeout(() => {
+                        this.classList.remove('copied');
+                        if (icon) icon.textContent = 'content_copy';
+                        if (label) label.textContent = oldLabel;
+                    }, 1600);
+                });
+            });
+        });
+    });
+</script>
+{% endblock %}

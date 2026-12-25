@@ -1,0 +1,129 @@
+{% extends 'admin/admin_base.html' %}
+{% load static %}
+
+{% block title %}مسابقات {{ target_user.get_full_name }} | Naje7 Admin{% endblock %}
+
+{% block content %}
+<div class="max-w-6xl mx-auto">
+    <!-- Back Button -->
+    <a href="{% url 'admin_user_list' %}" class="inline-flex items-center gap-2 text-secondary hover:text-primary transition-colors mb-lg font-label-md text-label-md">
+        <span class="material-symbols-outlined text-sm">arrow_forward</span>
+        العودة إلى قائمة المستخدمين
+    </a>
+
+    <!-- User Header -->
+    <div class="bg-surface-container-lowest rounded-xl border border-outline-variant p-lg mb-lg">
+        <div class="flex items-center gap-4">
+            <div class="w-16 h-16 rounded-full bg-primary-container flex items-center justify-center text-primary text-2xl font-bold">
+                {{ target_user.first_name|first|default:target_user.username|first|upper }}
+            </div>
+            <div>
+                <h1 class="font-headline-lg text-headline-lg text-on-surface">{{ target_user.get_full_name|default:target_user.username }}</h1>
+                <p class="font-body-md text-body-md text-secondary" dir="ltr">{{ target_user.phone_number }}</p>
+                <div class="flex items-center gap-3 mt-1">
+                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded text-xs font-medium {% if target_user.is_active %}bg-[#ECFDF5] text-[#059669]{% else %}bg-error/10 text-error{% endif %}">
+                        {% if target_user.is_active %}🟢 نشط{% else %}🔴 موقوف{% endif %}
+                    </span>
+                    <span class="font-label-md text-label-md text-secondary text-xs">
+                        {{ target_user.role|default:'طالب' }}
+                    </span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Stats -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-md mb-lg">
+        <div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-md text-center">
+            <p class="font-numeral-xl text-numeral-xl text-primary font-bold">{{ total_accesses }}</p>
+            <p class="font-label-md text-label-md text-secondary mt-1">مسابقات مشتركة</p>
+        </div>
+        <div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-md text-center">
+            <p class="font-numeral-xl text-numeral-xl text-[#059669] font-bold">
+                {% with completed=accesses|length %}
+                    {{ completed }}
+                {% endwith %}
+            </p>
+            <p class="font-label-md text-label-md text-secondary mt-1">اختبارات مكتملة</p>
+        </div>
+        <div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-md text-center">
+            <p class="font-numeral-xl text-numeral-xl text-[#F59E0B] font-bold">{{ total_concours }}</p>
+            <p class="font-label-md text-label-md text-secondary mt-1">إجمالي المسابقات</p>
+        </div>
+    </div>
+
+    <!-- Concours List -->
+    <div class="bg-surface-container-lowest rounded-xl border border-outline-variant overflow-hidden">
+        <div class="p-md border-b border-outline-variant flex justify-between items-center">
+            <h2 class="font-headline-md text-headline-md text-on-surface">📚 مسابقات المستخدم</h2>
+            <span class="text-sm text-secondary font-label-md">{{ total_accesses }} مسابقة</span>
+        </div>
+
+        {% if accesses %}
+        <div class="divide-y divide-outline-variant">
+            {% for item in accesses %}
+            <div class="p-md flex flex-col md:flex-row justify-between items-start md:items-center gap-md hover:bg-surface-container-low transition-colors">
+                <div class="flex items-center gap-3">
+                    <div class="w-12 h-12 rounded-lg bg-surface-container-high flex items-center justify-center shrink-0">
+                        <span class="material-symbols-outlined text-primary">emoji_events</span>
+                    </div>
+                    <div>
+                        <h4 class="font-body-md text-body-md font-bold text-on-surface">{{ item.access.concours.name }}</h4>
+                        <div class="flex flex-wrap items-center gap-2 mt-1">
+                            <span class="font-label-md text-label-md text-secondary text-xs">
+                                {{ item.access.concours.question_count }} سؤال
+                            </span>
+                            <span class="font-label-md text-label-md text-secondary text-xs">
+                                {{ item.access.concours.duration_minutes }} دقيقة
+                            </span>
+                            <span class="font-label-md text-label-md text-secondary text-xs">
+                                {{ item.access.concours.price }} MRU
+                            </span>
+                            {% if item.access.is_active %}
+                            <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-semibold bg-[#d1fae5] text-[#065f46]">
+                                <span class="w-1.5 h-1.5 rounded-full bg-[#065f46] ml-1"></span>
+                                وصول نشط
+                            </span>
+                            {% else %}
+                            <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-semibold bg-surface-variant text-secondary">
+                                وصول غير نشط
+                            </span>
+                            {% endif %}
+                            {% if item.access.expires_at %}
+                            <span class="font-label-md text-label-md text-secondary text-xs">
+                                ينتهي: {{ item.access.expires_at|date:"Y/m/d" }}
+                            </span>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+                <div class="flex items-center gap-3 w-full md:w-auto justify-end">
+                    {% if item.attempt %}
+                    <div class="text-left rtl:text-right">
+                        <span class="font-numeral-md text-numeral-md {% if item.percentage >= 50 %}text-primary{% else %}text-error{% endif %}">
+                            {{ item.score }} نقطة
+                        </span>
+                        <span class="font-label-md text-label-md text-secondary text-xs block">
+                            {{ item.percentage|default:0 }}%
+                        </span>
+                    </div>
+                    <a href="{% url 'qcm_feedback' %}?attempt_id={{ item.attempt.id }}" 
+                       class="bg-primary text-on-primary px-sm py-1.5 rounded-lg font-label-md text-label-md text-xs hover:bg-primary-container transition-colors">
+                        عرض النتيجة
+                    </a>
+                    {% else %}
+                    <span class="text-secondary text-sm font-label-md">لم يبدأ بعد</span>
+                    {% endif %}
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="p-md text-center py-12">
+            <span class="material-symbols-outlined text-6xl text-secondary">library_books</span>
+            <p class="font-body-md text-body-md text-secondary mt-4">هذا المستخدم ليس لديه مسابقات مشتركة</p>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

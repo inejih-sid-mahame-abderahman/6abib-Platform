@@ -1,0 +1,33 @@
+{% extends 'admin/admin_base.html' %}
+
+{% block title %}حذف المستخدم | Naje7 Admin{% endblock %}
+
+{% block content %}
+<div class="max-w-lg mx-auto">
+    <div class="bg-surface-container-lowest rounded-xl border border-outline-variant shadow-sm overflow-hidden">
+        <div class="p-md text-center">
+            <div class="mx-auto flex items-center justify-center h-16 w-16 rounded-full bg-error-container mb-4">
+                <span class="material-symbols-outlined text-error text-3xl">warning</span>
+            </div>
+            <h2 class="font-headline-md text-headline-md text-on-surface mb-2">حذف المستخدم</h2>
+            <p class="font-body-md text-body-md text-on-surface-variant mb-6">
+                هل أنت متأكد من حذف <strong>{{ user.get_full_name|default:user.username }}</strong>؟
+                <br/>
+                سيتم حذف جميع البيانات المرتبطة بهذا المستخدم نهائياً.
+            </p>
+            
+            <form method="POST" class="space-y-3">
+                {% csrf_token %}
+                <div class="flex gap-3 justify-center">
+                    <a href="{% url 'admin_user_list' %}" class="px-4 py-2 rounded-lg border border-outline-variant text-on-surface-variant hover:bg-surface-container transition-colors font-label-md text-label-md">
+                        إلغاء
+                    </a>
+                    <button type="submit" class="px-6 py-2 rounded-lg bg-error text-on-error hover:bg-error-container transition-colors font-label-md text-label-md font-bold">
+                        حذف نهائي
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

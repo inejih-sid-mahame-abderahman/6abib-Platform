@@ -1,0 +1,123 @@
+{% extends 'admin/admin_base.html' %}
+
+{% block title %}{{ title }} | Temhidi Admin{% endblock %}
+
+{% block content %}
+<div class="max-w-3xl mx-auto">
+    <!-- Page Header -->
+    <div class="flex items-center gap-4 mb-6">
+        <a href="{% url 'admin_concours_list' %}" class="p-2 bg-surface-container-lowest rounded-lg border border-outline-variant hover:bg-surface-container transition-colors">
+            <span class="material-symbols-outlined">arrow_back</span>
+        </a>
+        <div>
+            <h1 class="font-headline-lg text-headline-lg text-on-surface">{{ title }}</h1>
+            {% if concours %}
+            <p class="font-body-md text-body-md text-on-surface-variant mt-1">آخر تحديث: {{ concours.updated_at|date:"Y/m/d H:i" }}</p>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- Form -->
+    <div class="bg-surface-container-lowest rounded-xl border border-outline-variant shadow-sm overflow-hidden">
+        <form method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+
+            <div class="p-md space-y-lg">
+                <!-- Basic Information -->
+                <div>
+                    <h2 class="font-headline-md text-headline-md text-on-surface mb-4 flex items-center gap-2">
+                        <span class="material-symbols-outlined text-primary">info</span>
+                        المعلومات الأساسية
+                    </h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-md">
+                        <div class="md:col-span-2">
+                            <label class="block font-label-md text-label-md text-on-surface mb-1">اسم المادة *</label>
+                            {{ form.name }}
+                            {% if form.name.errors %}
+                            <p class="text-error text-sm mt-1">{{ form.name.errors }}</p>
+                            {% endif %}
+                        </div>
+                        <div>
+                            <label class="block font-label-md text-label-md text-on-surface mb-1">الرابط (Slug) *</label>
+                            {{ form.slug }}
+                            {% if form.slug.errors %}
+                            <p class="text-error text-sm mt-1">{{ form.slug.errors }}</p>
+                            {% endif %}
+                        </div>
+                        <div>
+                            <label class="block font-label-md text-label-md text-on-surface mb-1">نوع المادة</label>
+                            {{ form.concours_type }}
+                            {% if form.concours_type.errors %}
+                            <p class="text-error text-sm mt-1">{{ form.concours_type.errors }}</p>
+                            {% endif %}
+                        </div>
+                        <div class="md:col-span-2">
+                            <label class="block font-label-md text-label-md text-on-surface mb-1">الوصف</label>
+                            {{ form.description }}
+                            {% if form.description.errors %}
+                            <p class="text-error text-sm mt-1">{{ form.description.errors }}</p>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Settings -->
+                <div>
+                    <h2 class="font-headline-md text-headline-md text-on-surface mb-4 flex items-center gap-2">
+                        <span class="material-symbols-outlined text-primary">settings</span>
+                        الإعدادات
+                    </h2>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-md">
+                        <div>
+                            <label class="block font-label-md text-label-md text-on-surface mb-1">السعر (أوقية جديدة)</label>
+                            {{ form.price }}
+                            {% if form.price.errors %}
+                            <p class="text-error text-sm mt-1">{{ form.price.errors }}</p>
+                            {% endif %}
+                        </div>
+                        <div>
+                            <label class="block font-label-md text-label-md text-on-surface mb-1">المدة (دقائق)</label>
+                            {{ form.duration_minutes }}
+                            {% if form.duration_minutes.errors %}
+                            <p class="text-error text-sm mt-1">{{ form.duration_minutes.errors }}</p>
+                            {% endif %}
+                        </div>
+                        <div>
+                            <label class="block font-label-md text-label-md text-on-surface mb-1">الحالة</label>
+                            {{ form.status }}
+                            {% if form.status.errors %}
+                            <p class="text-error text-sm mt-1">{{ form.status.errors }}</p>
+                            {% endif %}
+                        </div>
+                        <div class="md:col-span-3">
+                            <label class="block font-label-md text-label-md text-on-surface mb-1">التعليمات</label>
+                            {{ form.instructions }}
+                            {% if form.instructions.errors %}
+                            <p class="text-error text-sm mt-1">{{ form.instructions.errors }}</p>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+
+                {% if form.non_field_errors %}
+                <div class="bg-error-container rounded-lg p-sm">
+                    {% for error in form.non_field_errors %}
+                    <p class="text-error text-sm">{{ error }}</p>
+                    {% endfor %}
+                </div>
+                {% endif %}
+            </div>
+
+            <!-- Form Actions -->
+            <div class="bg-surface p-md border-t border-outline-variant flex justify-end gap-3">
+                <a href="{% url 'admin_concours_list' %}" class="px-4 py-2 rounded-lg border border-outline-variant text-on-surface-variant hover:bg-surface-container transition-colors font-label-md text-label-md">
+                    إلغاء
+                </a>
+                <button type="submit" class="px-6 py-2 rounded-lg bg-primary text-on-primary hover:bg-primary-container transition-colors font-label-md text-label-md font-bold">
+                    {{ submit_text }}
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,546 @@
+{% extends 'admin/admin_base.html' %}
+{% load static %}
+
+{% block title %}Temhidi Admin - نظرة عامة{% endblock %}
+
+{% block content %}
+<div class="flex flex-col gap-lg">
+    <!-- Header -->
+    <div class="flex justify-between items-end">
+        <div>
+            <h2 class="font-headline-lg text-headline-lg text-on-surface">نظرة عامة</h2>
+            <p class="font-body-lg text-body-lg text-on-surface-variant mt-1">ملخص الأداء والإحصائيات الرئيسية اليوم</p>
+        </div>
+        <div class="flex gap-2">
+            <a href="{% url 'admin_statistics' %}" class="bg-primary text-on-primary px-sm py-2 rounded-lg font-label-md text-label-md flex items-center gap-xs hover:bg-primary-container transition-colors shadow-sm">
+                <span class="material-symbols-outlined text-[18px]">analytics</span>
+                الإحصائيات الكاملة
+            </a>
+            <button class="bg-surface-container-lowest border border-outline-variant text-on-surface px-sm py-2 rounded-lg font-label-md text-label-md flex items-center gap-xs hover:bg-surface-container-low transition-colors shadow-sm">
+                <span class="material-symbols-outlined text-[18px]">download</span>
+                تصدير
+            </button>
+        </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- ROW 1: MAIN KPIs -->
+    <!-- ============================================================ -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-sm">
+        <!-- Total Users -->
+        <div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-md flex flex-col justify-between h-32 hover:border-primary transition-colors">
+            <div class="flex justify-between items-start">
+                <span class="font-label-md text-label-md text-on-surface-variant">إجمالي المستخدمين</span>
+                <span class="material-symbols-outlined text-primary bg-primary/10 rounded-full p-1">group</span>
+            </div>
+            <div class="flex items-baseline gap-2 mt-auto">
+                <span class="font-numeral-xl text-numeral-xl text-on-surface numeral">{{ total_users|default:0|floatformat:0 }}</span>
+                {% if user_growth != 0 %}
+                <span class="font-label-md text-label-md {% if user_growth > 0 %}text-primary{% else %}text-error{% endif %} flex items-center">
+                    <span class="material-symbols-outlined text-[14px]">{% if user_growth > 0 %}trending_up{% else %}trending_down{% endif %}</span> {{ user_growth }}%
+                </span>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- Active Users -->
+        <div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-md flex flex-col justify-between h-32 hover:border-primary transition-colors">
+            <div class="flex justify-between items-start">
+                <span class="font-label-md text-label-md text-on-surface-variant">المستخدمون النشطون</span>
+                <span class="material-symbols-outlined text-tertiary bg-tertiary/10 rounded-full p-1">person_check</span>
+            </div>
+            <div class="flex items-baseline gap-2 mt-auto">
+                <span class="font-numeral-xl text-numeral-xl text-on-surface numeral">{{ active_users|default:0|floatformat:0 }}</span>
+                <span class="font-label-md text-label-md text-secondary text-sm">{{ active_percent|default:0 }}%</span>
+            </div>
+        </div>
+
+        <!-- Total Subjects (was Competitions) -->
+        <div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-md flex flex-col justify-between h-32 hover:border-primary transition-colors">
+            <div class="flex justify-between items-start">
+                <span class="font-label-md text-label-md text-on-surface-variant">المواد المتاحة</span>
+                <span class="material-symbols-outlined text-secondary bg-secondary/10 rounded-full p-1">menu_book</span>
+            </div>
+            <div class="flex items-baseline gap-2 mt-auto">
+                <span class="font-numeral-xl text-numeral-xl text-on-surface numeral">{{ total_concours|default:0|floatformat:0 }}</span>
+            </div>
+        </div>
+
+        <!-- Pending Payments -->
+        <div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-md flex flex-col justify-between h-32 hover:border-error transition-colors">
+            <div class="flex justify-between items-start">
+                <span class="font-label-md text-label-md text-on-surface-variant">مدفوعات معلقة</span>
+                <span class="material-symbols-outlined text-error bg-error/10 rounded-full p-1">pending_actions</span>
+            </div>
+            <div class="flex items-baseline gap-2 mt-auto">
+                <span class="font-numeral-xl text-numeral-xl text-error numeral">{{ pending_payments|default:0|floatformat:0 }}</span>
+                {% if pending_payments > 0 %}
+                <span class="font-label-md text-label-md text-error">تحتاج مراجعة</span>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- Total Revenue MRU -->
+        <div class="bg-primary text-on-primary rounded-xl p-md flex flex-col justify-between h-32 relative overflow-hidden shadow-sm">
+            <div class="absolute -right-4 -top-4 w-24 h-24 bg-white/10 rounded-full blur-2xl"></div>
+            <div class="flex justify-between items-start relative z-10">
+                <span class="font-label-md text-label-md opacity-90">إجمالي الإيرادات (MRU)</span>
+                <span class="material-symbols-outlined bg-white/20 rounded-full p-1">account_balance_wallet</span>
+            </div>
+            <div class="flex items-baseline gap-1 mt-auto relative z-10">
+                <span class="font-label-md text-label-md opacity-90">MRU</span>
+                <span class="font-numeral-xl text-numeral-xl numeral">{{ total_revenue|default:0|floatformat:0 }}</span>
+            </div>
+        </div>
+
+        <!-- Total Revenue USD -->
+        <div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-md flex flex-col justify-between h-32 hover:border-primary transition-colors relative overflow-hidden">
+            <div class="absolute -right-4 -top-4 w-24 h-24 bg-emerald-500/10 rounded-full blur-2xl pointer-events-none"></div>
+            <div class="flex justify-between items-start relative z-10">
+                <span class="font-label-md text-label-md text-on-surface-variant">إجمالي الإيرادات ($)</span>
+                <span class="material-symbols-outlined text-emerald-600 bg-emerald-500/10 rounded-full p-1">attach_money</span>
+            </div>
+            <div class="flex items-baseline gap-1 mt-auto relative z-10">
+                <span class="font-numeral-xl text-numeral-xl text-emerald-700 numeral">${{ total_revenue_usd|default:0|floatformat:2 }}</span>
+            </div>
+            <p class="font-label-md text-label-md text-on-surface-variant mt-1 relative z-10" title="MRU → USD">
+                1 MRU ≈ {{ mru_usd_rate|default:0.025|floatformat:4 }} USD
+            </p>
+        </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- ROW 2: Revenue & User Growth -->
+    <!-- ============================================================ -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-sm">
+        <!-- Revenue This Month -->
+        <div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-md flex flex-col justify-between h-28 hover:border-primary transition-colors">
+            <div class="flex justify-between items-start">
+                <span class="font-label-md text-label-md text-on-surface-variant">إيرادات الشهر</span>
+                <span class="material-symbols-outlined text-primary bg-primary/10 rounded-full p-1">calendar_month</span>
+            </div>
+            <div class="flex items-baseline gap-2 mt-auto">
+                <span class="font-numeral-xl text-numeral-xl text-on-surface numeral">{{ revenue_this_month|default:0|floatformat:0 }}</span>
+                <span class="font-label-md text-label-md text-secondary">MRU</span>
+                {% if revenue_growth != 0 %}
+                <span class="font-label-md text-label-md {% if revenue_growth > 0 %}text-primary{% else %}text-error{% endif %} flex items-center">
+                    <span class="material-symbols-outlined text-[14px]">{% if revenue_growth > 0 %}trending_up{% else %}trending_down{% endif %}</span> {{ revenue_growth }}%
+                </span>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- Revenue Today -->
+        <div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-md flex flex-col justify-between h-28 hover:border-primary transition-colors">
+            <div class="flex justify-between items-start">
+                <span class="font-label-md text-label-md text-on-surface-variant">إيرادات اليوم</span>
+                <span class="material-symbols-outlined text-tertiary bg-tertiary/10 rounded-full p-1">today</span>
+            </div>
+            <div class="flex items-baseline gap-2 mt-auto">
+                <span class="font-numeral-xl text-numeral-xl text-on-surface numeral">{{ revenue_today|default:0|floatformat:0 }}</span>
+                <span class="font-label-md text-label-md text-secondary">MRU</span>
+            </div>
+        </div>
+
+        <!-- New Users This Month -->
+        <div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-md flex flex-col justify-between h-28 hover:border-primary transition-colors">
+            <div class="flex justify-between items-start">
+                <span class="font-label-md text-label-md text-on-surface-variant">مستخدمون جدد (30 يوم)</span>
+                <span class="material-symbols-outlined text-primary bg-primary/10 rounded-full p-1">person_add</span>
+            </div>
+            <div class="flex items-baseline gap-2 mt-auto">
+                <span class="font-numeral-xl text-numeral-xl text-on-surface numeral">{{ new_users_month|default:0|floatformat:0 }}</span>
+                <span class="font-label-md text-label-md text-secondary text-sm">+{{ new_users_week|default:0 }} هذا الأسبوع</span>
+            </div>
+        </div>
+
+        <!-- Payment Approval Rate -->
+        <div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-md flex flex-col justify-between h-28 hover:border-primary transition-colors">
+            <div class="flex justify-between items-start">
+                <span class="font-label-md text-label-md text-on-surface-variant">معدل الموافقة على الدفع</span>
+                <span class="material-symbols-outlined text-secondary bg-secondary/10 rounded-full p-1">verified</span>
+            </div>
+            <div class="flex items-baseline gap-2 mt-auto">
+                <span class="font-numeral-xl text-numeral-xl text-on-surface numeral">{{ payment_approval_rate|default:0 }}%</span>
+                <span class="font-label-md text-label-md text-secondary text-sm">{{ total_approved_count|default:0 }}/{{ total_payments_count|default:0 }}</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- ROW 3: Paying vs Non-Paying Users -->
+    <!-- ============================================================ -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-sm">
+        <!-- Paying Users -->
+        <div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-md flex flex-col justify-between h-32 hover:border-primary transition-colors relative overflow-hidden">
+            <div class="absolute -right-4 -top-4 w-24 h-24 bg-primary/5 rounded-full blur-2xl"></div>
+            <div class="flex justify-between items-start relative z-10">
+                <span class="font-label-md text-label-md text-on-surface-variant">مستخدمون دافعون</span>
+                <span class="material-symbols-outlined text-primary bg-primary/10 rounded-full p-1">paid</span>
+            </div>
+            <div class="flex items-baseline gap-2 mt-auto relative z-10">
+                <span class="font-numeral-xl text-numeral-xl text-primary numeral">{{ paying_users_count|default:0|floatformat:0 }}</span>
+                <span class="font-label-md text-label-md text-secondary">من {{ total_students|default:0 }}</span>
+            </div>
+            <div class="w-full bg-surface-container-high rounded-full h-1.5 mt-2 relative z-10">
+                <div class="bg-primary h-1.5 rounded-full" style="width: {{ conversion_rate|default:0 }}%"></div>
+            </div>
+        </div>
+
+        <!-- Non-Paying Users -->
+        <div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-md flex flex-col justify-between h-32 hover:border-error transition-colors relative overflow-hidden">
+            <div class="absolute -right-4 -top-4 w-24 h-24 bg-error/5 rounded-full blur-2xl"></div>
+            <div class="flex justify-between items-start relative z-10">
+                <span class="font-label-md text-label-md text-on-surface-variant">مستخدمون غير دافعين</span>
+                <span class="material-symbols-outlined text-error bg-error/10 rounded-full p-1">money_off</span>
+            </div>
+            <div class="flex items-baseline gap-2 mt-auto relative z-10">
+                <span class="font-numeral-xl text-numeral-xl text-error numeral">{{ non_paying_users|default:0|floatformat:0 }}</span>
+                <span class="font-label-md text-label-md text-secondary">من {{ total_students|default:0 }}</span>
+            </div>
+            <div class="w-full bg-surface-container-high rounded-full h-1.5 mt-2 relative z-10">
+                <div class="bg-error h-1.5 rounded-full" style="width: {{ 100|add:conversion_rate|default:0|add:'-100'|default:0 }}%"></div>
+            </div>
+        </div>
+
+        <!-- Average Revenue Per Paying User -->
+        <div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-md flex flex-col justify-between h-32 hover:border-primary transition-colors">
+            <div class="flex justify-between items-start">
+                <span class="font-label-md text-label-md text-on-surface-variant">متوسط الإيراد لكل دافع</span>
+                <span class="material-symbols-outlined text-tertiary bg-tertiary/10 rounded-full p-1">payments</span>
+            </div>
+            <div class="flex items-baseline gap-2 mt-auto">
+                <span class="font-numeral-xl text-numeral-xl text-on-surface numeral">{{ avg_revenue_per_user|default:0|floatformat:0 }}</span>
+                <span class="font-label-md text-label-md text-secondary">MRU / مستخدم</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- ROW: PAID RESOURCES STATS -->
+    <!-- ============================================================ -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-sm">
+        <!-- Total Paid Resource Sales -->
+        <div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-md flex flex-col justify-between h-28 hover:border-primary transition-colors">
+            <div class="flex justify-between items-start">
+                <span class="font-label-md text-label-md text-on-surface-variant">مبيعات الموارد المدفوعة</span>
+                <span class="material-symbols-outlined text-primary bg-primary/10 rounded-full p-1">inventory_2</span>
+            </div>
+            <div class="flex items-baseline gap-2 mt-auto">
+                <span class="font-numeral-xl text-numeral-xl text-on-surface numeral">{{ paid_resource_total_count|default:0 }}</span>
+                <span class="font-label-md text-label-md text-secondary text-sm">عملية</span>
+            </div>
+        </div>
+
+        <!-- Total Paid Resource Amount -->
+        <div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-md flex flex-col justify-between h-28 hover:border-primary transition-colors">
+            <div class="flex justify-between items-start">
+                <span class="font-label-md text-label-md text-on-surface-variant">إجمالي مبلغ الموارد</span>
+                <span class="material-symbols-outlined text-emerald-600 bg-emerald-500/10 rounded-full p-1">attach_money</span>
+            </div>
+            <div class="flex items-baseline gap-1 mt-auto">
+                <span class="font-numeral-xl text-numeral-xl text-emerald-700 numeral">{{ paid_resource_total_amount|default:0|floatformat:0 }}</span>
+                <span class="font-label-md text-label-md text-secondary">MRU</span>
+            </div>
+            <p class="font-label-md text-label-md text-on-surface-variant mt-1">سجل منفصل — غير مضاف للإيرادات</p>
+        </div>
+
+        <!-- This Month -->
+        <div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-md flex flex-col justify-between h-28 hover:border-primary transition-colors">
+            <div class="flex justify-between items-start">
+                <span class="font-label-md text-label-md text-on-surface-variant">مبيعات الموارد (30 يوم)</span>
+                <span class="material-symbols-outlined text-tertiary bg-tertiary/10 rounded-full p-1">calendar_month</span>
+            </div>
+            <div class="flex items-baseline gap-1 mt-auto">
+                <span class="font-numeral-xl text-numeral-xl text-on-surface numeral">{{ paid_resource_month_amount|default:0|floatformat:0 }}</span>
+                <span class="font-label-md text-label-md text-secondary">MRU</span>
+            </div>
+        </div>
+
+        <!-- Today -->
+        <div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-md flex flex-col justify-between h-28 hover:border-primary transition-colors">
+            <div class="flex justify-between items-start">
+                <span class="font-label-md text-label-md text-on-surface-variant">مبيعات الموارد (اليوم)</span>
+                <span class="material-symbols-outlined text-primary bg-primary/10 rounded-full p-1">today</span>
+            </div>
+            <div class="flex items-baseline gap-1 mt-auto">
+                <span class="font-numeral-xl text-numeral-xl text-on-surface numeral">{{ paid_resource_today_amount|default:0|floatformat:0 }}</span>
+                <span class="font-label-md text-label-md text-secondary">MRU</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- ROW: Top 5 Selling Resources + Recent Sales -->
+    <!-- ============================================================ -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-sm">
+        <!-- Top 5 Selling Resources -->
+        <div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-md flex flex-col">
+            <div class="flex justify-between items-center mb-md">
+                <h3 class="font-headline-md text-headline-md text-on-surface">أكثر الموارد المدفوعة مبيعاً</h3>
+                <a href="{% url 'admin_paid_resource_list' %}" class="font-label-md text-label-md text-primary hover:underline">عرض الكل</a>
+            </div>
+            {% if top_paid_resources %}
+            <div class="flex flex-col gap-2">
+                {% for r in top_paid_resources %}
+                <div class="flex items-center gap-3 p-3 hover:bg-surface-container-low rounded-lg transition-colors">
+                    <div class="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center text-primary font-bold">
+                        {{ forloop.counter }}
+                    </div>
+                    <div class="flex-1 min-w-0">
+                        <p class="font-body-md text-body-md text-on-surface font-bold truncate">{{ r.resource__title }}</p>
+                        <p class="font-label-md text-label-md text-on-surface-variant">{{ r.resource__category|default:"عام" }}</p>
+                    </div>
+                    <div class="text-left">
+                        <p class="font-numeral-md text-numeral-md text-primary font-bold">{{ r.sales_count }} عملية</p>
+                        <p class="font-label-md text-label-md text-on-surface-variant">{{ r.total_amount|floatformat:0 }} MRU</p>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            {% else %}
+            <div class="text-center py-8 text-secondary">
+                <span class="material-symbols-outlined text-4xl">inventory_2</span>
+                <p class="font-body-md text-body-md mt-2">لا توجد مبيعات موارد بعد</p>
+            </div>
+            {% endif %}
+        </div>
+
+        <!-- Recent Paid Resource Payments -->
+        <div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-md flex flex-col">
+            <div class="flex justify-between items-center mb-md">
+                <h3 class="font-headline-md text-headline-md text-on-surface">أحدث مبيعات الموارد</h3>
+                <a href="{% url 'admin_paid_resource_list' %}" class="font-label-md text-label-md text-primary hover:underline">عرض الكل</a>
+            </div>
+            {% if recent_paid_resource_payments %}
+            <div class="flex flex-col gap-2">
+                {% for p in recent_paid_resource_payments %}
+                <div class="flex items-center gap-3 p-3 hover:bg-surface-container-low rounded-lg transition-colors">
+                    <div class="w-8 h-8 rounded-full bg-emerald-500/10 flex items-center justify-center text-emerald-600">
+                        <span class="material-symbols-outlined text-[18px]">check_circle</span>
+                    </div>
+                    <div class="flex-1 min-w-0">
+                        <p class="font-body-md text-body-md text-on-surface font-bold truncate">{{ p.resource.title }}</p>
+                        <p class="font-label-md text-label-md text-on-surface-variant">
+                            {{ p.payment_method|default:"—" }} • {{ p.created_at|timesince }}
+                        </p>
+                    </div>
+                    <div class="text-left whitespace-nowrap">
+                        <p class="font-numeral-md text-numeral-md text-primary font-bold">{{ p.amount|floatformat:0 }} MRU</p>
+                        {% if p.receipt_url %}
+                        <a href="{{ p.receipt_url }}" target="_blank" class="font-label-md text-label-md text-primary hover:underline">عرض الإيصال</a>
+                        {% endif %}
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            {% else %}
+            <div class="text-center py-8 text-secondary">
+                <span class="material-symbols-outlined text-4xl">receipt_long</span>
+                <p class="font-body-md text-body-md mt-2">لا توجد مبيعات حديثة</p>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- ROW 4: Payment Methods Breakdown + Engagement Stats -->
+    <!-- ============================================================ -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-sm">
+        <!-- Payment Methods Breakdown -->
+        <div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-md flex flex-col">
+            <div class="flex justify-between items-center mb-md">
+                <h3 class="font-headline-md text-headline-md text-on-surface">وسائل الدفع المستخدمة</h3>
+                <span class="font-label-md text-label-md text-on-surface-variant">{{ total_approved_count|default:0 }} عملية</span>
+            </div>
+            {% if payment_methods %}
+            <div class="flex flex-col gap-3">
+                {% for pm in payment_methods %}
+                <div>
+                    <div class="flex justify-between items-center mb-1">
+                        <div class="flex items-center gap-2">
+                            <span class="font-body-md text-body-md text-on-surface font-bold">{{ pm.name }}</span>
+                            <span class="font-label-md text-label-md text-on-surface-variant">{{ pm.count }} عملية</span>
+                        </div>
+                        <span class="font-numeral-md text-numeral-md text-primary">{{ pm.total|floatformat:0 }} MRU</span>
+                    </div>
+                    <div class="w-full bg-surface-container-high rounded-full h-2 overflow-hidden">
+                        <div class="bg-primary h-2 rounded-full transition-all" style="width: {{ pm.percentage }}%"></div>
+                    </div>
+                    <span class="font-label-md text-label-md text-on-surface-variant mt-1">{{ pm.percentage }}%</span>
+                </div>
+                {% endfor %}
+            </div>
+            {% else %}
+            <div class="text-center py-8 text-secondary">
+                <span class="material-symbols-outlined text-4xl">payments</span>
+                <p class="font-body-md text-body-md mt-2">لا توجد بيانات دفع بعد</p>
+            </div>
+            {% endif %}
+        </div>
+
+        <!-- Engagement Stats -->
+        <div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-md flex flex-col">
+            <div class="flex justify-between items-center mb-md">
+                <h3 class="font-headline-md text-headline-md text-on-surface">تفاعل المستخدمين</h3>
+                <span class="font-label-md text-label-md text-on-surface-variant">آخر 30 يوم</span>
+            </div>
+            <div class="flex flex-col gap-3">
+                <!-- Users who completed QCM -->
+                <div class="flex justify-between items-center p-3 bg-surface-container-low rounded-lg">
+                    <div class="flex items-center gap-2">
+                        <span class="material-symbols-outlined text-primary text-[20px]">quiz</span>
+                        <span class="font-body-md text-body-md text-on-surface">أنهوا اختباراً</span>
+                    </div>
+                    <span class="font-numeral-md text-numeral-md text-primary font-bold">{{ users_with_attempts|default:0 }}</span>
+                </div>
+
+                <!-- Total completed attempts -->
+                <div class="flex justify-between items-center p-3 bg-surface-container-low rounded-lg">
+                    <div class="flex items-center gap-2">
+                        <span class="material-symbols-outlined text-primary text-[20px]">check_circle</span>
+                        <span class="font-body-md text-body-md text-on-surface">اختبارات مكتملة</span>
+                    </div>
+                    <span class="font-numeral-md text-numeral-md text-primary font-bold">{{ total_completed_attempts|default:0 }}</span>
+                </div>
+
+                <!-- In progress attempts -->
+                <div class="flex justify-between items-center p-3 bg-surface-container-low rounded-lg">
+                    <div class="flex items-center gap-2">
+                        <span class="material-symbols-outlined text-tertiary text-[20px]">pending</span>
+                        <span class="font-body-md text-body-md text-on-surface">اختبارات قيد التنفيذ</span>
+                    </div>
+                    <span class="font-numeral-md text-numeral-md text-tertiary font-bold">{{ total_in_progress_attempts|default:0 }}</span>
+                </div>
+
+                <!-- Average platform score -->
+                <div class="flex justify-between items-center p-3 bg-surface-container-low rounded-lg">
+                    <div class="flex items-center gap-2">
+                        <span class="material-symbols-outlined text-secondary text-[20px]">analytics</span>
+                        <span class="font-body-md text-body-md text-on-surface">متوسط النتيجة على المنصة</span>
+                    </div>
+                    <span class="font-numeral-md text-numeral-md text-secondary font-bold">{{ avg_platform_score|default:0 }}</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- ROW 5: Top Subjects + Recent Users -->
+    <!-- ============================================================ -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-sm">
+        <!-- Top Subjects -->
+        <div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-md flex flex-col">
+            <div class="flex justify-between items-center mb-md">
+                <h3 class="font-headline-md text-headline-md text-on-surface">أكثر المواد اشتراكاً</h3>
+                <a href="{% url 'admin_concours_list' %}" class="font-label-md text-label-md text-primary hover:underline">عرض الكل</a>
+            </div>
+            {% if top_concours %}
+            <div class="flex flex-col gap-2">
+                {% for c in top_concours %}
+                <div class="flex items-center gap-3 p-3 hover:bg-surface-container-low rounded-lg transition-colors">
+                    <div class="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center text-primary font-bold">
+                        {{ forloop.counter }}
+                    </div>
+                    <div class="flex-1 min-w-0">
+                        <p class="font-body-md text-body-md text-on-surface font-bold truncate">{{ c.name }}</p>
+                        <p class="font-label-md text-label-md text-on-surface-variant">{{ c.subscriber_count }} مشترك</p>
+                    </div>
+                    <a href="{% url 'admin_concours_stats' c.id %}" class="text-primary hover:bg-primary/10 rounded p-1">
+                        <span class="material-symbols-outlined text-[20px]">analytics</span>
+                    </a>
+                </div>
+                {% endfor %}
+            </div>
+            {% else %}
+            <div class="text-center py-8 text-secondary">
+                <span class="material-symbols-outlined text-4xl">menu_book</span>
+                <p class="font-body-md text-body-md mt-2">لا توجد مواد</p>
+            </div>
+            {% endif %}
+        </div>
+
+        <!-- Recent Users -->
+        <div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-md flex flex-col">
+            <div class="flex justify-between items-center mb-md">
+                <h3 class="font-headline-md text-headline-md text-on-surface">أحدث المستخدمين</h3>
+                <a href="{% url 'admin_user_list' %}" class="font-label-md text-label-md text-primary hover:underline">عرض الكل</a>
+            </div>
+            {% if recent_users_list %}
+            <div class="flex flex-col gap-2">
+                {% for u in recent_users_list %}
+                <div class="flex items-center gap-3 p-3 hover:bg-surface-container-low rounded-lg transition-colors">
+                    <div class="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center text-primary font-bold text-sm">
+                        {{ u.get_full_name|default:u.username|slice:":1" }}
+                    </div>
+                    <div class="flex-1 min-w-0">
+                        <p class="font-body-md text-body-md text-on-surface font-bold truncate">{{ u.get_full_name|default:u.username }}</p>
+                        <p class="font-label-md text-label-md text-on-surface-variant">{{ u.phone_number }}</p>
+                    </div>
+                    <span class="font-label-md text-label-md text-on-surface-variant whitespace-nowrap">{{ u.date_joined|timesince }}</span>
+                </div>
+                {% endfor %}
+            </div>
+            {% else %}
+            <div class="text-center py-8 text-secondary">
+                <span class="material-symbols-outlined text-4xl">person_off</span>
+                <p class="font-body-md text-body-md mt-2">لا يوجد مستخدمون</p>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- ROW 6: Charts & Activity -->
+    <!-- ============================================================ -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-sm h-[400px]">
+        <!-- Chart Area -->
+        <div class="lg:col-span-2 bg-surface-container-lowest border border-outline-variant rounded-xl p-md flex flex-col">
+            <div class="flex justify-between items-center mb-md">
+                <h3 class="font-headline-md text-headline-md text-on-surface">معدل التسجيل</h3>
+                <select class="bg-surface-container-low border border-outline-variant rounded-md px-2 py-1 font-label-md text-label-md text-on-surface focus:outline-none">
+                    <option>آخر 30 يوم</option>
+                    <option>هذا الأسبوع</option>
+                    <option>هذا الشهر</option>
+                </select>
+            </div>
+            <div class="flex-1 bg-surface-container-low/50 rounded-lg border border-outline-variant border-dashed flex items-center justify-center">
+                <div class="text-center text-on-surface-variant flex flex-col items-center opacity-50">
+                    <span class="material-symbols-outlined text-[48px] mb-2">bar_chart</span>
+                    <span class="font-body-md text-body-md">مساحة الرسم البياني</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Recent Activity -->
+        <div class="bg-surface-container-lowest border border-outline-variant rounded-xl flex flex-col overflow-hidden">
+            <div class="p-md border-b border-outline-variant bg-surface-container-lowest/90 backdrop-blur-sm">
+                <h3 class="font-headline-md text-headline-md text-on-surface">أحدث العمليات</h3>
+            </div>
+            <div class="flex-1 overflow-y-auto p-xs">
+                {% if recent_activities %}
+                <ul class="flex flex-col gap-1">
+                    {% for activity in recent_activities %}
+                    <li class="flex items-start gap-3 p-3 hover:bg-surface-container-low rounded-lg transition-colors cursor-default">
+                        <div class="w-8 h-8 rounded-full {% if activity.type == 'user' %}bg-primary/10{% elif activity.type == 'payment' %}bg-tertiary/10{% else %}bg-error/10{% endif %} flex items-center justify-center shrink-0">
+                            <span class="material-symbols-outlined {% if activity.type == 'user' %}text-primary{% elif activity.type == 'payment' %}text-tertiary{% else %}text-error{% endif %} text-[18px]">{{ activity.icon|default:'info' }}</span>
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <p class="font-body-md text-body-md text-on-surface truncate">{{ activity.title }}</p>
+                            <p class="font-label-md text-label-md text-on-surface-variant">{{ activity.subtitle|default:'' }}</p>
+                        </div>
+                        <span class="font-label-md text-label-md text-on-surface-variant whitespace-nowrap">{{ activity.time }}</span>
+                    </li>
+                    {% endfor %}
+                </ul>
+                {% else %}
+                <div class="text-center text-secondary py-8">
+                    <span class="material-symbols-outlined text-4xl">inbox</span>
+                    <p class="font-body-md text-body-md mt-2">لا توجد نشاطات حديثة</p>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

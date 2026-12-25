@@ -1,0 +1,205 @@
+{% extends 'admin/admin_base.html' %}
+{% load static %}
+
+{% block title %}Naje7 Admin - {{ title }}{% endblock %}
+
+{% block content %}
+<div class="flex flex-col gap-lg max-w-4xl mx-auto">
+
+    <!-- Header -->
+    <div class="flex justify-between items-end">
+        <div>
+            <h2 class="font-headline-lg text-headline-lg text-on-surface">{{ title }}</h2>
+            <p class="font-body-lg text-body-lg text-on-surface-variant mt-1">
+                🚀 يُرسل الإشعار فور الحفظ إلى جميع المستخدمين المستهدفين
+            </p>
+        </div>
+        <a href="{% url 'admin_notification_list' %}"
+           class="bg-surface-container-lowest border border-outline-variant text-on-surface px-sm py-2 rounded-lg font-label-md text-label-md flex items-center gap-xs hover:bg-surface-container-low transition-colors shadow-sm">
+            <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+            رجوع
+        </a>
+    </div>
+
+    <!-- Form -->
+    <form method="post" class="bg-surface-container-lowest border border-outline-variant rounded-xl p-lg flex flex-col gap-lg">
+        {% csrf_token %}
+
+        <!-- Title -->
+        <div>
+            <label class="font-label-md text-label-md text-on-surface font-bold mb-2 block">
+                عنوان الإشعار <span class="text-error">*</span>
+            </label>
+            {{ form.title }}
+            <p class="text-xs text-on-surface-variant mt-1">يظهر بخط عريض في رأس الإشعار (الحد الأقصى 200 حرف)</p>
+        </div>
+
+        <!-- Message -->
+        <div>
+            <label class="font-label-md text-label-md text-on-surface font-bold mb-2 block">
+                نص الرسالة <span class="text-error">*</span>
+            </label>
+            {{ form.message }}
+            <p class="text-xs text-on-surface-variant mt-1">المحتوى التفصيلي الذي سيقرأه المستخدم</p>
+        </div>
+
+        <!-- Type + Audience -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-md">
+            <div>
+                <label class="font-label-md text-label-md text-on-surface font-bold mb-2 block">
+                    نوع الإشعار <span class="text-error">*</span>
+                </label>
+                {{ form.notification_type }}
+                <p class="text-xs text-on-surface-variant mt-1">يحدد لون وأيقونة الإشعار</p>
+            </div>
+            <div>
+                <label class="font-label-md text-label-md text-on-surface font-bold mb-2 block">
+                    الجمهور المستهدف <span class="text-error">*</span>
+                </label>
+                {{ form.target_audience }}
+                <p class="text-xs text-on-surface-variant mt-1">من سيرى هذا الإشعار</p>
+            </div>
+        </div>
+
+        <!-- Specific Users (shown only when "specific" is selected) -->
+        <div id="specificUsersWrap" class="hidden bg-amber-50 border border-amber-200 rounded-lg p-md">
+            <label class="font-label-md text-label-md text-amber-800 font-bold mb-2 flex items-center gap-2">
+                <span class="material-symbols-outlined text-[18px]">group</span>
+                اختر المستخدمين المحددين
+            </label>
+            {{ form.specific_users }}
+            <p class="text-xs text-amber-700 mt-2">{{ form.specific_users.help_text }}</p>
+        </div>
+
+        <!-- Icon + Link -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-md">
+            <div>
+                <label class="font-label-md text-label-md text-on-surface font-bold mb-2 block">
+                    الأيقونة (Material Symbols)
+                </label>
+                {{ form.icon }}
+                <div class="flex flex-wrap gap-2 mt-2">
+                    <button type="button" onclick="setIcon('emoji_events')" class="text-xs bg-surface-container-high hover:bg-primary hover:text-white px-2 py-1 rounded transition-colors flex items-center gap-1">
+                        <span class="material-symbols-outlined text-[14px]">emoji_events</span> مسابقة
+                    </button>
+                    <button type="button" onclick="setIcon('local_fire_department')" class="text-xs bg-surface-container-high hover:bg-primary hover:text-white px-2 py-1 rounded transition-colors flex items-center gap-1">
+                        <span class="material-symbols-outlined text-[14px]">local_fire_department</span> عرض
+                    </button>
+                    <button type="button" onclick="setIcon('celebration')" class="text-xs bg-surface-container-high hover:bg-primary hover:text-white px-2 py-1 rounded transition-colors flex items-center gap-1">
+                        <span class="material-symbols-outlined text-[14px]">celebration</span> احتفال
+                    </button>
+                    <button type="button" onclick="setIcon('campaign')" class="text-xs bg-surface-container-high hover:bg-primary hover:text-white px-2 py-1 rounded transition-colors flex items-center gap-1">
+                        <span class="material-symbols-outlined text-[14px]">campaign</span> إعلان
+                    </button>
+                    <button type="button" onclick="setIcon('notifications')" class="text-xs bg-surface-container-high hover:bg-primary hover:text-white px-2 py-1 rounded transition-colors flex items-center gap-1">
+                        <span class="material-symbols-outlined text-[14px]">notifications</span> عام
+                    </button>
+                </div>
+            </div>
+            <div>
+                <label class="font-label-md text-label-md text-on-surface font-bold mb-2 block">
+                    رابط عند النقر (اختياري)
+                </label>
+                {{ form.link_url }}
+                <p class="text-xs text-on-surface-variant mt-1">مثال: <code class="bg-surface-container-high px-1 rounded">/dashboard/</code> أو <code class="bg-surface-container-high px-1 rounded">/c/my-concours/</code></p>
+            </div>
+        </div>
+
+        <!-- Image URL -->
+        <div>
+            <label class="font-label-md text-label-md text-on-surface font-bold mb-2 block">
+                رابط صورة (اختياري)
+            </label>
+            {{ form.image_url }}
+            <p class="text-xs text-on-surface-variant mt-1">رابط صورة من Cloudinary أو أي مصدر خارجي</p>
+        </div>
+
+        <!-- Active toggle -->
+        <div class="flex items-center gap-3 p-md bg-surface-container-low rounded-lg border border-outline-variant">
+            {{ form.is_active }}
+            <div class="flex-1">
+                <label for="{{ form.is_active.id_for_label }}" class="font-label-md text-label-md text-on-surface font-bold cursor-pointer">
+                    تفعيل الإشعار فوراً
+                </label>
+                <p class="text-xs text-on-surface-variant">عند الإلغاء، يُحفظ الإشعار لكنه لن يظهر للمستخدمين</p>
+            </div>
+        </div>
+
+        <!-- Preview box -->
+        <div class="bg-surface-container-low border border-outline-variant rounded-lg p-md">
+            <p class="font-label-md text-label-md text-on-surface-variant font-bold mb-3 flex items-center gap-2">
+                <span class="material-symbols-outlined text-[18px]">visibility</span>
+                معاينة
+            </p>
+            <div class="bg-surface-container-lowest rounded-lg p-3 border border-outline-variant">
+                <div class="flex items-start gap-3">
+                    <div class="w-9 h-9 rounded-full bg-primary-container text-primary flex items-center justify-center shrink-0">
+                        <span class="material-symbols-outlined text-[18px]" id="previewIcon">notifications</span>
+                    </div>
+                    <div class="flex-1 min-w-0">
+                        <h4 class="font-bold text-sm text-on-surface" id="previewTitle">عنوان الإشعار</h4>
+                        <p class="text-xs text-secondary mt-1" id="previewMessage">نص الرسالة سيظهر هنا...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Buttons -->
+        <div class="flex gap-2 pt-md border-t border-outline-variant">
+            <button type="submit"
+                    class="bg-primary text-on-primary px-lg py-3 rounded-lg font-label-md text-label-md hover:bg-primary-container transition-colors flex items-center gap-xs font-bold shadow-sm">
+                <span class="material-symbols-outlined text-[18px]">send</span>
+                {{ submit_text }}
+            </button>
+            <a href="{% url 'admin_notification_list' %}"
+               class="bg-surface-container-high text-on-surface px-lg py-3 rounded-lg font-label-md text-label-md hover:bg-surface-container-highest transition-colors flex items-center gap-xs">
+                إلغاء
+            </a>
+        </div>
+    </form>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+// Show/hide specific users selector
+const audienceSelect = document.getElementById('id_target_audience');
+const specificUsersWrap = document.getElementById('specificUsersWrap');
+
+function updateSpecificVisibility() {
+    if (audienceSelect && audienceSelect.value === 'specific') {
+        specificUsersWrap.classList.remove('hidden');
+    } else {
+        specificUsersWrap.classList.add('hidden');
+    }
+}
+if (audienceSelect) {
+    audienceSelect.addEventListener('change', updateSpecificVisibility);
+    updateSpecificVisibility();
+}
+
+// Icon shortcut buttons
+function setIcon(name) {
+    const el = document.getElementById('id_icon');
+    if (el) { el.value = name; updatePreview(); }
+}
+
+// Live preview
+const titleInput = document.getElementById('id_title');
+const messageInput = document.getElementById('id_message');
+const iconInput = document.getElementById('id_icon');
+
+function updatePreview() {
+    const t = document.getElementById('previewTitle');
+    const m = document.getElementById('previewMessage');
+    const i = document.getElementById('previewIcon');
+    if (t) t.textContent = (titleInput && titleInput.value) || 'عنوان الإشعار';
+    if (m) m.textContent = (messageInput && messageInput.value) || 'نص الرسالة سيظهر هنا...';
+    if (i) i.textContent = (iconInput && iconInput.value) || 'notifications';
+}
+[titleInput, messageInput, iconInput].forEach(el => {
+    if (el) el.addEventListener('input', updatePreview);
+});
+updatePreview();
+</script>
+{% endblock %}

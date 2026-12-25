@@ -1,0 +1,288 @@
+{% extends 'core/base.html' %}
+{% load static %}
+
+{% block title %}{{ concours.name }} - تمهيدي{% endblock %}
+
+{% block extra_head %}
+<style>
+    .hero-gradient {
+        background: linear-gradient(to top, rgba(11, 28, 48, 0.85) 0%, rgba(11, 28, 48, 0.2) 50%, rgba(11, 28, 48, 0) 100%);
+    }
+    .stat-card {
+        transition: all 0.2s ease;
+    }
+    .stat-card:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    }
+    .action-card {
+        transition: all 0.3s ease;
+    }
+    .action-card:hover {
+        box-shadow: 0 8px 30px rgba(0,105,72,0.12);
+    }
+    .badge-new {
+        animation: pulse-badge 2s infinite;
+    }
+    @keyframes pulse-badge {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0.6; }
+    }
+    /* ✅ Old price strikethrough */
+    .old-price {
+        text-decoration: line-through;
+        color: var(--md-sys-color-outline, #7C8B84);
+        font-size: 0.75em;
+        font-weight: 500;
+        margin-inline-end: 6px;
+        opacity: .75;
+    }
+
+    /* ✅ On mobile: Action Card appears right after the Hero image */
+    @media (max-width: 1023px) {
+        .mobile-order-action  { order: -1; }
+        .mobile-order-content { order: 1; }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<!-- Breadcrumbs -->
+<nav class="flex items-center gap-xs text-secondary font-label-md text-label-md mb-lg">
+    <a href="{% url 'dashboard' %}" class="hover:text-primary transition-colors">الرئيسية</a>
+    <span class="material-symbols-outlined text-[16px]">chevron_left</span>
+    <a href="#" class="hover:text-primary transition-colors">المواد</a>
+    <span class="material-symbols-outlined text-[16px]">chevron_left</span>
+    <span class="text-on-surface font-bold">{{ concours.name }}</span>
+</nav>
+
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-lg">
+
+    <!-- ══════════════════════════════════════════════════════════════
+         ACTION CARD
+         - Desktop (lg+): right column (col-span-4), sticky, order-2
+         - Mobile (<lg):  appears FIRST (order: -1), no sticky
+         ══════════════════════════════════════════════════════════════ -->
+    <div class="lg:col-span-4 lg:order-2 mobile-order-action flex flex-col gap-lg">
+        <div class="action-card bg-surface-container-lowest border-2 {% if has_access %}border-primary{% else %}border-outline-variant{% endif %} rounded-xl p-lg lg:sticky lg:top-6 shadow-sm">
+
+            {% if has_access %}
+            <!-- PURCHASED STATE -->
+            <div class="text-center mb-lg">
+                <div class="flex items-center justify-center gap-xs text-primary mb-xs">
+                    <span class="material-symbols-outlined text-[32px] icon-fill">check_circle</span>
+                    <h3 class="font-headline-md text-headline-md text-on-surface">اشتراكك نشط</h3>
+                </div>
+                {% if access_expiry %}
+                <div class="font-label-md text-label-md text-secondary">ينتهي خلال: {{ access_expiry|timeuntil }}</div>
+                {% else %}
+                <div class="font-label-md text-label-md text-secondary">وصول غير محدود</div>
+                {% endif %}
+            </div>
+
+            <div class="space-y-sm mb-lg">
+                <a href="{% url 'qcm' %}?concours_id={{ concours.id }}&new=1"
+                   class="w-full bg-primary text-on-primary font-label-md text-label-md py-sm rounded-lg hover:opacity-90 transition-opacity shadow-sm flex items-center justify-center gap-xs">
+                    <span class="material-symbols-outlined">play_circle</span>
+                    ابدأ التدرب الآن
+                </a>
+            </div>
+
+            <div class="flex flex-col gap-xs border-t border-outline-variant pt-sm">
+                <a href="{% url 'qcm' %}?concours_id={{ concours.id }}&new=1"
+                   class="w-full flex items-center gap-sm p-xs rounded hover:bg-surface-container-low text-on-surface font-body-md text-body-md transition-colors">
+                    <span class="material-symbols-outlined text-primary">quiz</span>
+                    <span>بنك الأسئلة ({{ concours.question_count }})</span>
+                </a>
+                {% if resources %}
+                <a href="#resources" class="w-full flex items-center gap-sm p-xs rounded hover:bg-surface-container-low text-on-surface font-body-md text-body-md transition-colors">
+                    <span class="material-symbols-outlined text-primary">description</span>
+                    <span>المصادر التعليمية ({{ resources|length }})</span>
+                </a>
+                {% endif %}
+                <a href="{% url 'ai_helper' %}" class="w-full flex items-center gap-sm p-xs rounded hover:bg-surface-container-low text-on-surface font-body-md text-body-md transition-colors">
+                    <span class="material-symbols-outlined text-primary">smart_toy</span>
+                    <span>المساعد الذكي</span>
+                </a>
+            </div>
+
+            {% else %}
+            <!-- NOT PURCHASED STATE -->
+            <div class="text-center mb-lg">
+                <h3 class="font-headline-md text-headline-md text-on-surface mb-xs">الوصول الكامل</h3>
+                <div class="flex items-end justify-center gap-xs font-numeral">
+                    <span class="font-numeral-xl text-numeral-xl text-secondary font-bold old-price">{{ 500 }}</span>
+                    <span class="font-numeral-xl text-numeral-xl text-primary font-bold">{{ concours.price|floatformat:0 }}</span>
+                    <span class="font-label-md text-label-md text-secondary pb-1">أوقية جديدة</span>
+                </div>
+            </div>
+
+            <div class="space-y-sm mb-lg">
+                <div class="flex items-center gap-sm text-on-surface font-body-md text-body-md">
+                    <span class="material-symbols-outlined text-primary text-[20px] icon-fill">check_circle</span>
+                    <span>وصول غير محدود لجميع الملخصات</span>
+                </div>
+                <div class="flex items-center gap-sm text-on-surface font-body-md text-body-md">
+                    <span class="material-symbols-outlined text-primary text-[20px] icon-fill">check_circle</span>
+                    <span>{{ concours.question_count }} سؤال تجريبي (QCM)</span>
+                </div>
+                <div class="flex items-center gap-sm text-on-surface font-body-md text-body-md">
+                    <span class="material-symbols-outlined text-primary text-[20px] icon-fill">check_circle</span>
+                    <span>مساعد الذكاء الاصطناعي "تمهيدي"</span>
+                </div>
+            </div>
+
+            <a href="{% url 'payment_with_concours' concours.id %}" class="w-full bg-primary text-on-primary font-label-md text-label-md py-sm rounded-lg hover:opacity-90 transition-opacity mb-sm shadow-sm flex items-center justify-center gap-xs">
+                <span class="material-symbols-outlined">shopping_cart</span>
+                شراء الاشتراك
+            </a>
+
+            <div class="flex justify-center items-center gap-md mt-sm border-t border-outline-variant pt-sm">
+                <div class="text-center">
+                    <img class="h-8 w-8 mx-auto opacity-70 grayscale hover:grayscale-0 transition-all rounded"
+                         src="https://lh3.googleusercontent.com/aida-public/AB6AXuC5IsGkxFrlfVLfgroT7ybzsk-BvRTIACtfAVxBrT6i1lMM2NywihdjeuY55EBuTi7Lo6zaaocw1RXxgoe6vT6fZKGnWEwvI9MVjptvuR_8K7AEyExB9-ND2ziDnUc9RQYZxQVVVI-90q0OsOHwAPTD8UoBSbW2qq4Hzrv5_qcTA0iBIcQjcjFxLbRPO2dTjwkdEsIkUn_CtIQInhNfJb1tDAcZM4qbHsBkjVJEt0nR0bHpksxTLnX9_Q"
+                         alt="Bankily"/>
+                    <span class="text-[10px] text-secondary mt-1 block">بنكيلي</span>
+                </div>
+                <div class="text-center">
+                    <img class="h-8 w-8 mx-auto opacity-70 grayscale hover:grayscale-0 transition-all rounded"
+                         src="https://lh3.googleusercontent.com/aida-public/AB6AXuCs_RRKb1OBVC0BAA7mA9ce2e2Je0bgiL_MK9SAd7coSQfhZbs1hukBA1M1A5Z8eDh8Hpm5IOprwErYlDADkbF5rneEAD3ikzRlIvoApS6FTw7Cd6Kx--1ATeajrIJtvkZEsASbgevkQPv-4MK8Ugq1CbGL7C0LS9TMxX1IOLxGg7XYAXTVIr-N_cktSpYY7v4yy5GA45fzPRIz0a1qHtdXVhaJVV4BWGskRM2TkPPoQW0uGH_2j4j9Fg"
+                         alt="Masrvi"/>
+                    <span class="text-[10px] text-secondary mt-1 block">مصرفي</span>
+                </div>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- ══════════════════════════════════════════════════════════════
+         CONTENT COLUMN — Hero, Stats, Description, Resources
+         ══════════════════════════════════════════════════════════════ -->
+    <div class="lg:col-span-8 lg:order-1 mobile-order-content flex flex-col gap-lg">
+
+        <!-- Hero Section -->
+        <section class="bg-surface-container-lowest rounded-xl border border-outline-variant overflow-hidden">
+            <div class="h-48 md:h-64 relative">
+                <img class="w-full h-full object-cover"
+                     src="{% if concours.image %}{{ concours.image.url }}{% else %}https://lh3.googleusercontent.com/aida-public/AB6AXuBynQm9pS9zvMF13hfuC3lLbO_ohUhUcqwgRGLc9H0C6r_IL-Gimjoz3YY7t34600BWxK8j7KP0c17-B8x2JSmoBRi9mY5RI9Ak_lj3LfOkgWE7ym_oT9qn_OtvhLVL-P6PgFlkEH_H7lwKnSHWiM2UGUR80IdstwETi_a98WKWylceLGOrNORKU_IUHCDjA2yvE-s5-zSxj1LRGPQZeUyw3kB9Jvvks2_XIjoIMTElXijiMAat5GdlRw{% endif %}"
+                     alt="{{ concours.name }}"/>
+                <div class="hero-gradient absolute inset-0"></div>
+                <div class="absolute bottom-0 right-0 p-lg w-full">
+                    <span class="bg-primary text-on-primary font-label-md text-label-md px-sm py-base rounded-full inline-block mb-sm">
+                        {% if concours.concours_type %}
+                            {{ concours.concours_type }}
+                        {% else %}
+                            مادة جامعية
+                        {% endif %}
+                    </span>
+                    <h1 class="font-headline-lg text-headline-lg text-white mb-xs">{{ concours.name }}</h1>
+                    <p class="font-body-md text-body-md text-surface-dim max-w-2xl">
+                        {{ concours.description|truncatechars:180 }}
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Overview & Stats -->
+        <section class="grid grid-cols-2 md:grid-cols-4 gap-sm">
+            <div class="stat-card bg-surface-container-lowest border border-outline-variant rounded-lg p-md text-center">
+                <span class="material-symbols-outlined text-primary mb-xs text-[32px]">group</span>
+                <div class="font-numeral-md text-numeral-md text-on-surface mb-base font-numeral">{{ total_subscribers|default:0|floatformat:0 }}</div>
+                <div class="font-label-md text-label-md text-secondary">مشترك</div>
+            </div>
+
+            <div class="stat-card bg-surface-container-lowest border border-outline-variant rounded-lg p-md text-center relative">
+                <span class="material-symbols-outlined text-primary mb-xs text-[32px]">quiz</span>
+                <div class="font-numeral-md text-numeral-md text-on-surface mb-base font-numeral">{{ concours.question_count|default:0 }}</div>
+                <div class="font-label-md text-label-md text-secondary">سؤال QCM</div>
+            </div>
+
+            <div class="stat-card bg-surface-container-lowest border border-outline-variant rounded-lg p-md text-center">
+                <span class="material-symbols-outlined text-primary mb-xs text-[32px]">picture_as_pdf</span>
+                <div class="font-numeral-md text-numeral-md text-on-surface mb-base font-numeral">{{ resource_count|default:0 }}</div>
+                <div class="font-label-md text-label-md text-secondary">مصدر تعليمي</div>
+            </div>
+
+            <div class="stat-card bg-surface-container-lowest border border-outline-variant rounded-lg p-md text-center">
+                <span class="material-symbols-outlined text-primary mb-xs text-[32px]">star</span>
+                <div class="font-numeral-md text-numeral-md text-on-surface mb-base font-numeral">{{ rating|default:'جديد' }}</div>
+                <div class="font-label-md text-label-md text-secondary">التقييم</div>
+            </div>
+        </section>
+
+        <!-- Description -->
+        <section class="bg-surface-container-lowest border border-outline-variant rounded-xl p-lg">
+            <h2 class="font-headline-md text-headline-md text-on-surface mb-md">تفاصيل المادة</h2>
+            <div class="font-body-md text-body-md text-secondary space-y-sm">
+                <p>{{ concours.description }}</p>
+                {% if concours.instructions %}
+                <div class="mt-4 p-4 bg-surface-container-low rounded-lg border border-outline-variant/50">
+                    <h3 class="font-headline-md text-headline-md text-on-surface text-base mb-2">تعليمات المادة</h3>
+                    <p>{{ concours.instructions }}</p>
+                </div>
+                {% endif %}
+                <div class="grid grid-cols-2 gap-4 mt-4">
+                    <div class="flex items-center gap-2 text-secondary">
+                        <span class="material-symbols-outlined text-primary">schedule</span>
+                        <span>المدة: {{ concours.duration_minutes }} دقيقة</span>
+                    </div>
+                    <div class="flex items-center gap-2 text-secondary">
+                        <span class="material-symbols-outlined text-primary">price_check</span>
+                        <span>السعر: <span class="old-price">500</span>{{ concours.price|floatformat:0 }} أوقية</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Resources Section -->
+        {% if resources %}
+        <section id="resources" class="bg-surface-container-lowest border border-outline-variant rounded-xl p-lg">
+            <h2 class="font-headline-md text-headline-md text-on-surface mb-md">الموارد التعليمية</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-sm">
+                {% for resource in resources %}
+                <div class="flex items-center gap-3 p-3 bg-surface-container-low rounded-lg border border-outline-variant/50 hover:border-primary/50 transition-colors">
+                    <span class="material-symbols-outlined text-primary">
+                        {% if resource.resource_type == 'pdf' %}picture_as_pdf
+                        {% elif resource.resource_type == 'video' %}play_circle
+                        {% elif resource.resource_type == 'book' %}menu_book
+                        {% else %}description{% endif %}
+                    </span>
+                    <div class="flex-1 min-w-0">
+                        <h4 class="font-body-md text-body-md font-bold text-on-surface truncate">{{ resource.title }}</h4>
+                        <p class="font-label-md text-label-md text-secondary text-sm truncate">{{ resource.description|truncatechars:40 }}</p>
+                    </div>
+                    {% if resource.file or resource.url %}
+                    <a href="{% if resource.file %}{{ resource.file.url }}{% else %}{{ resource.url }}{% endif %}"
+                       target="_blank"
+                       class="text-primary hover:text-tertiary-container font-label-md text-label-md">
+                        <span class="material-symbols-outlined">open_in_new</span>
+                    </a>
+                    {% endif %}
+                </div>
+                {% endfor %}
+            </div>
+        </section>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Smooth scroll for resource links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    });
+</script>
+{% endblock %}

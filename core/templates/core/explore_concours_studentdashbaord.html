@@ -1,0 +1,167 @@
+{% extends 'core/base.html' %}
+{% load static %}
+
+{% block title %}استكشف المواد | تمهيدي{% endblock %}
+
+{% block content %}
+<div class="max-w-6xl mx-auto">
+    <!-- Page Header -->
+    <div class="text-center mb-lg py-8">
+        <div class="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-primary-container text-primary mb-4">
+            <span class="material-symbols-outlined text-3xl icon-fill">explore</span>
+        </div>
+        <h1 class="font-headline-lg text-headline-lg text-on-surface mb-2">استكشف المواد</h1>
+        <p class="font-body-md text-body-md text-secondary max-w-2xl mx-auto">
+            جميع المواد المتاحة على المنصة
+        </p>
+    </div>
+
+    <!-- Stats -->
+    <div class="grid grid-cols-3 gap-md mb-lg">
+        <div class="relative bg-gradient-to-br from-primary/5 via-surface to-surface rounded-2xl border border-outline-variant p-md text-center overflow-hidden hover:shadow-md hover:border-primary/40 transition-all">
+            <div class="absolute -top-6 -right-6 w-20 h-20 bg-primary/10 rounded-full blur-2xl pointer-events-none"></div>
+            <div class="relative">
+                <p class="font-numeral-xl text-numeral-xl text-primary font-bold">{{ total_concours }}</p>
+                <p class="font-label-md text-label-md text-secondary mt-1">إجمالي المواد</p>
+            </div>
+        </div>
+        <div class="relative bg-gradient-to-br from-emerald-500/5 via-surface to-surface rounded-2xl border border-outline-variant p-md text-center overflow-hidden hover:shadow-md hover:border-emerald-500/40 transition-all">
+            <div class="absolute -top-6 -right-6 w-20 h-20 bg-emerald-500/10 rounded-full blur-2xl pointer-events-none"></div>
+            <div class="relative">
+                <p class="font-numeral-xl text-numeral-xl text-[#059669] font-bold">{{ open_concours }}</p>
+                <p class="font-label-md text-label-md text-secondary mt-1">مواد مفتوحة</p>
+            </div>
+        </div>
+        <div class="relative bg-gradient-to-br from-amber-400/5 via-surface to-surface rounded-2xl border border-outline-variant p-md text-center overflow-hidden hover:shadow-md hover:border-amber-400/40 transition-all">
+            <div class="absolute -top-6 -right-6 w-20 h-20 bg-amber-400/10 rounded-full blur-2xl pointer-events-none"></div>
+            <div class="relative">
+                <p class="font-numeral-xl text-numeral-xl text-[#F59E0B] font-bold">{{ my_concours_count }}</p>
+                <p class="font-label-md text-label-md text-secondary mt-1">موادي</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Filter Bar -->
+    <div class="bg-surface rounded-2xl border border-outline-variant p-md mb-lg shadow-sm">
+        <div class="flex flex-col md:flex-row gap-3">
+            <div class="flex-1 relative">
+                <span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-secondary">search</span>
+                <input type="text" id="searchInput" placeholder="ابحث عن مادة..."
+                    class="w-full bg-surface-container-low border border-outline-variant rounded-xl px-4 pr-10 py-2.5 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary font-body-md text-body-md text-on-surface"/>
+            </div>
+            <select id="statusFilter" class="bg-surface-container-low border border-outline-variant rounded-xl px-4 py-2.5 focus:outline-none focus:border-primary font-body-md text-body-md text-on-surface">
+                <option value="">كل الحالات</option>
+                <option value="open">مفتوحة</option>
+                <option value="closed">مغلقة</option>
+            </select>
+        </div>
+    </div>
+
+    <!-- Subjects Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-md" id="concoursGrid">
+        {% for concours in concours_list %}
+        <div class="group bg-surface rounded-2xl border border-outline-variant overflow-hidden hover:shadow-lg hover:border-primary/50 transition-all concours-card"
+             data-name="{{ concours.name|lower }}" data-status="{{ concours.status }}">
+
+            <!-- Gradient header (redesigned) -->
+            <div class="relative h-24 bg-gradient-to-br from-primary/15 via-primary/8 to-transparent flex items-center justify-between px-md overflow-hidden border-b border-outline-variant">
+                <div class="absolute -top-6 -left-6 w-24 h-24 bg-primary/10 rounded-full blur-2xl pointer-events-none"></div>
+
+                <div class="relative flex items-center gap-3 min-w-0">
+                    <div class="w-12 h-12 rounded-xl bg-primary text-on-primary flex items-center justify-center shrink-0 shadow-sm group-hover:scale-110 transition-transform">
+                        <span class="material-symbols-outlined icon-fill">menu_book</span>
+                    </div>
+                    <div class="flex-1 min-w-0">
+                        <h3 class="font-headline-md text-headline-md text-on-surface text-base font-bold truncate">{{ concours.name }}</h3>
+                        <p class="font-label-md text-label-md text-secondary text-xs">
+                            {{ concours.question_count }} سؤال · {{ concours.duration_minutes }} دقيقة
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Body -->
+            <div class="p-md">
+                <p class="font-body-md text-body-md text-secondary text-sm mb-3 line-clamp-2 min-h-[42px]">{{ concours.description|truncatechars:100 }}</p>
+
+                <div class="flex items-center justify-between mb-3">
+                    <span class="font-numeral-md text-numeral-md text-primary font-bold">
+                        <span class="line-through text-secondary/60 font-normal mr-1">{{ 500 }} MRU</span>
+                        <span>{{ concours.price }} MRU</span>
+                    </span>
+                    {% if concours.status == 'open' %}
+                    <span class="inline-flex items-center gap-1 px-2 py-1 rounded-full text-xs font-semibold bg-[#d1fae5] text-[#065f46]">
+                        <span class="material-symbols-outlined" style="font-size:12px;">check_circle</span>
+                        مفتوحة
+                    </span>
+                    {% elif concours.status == 'closed' %}
+                    <span class="inline-flex items-center gap-1 px-2 py-1 rounded-full text-xs font-semibold bg-[#fee2e2] text-[#991b1b]">
+                        <span class="material-symbols-outlined" style="font-size:12px;">lock</span>
+                        مغلقة
+                    </span>
+                    {% else %}
+                    <span class="inline-flex items-center gap-1 px-2 py-1 rounded-full text-xs font-semibold bg-[#fef3c7] text-[#92400e]">
+                        <span class="material-symbols-outlined" style="font-size:12px;">edit_note</span>
+                        مسودة
+                    </span>
+                    {% endif %}
+                </div>
+
+                <!-- Actions -->
+                <div class="flex gap-2">
+                    {% if concours.id in my_concours_ids %}
+                    <a href="{% url 'competition_detail' concours.id %}" class="flex-1 inline-flex items-center justify-center gap-2 bg-[#059669] text-white py-2 px-3 rounded-lg font-label-md text-label-md text-center hover:bg-[#047857] transition-colors font-bold">
+                        <span class="material-symbols-outlined" style="font-size:16px;">check_circle</span>
+                        لديك وصول
+                    </a>
+                    {% else %}
+                    <a href="{% url 'competition_detail' concours.id %}" class="flex-1 inline-flex items-center justify-center gap-2 bg-primary text-on-primary py-2 px-3 rounded-lg font-label-md text-label-md text-center hover:bg-tertiary-container transition-colors font-bold">
+                        <span class="material-symbols-outlined" style="font-size:16px;">visibility</span>
+                        عرض التفاصيل
+                    </a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <div class="col-span-full text-center py-12">
+            <div class="w-20 h-20 mx-auto mb-4 rounded-2xl bg-primary-container text-primary flex items-center justify-center">
+                <span class="material-symbols-outlined text-4xl">inbox</span>
+            </div>
+            <p class="font-body-md text-body-md text-secondary">لا توجد مواد متاحة حالياً</p>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+// Search functionality (UNCHANGED)
+const searchInput = document.getElementById('searchInput');
+const statusFilter = document.getElementById('statusFilter');
+const concoursCards = document.querySelectorAll('.concours-card');
+
+searchInput.addEventListener('input', filterConcours);
+statusFilter.addEventListener('change', filterConcours);
+
+function filterConcours() {
+    const searchTerm = searchInput.value.toLowerCase();
+    const status = statusFilter.value;
+
+    concoursCards.forEach(card => {
+        const name = card.getAttribute('data-name');
+        const cardStatus = card.getAttribute('data-status');
+
+        const matchesSearch = name.includes(searchTerm);
+        const matchesStatus = !status || cardStatus === status;
+
+        if (matchesSearch && matchesStatus) {
+            card.style.display = '';
+        } else {
+            card.style.display = 'none';
+        }
+    });
+}
+</script>
+{% endblock %}

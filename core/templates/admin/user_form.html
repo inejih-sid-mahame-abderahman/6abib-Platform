@@ -1,0 +1,111 @@
+{% extends 'admin/admin_base.html' %}
+
+{% block title %}{{ title }} | Naje7 Admin{% endblock %}
+
+{% block content %}
+<div class="max-w-3xl mx-auto">
+    <!-- Page Header -->
+    <div class="flex items-center gap-4 mb-6">
+        <a href="{% url 'admin_user_list' %}" class="p-2 bg-surface-container-lowest rounded-lg border border-outline-variant hover:bg-surface-container transition-colors">
+            <span class="material-symbols-outlined">arrow_back</span>
+        </a>
+        <div>
+            <h1 class="font-headline-lg text-headline-lg text-on-surface">{{ title }}</h1>
+            {% if user %}
+            <p class="font-body-md text-body-md text-on-surface-variant mt-1">آخر تسجيل دخول: {{ user.last_login|date:"Y/m/d H:i"|default:"لم يسجل بعد" }}</p>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- Form -->
+    <div class="bg-surface-container-lowest rounded-xl border border-outline-variant shadow-sm overflow-hidden">
+        <form method="POST">
+            {% csrf_token %}
+            
+            <div class="p-md space-y-lg">
+                <!-- Basic Information -->
+                <div>
+                    <h2 class="font-headline-md text-headline-md text-on-surface mb-4 flex items-center gap-2">
+                        <span class="material-symbols-outlined text-primary">person</span>
+                        المعلومات الشخصية
+                    </h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-md">
+                        <div>
+                            <label class="block font-label-md text-label-md text-on-surface mb-1">الاسم الكامل *</label>
+                            {{ form.full_name }}
+                            {% if form.full_name.errors %}
+                            <p class="text-error text-sm mt-1">{{ form.full_name.errors }}</p>
+                            {% endif %}
+                        </div>
+                        <div>
+                            <label class="block font-label-md text-label-md text-on-surface mb-1">رقم الهاتف *</label>
+                            {{ form.phone_number }}
+                            {% if form.phone_number.errors %}
+                            <p class="text-error text-sm mt-1">{{ form.phone_number.errors }}</p>
+                            {% endif %}
+                        </div>
+                        <div class="md:col-span-2">
+                            <label class="block font-label-md text-label-md text-on-surface mb-1">البريد الإلكتروني</label>
+                            {{ form.email }}
+                            {% if form.email.errors %}
+                            <p class="text-error text-sm mt-1">{{ form.email.errors }}</p>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Account Settings -->
+                <div>
+                    <h2 class="font-headline-md text-headline-md text-on-surface mb-4 flex items-center gap-2">
+                        <span class="material-symbols-outlined text-primary">settings</span>
+                        إعدادات الحساب
+                    </h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-md">
+                        <div>
+                            <label class="block font-label-md text-label-md text-on-surface mb-1">الدور</label>
+                            {{ form.role }}
+                            {% if form.role.errors %}
+                            <p class="text-error text-sm mt-1">{{ form.role.errors }}</p>
+                            {% endif %}
+                        </div>
+                        <div>
+                            <label class="block font-label-md text-label-md text-on-surface mb-1">كلمة المرور</label>
+                            {{ form.password }}
+                            {% if form.password.errors %}
+                            <p class="text-error text-sm mt-1">{{ form.password.errors }}</p>
+                            {% endif %}
+                        </div>
+                        <div class="md:col-span-2">
+                            <label class="flex items-center gap-3 cursor-pointer">
+                                {{ form.is_active }}
+                                <span class="font-body-md text-body-md text-on-surface">الحساب نشط</span>
+                            </label>
+                            {% if form.is_active.errors %}
+                            <p class="text-error text-sm mt-1">{{ form.is_active.errors }}</p>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+                
+                {% if form.non_field_errors %}
+                <div class="bg-error-container rounded-lg p-sm">
+                    {% for error in form.non_field_errors %}
+                    <p class="text-error text-sm">{{ error }}</p>
+                    {% endfor %}
+                </div>
+                {% endif %}
+            </div>
+            
+            <!-- Form Actions -->
+            <div class="bg-surface p-md border-t border-outline-variant flex justify-end gap-3">
+                <a href="{% url 'admin_user_list' %}" class="px-4 py-2 rounded-lg border border-outline-variant text-on-surface-variant hover:bg-surface-container transition-colors font-label-md text-label-md">
+                    إلغاء
+                </a>
+                <button type="submit" class="px-6 py-2 rounded-lg bg-primary text-on-primary hover:bg-primary-container transition-colors font-label-md text-label-md font-bold">
+                    {{ submit_text }}
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,240 @@
+{% extends 'admin/admin_base.html' %}
+{% load static %}
+
+{% block title %}الملف الشخصي - Temhidi Admin{% endblock %}
+
+{% block content %}
+<div class="space-y-lg max-w-5xl mx-auto">
+    <!-- Header -->
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-md">
+        <div>
+            <h2 class="font-headline-lg text-headline-lg font-bold text-on-background mb-xs">👤 الملف الشخصي</h2>
+            <p class="font-body-lg text-body-lg text-secondary">إدارة بياناتك الشخصية وكلمة المرور</p>
+        </div>
+        <a href="{% url 'admin_dashboard' %}" class="inline-flex items-center gap-2 bg-surface-container-lowest border border-outline-variant text-on-surface hover:bg-surface-container px-md py-2 rounded-lg font-label-md text-label-md transition-colors">
+            <span class="material-symbols-outlined text-sm">arrow_back</span>
+            العودة للوحة التحكم
+        </a>
+    </div>
+
+    <!-- Messages -->
+    {% if messages %}
+    <div class="space-y-2">
+        {% for message in messages %}
+        <div class="{% if message.tags == 'success' %}bg-[#ECFDF5] border-[#A7F3D0] text-[#059669]{% elif message.tags == 'error' %}bg-error-container border-error text-error{% else %}bg-surface-container border-outline-variant text-on-surface{% endif %} rounded-lg border p-3 font-body-md text-body-md">
+            {{ message }}
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-lg">
+        <!-- Left Column: Profile Card -->
+        <div class="lg:col-span-1 space-y-lg">
+            <!-- Profile Card -->
+            <div class="bg-surface-container-lowest rounded-xl border border-outline-variant p-lg text-center">
+                <div class="w-24 h-24 rounded-full bg-primary-container text-primary flex items-center justify-center mx-auto mb-md border-4 border-surface-container-high">
+                    <span class="material-symbols-outlined text-5xl icon-fill">admin_panel_settings</span>
+                </div>
+                <h3 class="font-headline-md text-headline-md font-bold text-on-surface mb-1">
+                    {{ profile_user.get_full_name|default:profile_user.username }}
+                </h3>
+                <p class="font-body-md text-body-md text-secondary mb-3">
+                    {{ profile_user.email|default:"لا يوجد بريد إلكتروني" }}
+                </p>
+                <span class="inline-flex items-center gap-1 bg-primary-container text-on-primary-container text-xs font-bold px-3 py-1 rounded-full">
+                    <span class="material-symbols-outlined text-sm">verified_user</span>
+                    مشرف
+                </span>
+                <div class="mt-md pt-md border-t border-outline-variant">
+                    <div class="flex items-center justify-center gap-2 text-secondary font-label-md text-label-md">
+                        <span class="material-symbols-outlined text-sm">schedule</span>
+                        آخر دخول: {{ profile_user.last_login|date:"Y/m/d H:i"|default:"--" }}
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="bg-surface-container-lowest rounded-xl border border-outline-variant p-lg">
+                <h4 class="font-headline-md text-headline-md font-bold text-on-surface mb-md">إجراءات سريعة</h4>
+                <div class="space-y-2">
+                    <a href="{% url 'admin_statistics' %}" class="flex items-center gap-3 p-3 rounded-lg hover:bg-surface-container transition-colors">
+                        <span class="material-symbols-outlined text-primary">analytics</span>
+                        <span class="font-label-md text-label-md text-on-surface">الإحصائيات</span>
+                    </a>
+                    <a href="{% url 'admin_payment_list' %}" class="flex items-center gap-3 p-3 rounded-lg hover:bg-surface-container transition-colors">
+                        <span class="material-symbols-outlined text-primary">payments</span>
+                        <span class="font-label-md text-label-md text-on-surface">المدفوعات</span>
+                    </a>
+                    <a href="{% url 'admin_user_list' %}" class="flex items-center gap-3 p-3 rounded-lg hover:bg-surface-container transition-colors">
+                        <span class="material-symbols-outlined text-primary">group</span>
+                        <span class="font-label-md text-label-md text-on-surface">المستخدمون</span>
+                    </a>
+                    <a href="{% url 'admin_logout' %}" class="flex items-center gap-3 p-3 rounded-lg hover:bg-error-container/50 transition-colors">
+                        <span class="material-symbols-outlined text-error">logout</span>
+                        <span class="font-label-md text-label-md text-error">تسجيل الخروج</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Column: Forms & Stats -->
+        <div class="lg:col-span-2 space-y-lg">
+            <!-- Admin Stats -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-md">
+                <div class="bg-surface-container-lowest rounded-xl border border-outline-variant p-md">
+                    <div class="flex items-center gap-2 mb-2">
+                        <span class="material-symbols-outlined text-primary bg-primary-container p-1 rounded-lg text-sm">group</span>
+                        <span class="font-label-md text-label-md text-secondary">المستخدمون</span>
+                    </div>
+                    <div class="font-numeral-xl text-numeral-xl text-on-surface font-bold">{{ total_users_managed }}</div>
+                    <p class="font-label-md text-label-md text-secondary text-xs mt-1">إجمالي المستخدمين</p>
+                </div>
+
+                <div class="bg-surface-container-lowest rounded-xl border border-outline-variant p-md">
+                    <div class="flex items-center gap-2 mb-2">
+                        <span class="material-symbols-outlined text-primary bg-primary-container p-1 rounded-lg text-sm">payments</span>
+                        <span class="font-label-md text-label-md text-secondary">المراجعات</span>
+                    </div>
+                    <div class="font-numeral-xl text-numeral-xl text-on-surface font-bold">{{ total_payments_reviewed }}</div>
+                    <p class="font-label-md text-label-md text-secondary text-xs mt-1">دفعات راجعتها</p>
+                </div>
+
+                <div class="bg-surface-container-lowest rounded-xl border border-outline-variant p-md">
+                    <div class="flex items-center gap-2 mb-2">
+                        <span class="material-symbols-outlined text-primary bg-primary-container p-1 rounded-lg text-sm">menu_book</span>
+                        <span class="font-label-md text-label-md text-secondary">المواد</span>
+                    </div>
+                    <div class="font-numeral-xl text-numeral-xl text-on-surface font-bold">{{ total_concours_created }}</div>
+                    <p class="font-label-md text-label-md text-secondary text-xs mt-1">مواد أنشأتها</p>
+                </div>
+            </div>
+
+            <!-- Update Profile Form -->
+            <div class="bg-surface-container-lowest rounded-xl border border-outline-variant p-lg">
+                <div class="flex items-center gap-3 mb-md pb-md border-b border-outline-variant">
+                    <span class="material-symbols-outlined text-primary">edit</span>
+                    <h3 class="font-headline-md text-headline-md font-bold text-on-surface">تحديث البيانات</h3>
+                </div>
+
+                <form method="post" class="space-y-md">
+                    {% csrf_token %}
+                    <input type="hidden" name="action" value="update_profile">
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-md">
+                        <div>
+                            <label class="block font-label-md text-label-md text-on-surface mb-2">الاسم الأول</label>
+                            <input type="text" name="first_name" value="{{ profile_user.first_name }}"
+                                   class="w-full bg-surface border border-outline-variant rounded-lg py-2 px-3 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary font-body-md text-on-surface"
+                                   placeholder="الاسم الأول">
+                        </div>
+                        <div>
+                            <label class="block font-label-md text-label-md text-on-surface mb-2">الاسم الأخير</label>
+                            <input type="text" name="last_name" value="{{ profile_user.last_name }}"
+                                   class="w-full bg-surface border border-outline-variant rounded-lg py-2 px-3 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary font-body-md text-on-surface"
+                                   placeholder="الاسم الأخير">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block font-label-md text-label-md text-on-surface mb-2">البريد الإلكتروني</label>
+                        <input type="email" name="email" value="{{ profile_user.email }}"
+                               class="w-full bg-surface border border-outline-variant rounded-lg py-2 px-3 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary font-body-md text-on-surface"
+                               placeholder="you@example.com" dir="ltr">
+                    </div>
+
+                    <div>
+                        <label class="block font-label-md text-label-md text-on-surface mb-2">رقم الهاتف</label>
+                        <input type="text" value="{{ profile_user.phone_number }}" disabled
+                               class="w-full bg-surface-container border border-outline-variant rounded-lg py-2 px-3 font-body-md text-secondary cursor-not-allowed"
+                               dir="ltr">
+                        <p class="font-label-md text-label-md text-secondary text-xs mt-1">لا يمكن تغيير رقم الهاتف</p>
+                    </div>
+
+                    <div class="flex justify-end pt-sm">
+                        <button type="submit" class="bg-primary hover:bg-tertiary-container text-on-primary font-label-md text-label-md font-bold px-lg py-2 rounded-lg transition-colors flex items-center gap-2">
+                            <span class="material-symbols-outlined text-sm">save</span>
+                            حفظ التغييرات
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Change Password Form -->
+            <div class="bg-surface-container-lowest rounded-xl border border-outline-variant p-lg">
+                <div class="flex items-center gap-3 mb-md pb-md border-b border-outline-variant">
+                    <span class="material-symbols-outlined text-primary">lock</span>
+                    <h3 class="font-headline-md text-headline-md font-bold text-on-surface">تغيير كلمة المرور</h3>
+                </div>
+
+                <form method="post" class="space-y-md">
+                    {% csrf_token %}
+                    <input type="hidden" name="action" value="change_password">
+
+                    <div>
+                        <label class="block font-label-md text-label-md text-on-surface mb-2">كلمة المرور الحالية</label>
+                        <input type="password" name="old_password" required
+                               class="w-full bg-surface border border-outline-variant rounded-lg py-2 px-3 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary font-body-md text-on-surface"
+                               placeholder="••••••••">
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-md">
+                        <div>
+                            <label class="block font-label-md text-label-md text-on-surface mb-2">كلمة المرور الجديدة</label>
+                            <input type="password" name="new_password1" required
+                                   class="w-full bg-surface border border-outline-variant rounded-lg py-2 px-3 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary font-body-md text-on-surface"
+                                   placeholder="••••••••">
+                        </div>
+                        <div>
+                            <label class="block font-label-md text-label-md text-on-surface mb-2">تأكيد كلمة المرور</label>
+                            <input type="password" name="new_password2" required
+                                   class="w-full bg-surface border border-outline-variant rounded-lg py-2 px-3 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary font-body-md text-on-surface"
+                                   placeholder="••••••••">
+                        </div>
+                    </div>
+
+                    <div class="flex justify-end pt-sm">
+                        <button type="submit" class="bg-primary hover:bg-tertiary-container text-on-primary font-label-md text-label-md font-bold px-lg py-2 rounded-lg transition-colors flex items-center gap-2">
+                            <span class="material-symbols-outlined text-sm">lock_reset</span>
+                            تغيير كلمة المرور
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Recent Activity -->
+            {% if recent_reviews %}
+            <div class="bg-surface-container-lowest rounded-xl border border-outline-variant p-lg">
+                <div class="flex items-center gap-3 mb-md pb-md border-b border-outline-variant">
+                    <span class="material-symbols-outlined text-primary">history</span>
+                    <h3 class="font-headline-md text-headline-md font-bold text-on-surface">آخر المراجعات</h3>
+                </div>
+                <div class="space-y-2">
+                    {% for review in recent_reviews %}
+                    <div class="flex items-center justify-between p-3 rounded-lg bg-surface-container-lowest border border-outline-variant">
+                        <div class="flex items-center gap-3">
+                            <span class="material-symbols-outlined text-primary bg-primary-container p-1 rounded-full text-sm">payments</span>
+                            <div>
+                                <p class="font-label-md text-label-md text-on-surface font-bold">
+                                    {{ review.user.get_full_name|default:review.user.username }}
+                                </p>
+                                <p class="font-label-md text-label-md text-secondary text-xs">
+                                    {{ review.concours.name|default:"بدون مادة" }}
+                                </p>
+                            </div>
+                        </div>
+                        <div class="text-left">
+                            <p class="font-label-md text-label-md text-on-surface font-bold">{{ review.amount }} MRU</p>
+                            <p class="font-label-md text-label-md text-secondary text-xs">
+                                {{ review.reviewed_at|date:"Y/m/d" }}
+                            </p>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

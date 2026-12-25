@@ -1,0 +1,86 @@
+{% extends 'admin/admin_base.html' %}
+{% load static %}
+
+{% block title %}إدارة الإحالات | Naje7 Admin{% endblock %}
+
+{% block content %}
+<div class="max-w-[1400px] mx-auto">
+    <!-- Page Header -->
+    <div class="flex justify-between items-center mb-lg">
+        <div>
+            <h1 class="font-headline-lg text-headline-lg text-on-surface">إدارة الإحالات</h1>
+            <p class="font-body-md text-body-md text-on-surface-variant mt-1">متابعة برنامج الإحالة والمكافآت</p>
+        </div>
+        <a href="{% url 'admin_referral_rewards' %}" class="bg-primary text-on-primary px-sm py-2 rounded-lg font-label-md text-label-md hover:bg-primary-container transition-colors flex items-center gap-2">
+            <span class="material-symbols-outlined text-sm">redeem</span>
+            طلبات المكافآت
+        </a>
+    </div>
+    
+    <!-- Stats -->
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-md mb-lg">
+        <div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-md">
+            <p class="font-label-md text-label-md text-secondary">المشاركون</p>
+            <p class="font-numeral-xl text-numeral-xl text-on-surface mt-1">{{ total_participants }}</p>
+        </div>
+    </div>
+    
+    <!-- Referral Table -->
+    <div class="bg-surface-container-lowest rounded-xl border border-outline-variant overflow-hidden">
+        <div class="overflow-x-auto">
+            <table class="w-full text-right border-collapse">
+                <thead>
+                    <tr class="bg-surface-container border-b border-outline-variant text-on-surface-variant font-label-md text-label-md">
+                        <th class="p-sm font-medium">المستخدم</th>
+                        <th class="p-sm font-medium">كود الإحالة</th>
+                        <th class="p-sm font-medium">المدعوون</th>
+                        <th class="p-sm font-medium">المؤهلون</th>
+                        <th class="p-sm font-medium">الرصيد</th>
+                        <th class="p-sm font-medium">المكافآت المتاحة</th>
+                        <th class="p-sm font-medium text-center">الإجراءات</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-outline-variant">
+                    {% for user in users_with_referrals %}
+                    <tr class="hover:bg-surface-container-low transition-colors">
+                        <td class="p-sm font-bold text-on-surface">{{ user.get_full_name|default:user.username }}</td>
+                        <td class="p-sm">
+                            <code class="bg-surface-container-low px-2 py-1 rounded text-sm">{{ user.referral_code.code }}</code>
+                        </td>
+                        <td class="p-sm">{{ user.total_referred }}</td>
+                        <td class="p-sm">
+                            <span class="inline-flex px-2 py-1 rounded-full text-xs font-semibold {% if user.qualified_count > 0 %}bg-[#d1fae5] text-[#065f46]{% else %}bg-surface-container-high text-secondary{% endif %}">
+                                {{ user.qualified_count }}
+                            </span>
+                        </td>
+                        <td class="p-sm font-numeral-md">
+                            {% with credit=user.naje7_credit %}
+                                {% if credit %}{{ credit.balance|floatformat:2 }} MRU{% else %}0.00 MRU{% endif %}
+                            {% endwith %}
+                        </td>
+                        <td class="p-sm">
+                            {% with credit=user.naje7_credit %}
+                                {% if credit %}
+                                <span class="font-numeral-md">{{ credit.available_rewards }}</span>
+                                {% else %}
+                                <span class="font-numeral-md">0</span>
+                                {% endif %}
+                            {% endwith %}
+                        </td>
+                        <td class="p-sm text-center">
+                            <a href="{% url 'admin_referral_detail' user.id %}" class="text-primary hover:text-tertiary-container">
+                                <span class="material-symbols-outlined text-sm">visibility</span>
+                            </a>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="7" class="text-center py-8 text-secondary">لا توجد إحالات</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

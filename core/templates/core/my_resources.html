@@ -1,0 +1,268 @@
+{% extends 'core/base.html' %}
+{% load static %}
+
+{% block title %}مصادري - تمهيدي{% endblock %}
+
+{% block content %}
+<div class="space-y-lg">
+
+    <!-- ============ HEADER ============ -->
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-md">
+        <div>
+            <h1 class="font-headline-lg text-headline-lg font-bold text-on-surface mb-1">
+                📚 مكتبة المصادر
+            </h1>
+            <p class="font-body-lg text-body-lg text-secondary">
+                {% if has_access %}
+                    اختر أي مورد وأرسل طلبك مباشرة عبر واتساب.
+                {% else %}
+                    اشترِ مادة واحدة لفتح جميع المصادر.
+                {% endif %}
+            </p>
+        </div>
+
+        <!-- Lock / Unlock badge -->
+        {% if has_access %}
+            <span class="inline-flex items-center gap-2 bg-[#d1fae5] text-[#065f46] px-4 py-2 rounded-full font-label-md text-label-md font-bold shrink-0">
+                <span class="material-symbols-outlined text-base">lock_open</span>
+                المصادر مفتوحة
+            </span>
+        {% else %}
+            <span class="inline-flex items-center gap-2 bg-amber-100 text-amber-800 px-4 py-2 rounded-full font-label-md text-label-md font-bold shrink-0">
+                <span class="material-symbols-outlined text-base">lock</span>
+                مقفلة
+            </span>
+        {% endif %}
+    </div>
+
+    <!-- ============ NO ACCESS BANNER ============ -->
+    {% if not has_access %}
+    <div class="bg-amber-50 border border-amber-200 rounded-2xl p-md sm:p-lg flex flex-col sm:flex-row items-start sm:items-center gap-md">
+        <div class="w-14 h-14 rounded-2xl bg-amber-500 text-white flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined icon-fill text-2xl">lock</span>
+        </div>
+        <div class="flex-1">
+            <h3 class="font-headline-md text-headline-md font-bold text-amber-900 mb-1">
+                المصادر مقفلة حالياً
+            </h3>
+            <p class="font-body-md text-body-md text-amber-800 text-sm">
+                لفتح جميع المصادر، يجب الاشتراك في مادة واحدة على الأقل. بعد الشراء، ستفتح جميع المصادر تلقائياً.
+            </p>
+        </div>
+        <a href="{% url 'explore_concours' %}"
+           class="bg-amber-600 hover:bg-amber-700 text-white px-lg py-3 rounded-xl font-label-md text-label-md font-bold flex items-center gap-2 transition-colors shrink-0">
+            <span class="material-symbols-outlined text-base">explore</span>
+            استكشف المواد
+        </a>
+    </div>
+    {% endif %}
+
+    <!-- ============ RESOURCES GRID ============ -->
+    {% if resources %}
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-md">
+
+        {% for resource in resources %}
+        <div class="bg-surface rounded-2xl border border-outline-variant overflow-hidden flex flex-col hover:shadow-md transition-all
+                    {% if has_access %}cursor-pointer hover:border-primary/50{% else %}opacity-70{% endif %}"
+             {% if has_access %}onclick="openResourceModal({{ resource.id }}, '{{ resource.title|escapejs }}')"{% endif %}>
+
+            <!-- Visual -->
+            <div class="h-32 bg-gradient-to-br from-primary/10 via-primary/5 to-transparent flex items-center justify-center relative">
+                {% if not has_access %}
+                    <div class="absolute top-3 right-3 bg-black/60 backdrop-blur text-white w-9 h-9 rounded-full flex items-center justify-center border border-white/20">
+                        <span class="material-symbols-outlined text-base">lock</span>
+                    </div>
+                {% endif %}
+
+                {% if resource.resource_type == 'pdf' %}
+                    <span class="material-symbols-outlined text-5xl text-primary/70">picture_as_pdf</span>
+                {% elif resource.resource_type == 'doc' %}
+                    <span class="material-symbols-outlined text-5xl text-primary/70">description</span>
+                {% elif resource.resource_type == 'video' %}
+                    <span class="material-symbols-outlined text-5xl text-primary/70">play_circle</span>
+                {% elif resource.resource_type == 'link' %}
+                    <span class="material-symbols-outlined text-5xl text-primary/70">link</span>
+                {% elif resource.resource_type == 'sheet' %}
+                    <span class="material-symbols-outlined text-5xl text-primary/70">table_chart</span>
+                {% elif resource.resource_type == 'ppt' %}
+                    <span class="material-symbols-outlined text-5xl text-primary/70">slideshow</span>
+                {% else %}
+                    <span class="material-symbols-outlined text-5xl text-primary/70">folder</span>
+                {% endif %}
+            </div>
+
+            <!-- Body -->
+            <div class="p-md flex-1 flex flex-col gap-2">
+                <div class="flex items-center gap-2 text-xs text-secondary font-label-md uppercase tracking-wide">
+                    <span class="flex items-center gap-1">
+                        <span class="material-symbols-outlined text-sm">category</span>
+                        {{ resource.category|default:"عام" }}
+                    </span>
+                    <span class="flex items-center gap-1">
+                        <span class="material-symbols-outlined text-sm">label</span>
+                        {{ resource.get_resource_type_display|default:"ملف" }}
+                    </span>
+                </div>
+
+                <h3 class="font-headline-md text-headline-md font-bold text-on-surface text-base line-clamp-2">
+                    {{ resource.title }}
+                </h3>
+
+                <p class="font-body-md text-body-md text-secondary text-sm line-clamp-2 flex-1">
+                    {{ resource.description|default:"لا يوجد وصف متاح." }}
+                </p>
+
+                <!-- Footer -->
+                <div class="pt-3 border-t border-outline-variant mt-2">
+                    {% if has_access %}
+                        <button type="button"
+                                onclick="event.stopPropagation(); openResourceModal({{ resource.id }}, '{{ resource.title|escapejs }}')"
+                                class="w-full bg-primary hover:bg-tertiary-container text-on-primary py-2.5 rounded-lg font-label-md text-label-md font-bold flex items-center justify-center gap-2 transition-colors">
+                            <span class="material-symbols-outlined text-base">lock_open</span>
+                            اطلب المصدر
+                        </button>
+                    {% else %}
+                        <button type="button" disabled
+                                class="w-full bg-surface-container border border-outline-variant text-secondary py-2.5 rounded-lg font-label-md text-label-md flex items-center justify-center gap-2 cursor-not-allowed">
+                            <span class="material-symbols-outlined text-base">lock</span>
+                            مقفل
+                        </button>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+
+    </div>
+    {% else %}
+        <!-- Empty state -->
+        <div class="bg-surface rounded-2xl border border-outline-variant p-lg text-center">
+            <span class="material-symbols-outlined text-5xl text-secondary mb-3">folder_off</span>
+            <p class="font-body-md text-body-md text-secondary">لا توجد مصادر متاحة حالياً</p>
+        </div>
+    {% endif %}
+
+</div>
+
+<!-- ============ RESOURCE REQUEST MODAL ============ -->
+{% if has_access %}
+<div id="resourceModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full shadow-2xl overflow-hidden">
+
+        <!-- Modal header -->
+        <div class="bg-gradient-to-l from-primary to-tertiary-container p-md text-on-primary flex items-center justify-between">
+            <div class="flex items-center gap-2">
+                <span class="material-symbols-outlined icon-fill">folder_open</span>
+                <h3 class="font-headline-md text-headline-md font-bold">طلب مورد</h3>
+            </div>
+            <button type="button" onclick="closeResourceModal()" class="text-white/80 hover:text-white">
+                <span class="material-symbols-outlined">close</span>
+            </button>
+        </div>
+
+        <!-- Modal body -->
+        <form method="post" id="resourceForm" class="p-lg space-y-md">
+            {% csrf_token %}
+            <input type="hidden" name="resource_id" id="modal_resource_id">
+
+            <!-- Resource name display -->
+            <div>
+                <label class="block font-label-md text-label-md text-on-surface font-bold mb-1">
+                    📄 المورد المطلوب
+                </label>
+                <p id="modal_resource_title" class="font-body-md text-body-md text-on-surface bg-surface-container-low rounded-lg px-3 py-2 border border-outline-variant">
+                    —
+                </p>
+            </div>
+
+            <!-- Subject selection -->
+            <div>
+                <label class="block font-label-md text-label-md text-on-surface font-bold mb-1">
+                    📚 اختر المادة
+                </label>
+                <select name="concours_id" id="modal_concours_id" required
+                        class="w-full bg-surface-container-low border border-outline-variant rounded-lg py-2.5 px-3 font-body-md text-body-md text-on-surface focus:outline-none focus:border-primary">
+                    <option value="" disabled selected>— اختر مادة —</option>
+                    {% for access in user_accesses %}
+                    <option value="{{ access.concours.id }}">{{ access.concours.name }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <!-- Optional note -->
+            <div>
+                <label class="block font-label-md text-label-md text-on-surface font-bold mb-1">
+                    📝 ملاحظة (اختياري)
+                </label>
+                <textarea name="note" rows="2"
+                          placeholder="مثال: أريد ملخصات الفصل الأول..."
+                          class="w-full bg-surface-container-low border border-outline-variant rounded-lg py-2 px-3 font-body-md text-body-md text-on-surface focus:outline-none focus:border-primary"></textarea>
+            </div>
+
+            <!-- Preview -->
+            <div class="bg-primary/5 border border-primary/20 rounded-lg p-3 text-sm">
+                <p class="font-label-md text-label-md text-secondary mb-2">سيتم إرسال:</p>
+                <div class="space-y-1 font-body-md text-on-surface">
+                    <p>👤 <span class="font-bold">{{ user_full_name }}</span></p>
+                    <p>📞 <span class="font-bold" dir="ltr">{{ user_phone }}</span></p>
+                </div>
+            </div>
+
+            <!-- Submit -->
+            <button type="submit"
+                    class="w-full bg-[#25D366] hover:bg-[#128C7E] text-white py-3.5 rounded-xl font-label-md text-label-md font-bold flex items-center justify-center gap-2 transition-colors">
+                <span class="material-symbols-outlined icon-fill">send</span>
+                إرسال الطلب عبر واتساب
+            </button>
+        </form>
+    </div>
+</div>
+{% endif %}
+
+{% endblock %}
+
+
+{% block extra_js %}
+{% if has_access %}
+<script>
+    // ---------- OPEN MODAL ----------
+    function openResourceModal(resourceId, resourceTitle) {
+        document.getElementById('modal_resource_id').value = resourceId;
+        document.getElementById('modal_resource_title').textContent = resourceTitle;
+        document.getElementById('modal_concours_id').value = '';
+
+        const modal = document.getElementById('resourceModal');
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+    }
+
+    // ---------- CLOSE MODAL ----------
+    function closeResourceModal() {
+        const modal = document.getElementById('resourceModal');
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+    }
+
+    // Close when clicking outside
+    document.addEventListener('DOMContentLoaded', function () {
+        const modal = document.getElementById('resourceModal');
+        if (modal) {
+            modal.addEventListener('click', function (e) {
+                if (e.target === modal) closeResourceModal();
+            });
+        }
+    });
+</script>
+{% endif %}
+
+{% if whatsapp_message %}
+<script>
+    // Auto-redirect to WhatsApp after POST
+    (function () {
+        const url = "https://wa.me/{{ whatsapp_number }}?text=" +
+                    encodeURIComponent({{ whatsapp_message|escapejs }});
+        window.location.replace(url);
+    })();
+</script>
+{% endif %}
+{% endblock %}

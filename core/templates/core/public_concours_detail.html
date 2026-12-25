@@ -1,0 +1,309 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+
+<title>{{ concours.name }} | تمهيدي</title>
+<meta name="description" content="{{ concours.description|truncatechars:160 }}">
+
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          "primary": "#006948",
+          "primary-container": "#00855d",
+          "on-primary": "#ffffff",
+          "on-primary-container": "#f5fff7",
+          "tertiary": "#006947",
+          "tertiary-container": "#00855b",
+          "surface": "#f8f9ff",
+          "surface-container-lowest": "#ffffff",
+          "surface-container-low": "#eff4ff",
+          "surface-container": "#e5eeff",
+          "surface-container-high": "#dce9ff",
+          "surface-variant": "#d3e4fe",
+          "on-surface": "#0b1c30",
+          "on-surface-variant": "#3d4a42",
+          "secondary": "#565e74",
+          "outline-variant": "#bccac0",
+          "error": "#ba1a1a",
+          "error-container": "#ffdad6",
+          "on-error-container": "#93000a",
+          "background": "#f8f9ff",
+          "on-background": "#0b1c30"
+        },
+        fontFamily: {
+          "headline-lg": ["IBM Plex Sans Arabic"],
+          "headline-md": ["IBM Plex Sans Arabic"],
+          "body-lg": ["IBM Plex Sans Arabic"],
+          "body-md": ["IBM Plex Sans Arabic"],
+          "label-md": ["IBM Plex Sans Arabic"],
+          "numeral-md": ["IBM Plex Sans"],
+          "numeral-xl": ["IBM Plex Sans"]
+        }
+      }
+    }
+  }
+</script>
+
+<style>
+  body { font-family: 'IBM Plex Sans Arabic', sans-serif; background: #f8f9ff; }
+  .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+  .icon-fill { font-variation-settings: 'FILL' 1; }
+
+  .whatsapp-btn {
+    background: #25D366;
+    transition: all 0.2s ease;
+    box-shadow: 0 6px 20px rgba(37, 211, 102, 0.3);
+  }
+  .whatsapp-btn:hover {
+    background: #128C7E;
+    transform: scale(1.01);
+  }
+</style>
+</head>
+<body class="bg-background text-on-background">
+
+<!-- Public Header -->
+<header class="bg-surface-container-lowest border-b border-outline-variant sticky top-0 z-40 shadow-sm">
+  <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+    <a href="{% url 'home' %}" class="flex items-center gap-2">
+      <img src="https://res.cloudinary.com/dobbzalqp/image/upload/v1794746301/btnhrwqkgkwvmdlprr13.jpg"
+           alt="Temhidi" class="h-10 w-auto rounded-lg"/>
+      <span class="text-xl font-bold text-primary">تمهيدي</span>
+    </a>
+    <div class="flex items-center gap-2">
+      <a href="{% url 'login' %}"
+         class="hidden sm:inline-flex items-center gap-1 px-4 py-2 rounded-lg border border-outline-variant text-on-surface hover:bg-surface-container transition-colors text-sm font-bold">
+        <span class="material-symbols-outlined text-[18px]">login</span>
+        تسجيل الدخول
+      </a>
+      <a href="{% url 'signup' %}"
+         class="inline-flex items-center gap-1 px-4 py-2 rounded-lg bg-primary text-on-primary hover:bg-primary-container transition-colors text-sm font-bold">
+        <span class="material-symbols-outlined text-[18px]">person_add</span>
+        إنشاء حساب
+      </a>
+    </div>
+  </div>
+</header>
+
+<!-- Back link -->
+<div class="max-w-5xl mx-auto px-4 pt-4">
+  <a href="{% url 'home' %}" class="inline-flex items-center gap-1 text-secondary hover:text-primary transition-colors text-sm font-medium">
+    <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+    العودة إلى الصفحة الرئيسية
+  </a>
+</div>
+
+<!-- Hero card -->
+<section class="max-w-5xl mx-auto px-4 py-6">
+  <div class="bg-surface-container-lowest border border-outline-variant rounded-2xl overflow-hidden shadow-sm">
+
+    <!-- Top visual band -->
+    <div class="relative h-40 sm:h-56 bg-gradient-to-bl from-primary/15 via-primary/5 to-transparent flex items-center justify-center">
+      <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-3xl bg-primary-container flex items-center justify-center shadow-md">
+        <span class="material-symbols-outlined text-on-primary text-5xl icon-fill">menu_book</span>
+      </div>
+      <span class="absolute top-4 left-4 inline-flex items-center gap-1.5 bg-white/95 backdrop-blur text-[#059669] text-xs font-bold px-3 py-1.5 rounded-full border border-[#A7F3D0] shadow-sm">
+        <span class="w-2 h-2 rounded-full bg-[#059669] animate-pulse"></span>
+        التسجيل مفتوح
+      </span>
+    </div>
+
+    <!-- Body -->
+    <div class="p-6 sm:p-8">
+      <h1 class="text-3xl sm:text-4xl font-bold text-on-surface mb-3 leading-tight">{{ concours.name }}</h1>
+
+      {% if concours.concours_type %}
+      <p class="text-sm text-secondary mb-4">
+        <span class="material-symbols-outlined text-[16px] align-middle">label</span>
+        {{ concours.concours_type }}
+      </p>
+      {% endif %}
+
+      {% if concours.description %}
+      <p class="text-base text-on-surface-variant leading-relaxed mb-6">{{ concours.description }}</p>
+      {% endif %}
+
+      <!-- Key stats -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6">
+        <div class="bg-surface-container-low rounded-xl p-4 text-center">
+          <span class="material-symbols-outlined text-primary text-2xl mb-1">quiz</span>
+          <p class="text-2xl font-bold text-on-surface">{{ concours.question_count }}</p>
+          <p class="text-xs text-secondary mt-1">سؤال</p>
+        </div>
+        <div class="bg-surface-container-low rounded-xl p-4 text-center">
+          <span class="material-symbols-outlined text-primary text-2xl mb-1">schedule</span>
+          <p class="text-2xl font-bold text-on-surface">{{ concours.duration_minutes }}</p>
+          <p class="text-xs text-secondary mt-1">دقيقة</p>
+        </div>
+        <div class="bg-surface-container-low rounded-xl p-4 text-center">
+          <span class="material-symbols-outlined text-primary text-2xl mb-1">group</span>
+          <p class="text-2xl font-bold text-on-surface">{{ total_subscribers }}</p>
+          <p class="text-xs text-secondary mt-1">مشترك</p>
+        </div>
+        <div class="bg-surface-container-low rounded-xl p-4 text-center">
+          <span class="material-symbols-outlined text-amber-500 text-2xl mb-1 icon-fill">star</span>
+          <p class="text-2xl font-bold text-on-surface">{{ rating }}</p>
+          <p class="text-xs text-secondary mt-1">تقييم</p>
+        </div>
+      </div>
+
+      <!-- Price row -->
+      <div class="bg-primary/5 border border-primary/20 rounded-xl p-5 flex flex-col sm:flex-row items-center justify-between gap-4 mb-2">
+        <div>
+          <p class="text-sm text-secondary mb-1">سعر الاشتراك</p>
+          <p class="text-3xl font-bold text-primary">
+            {{ concours.price|floatformat:0 }}
+            <span class="text-base font-medium text-secondary mr-1">MRU</span>
+          </p>
+        </div>
+        <div class="flex-1 sm:max-w-xs">
+          <p class="text-xs text-secondary text-center sm:text-right leading-relaxed">
+            للاشتراك، أرسل لنا اسمك ورقم هاتفك عبر واتساب وسنرافقك خلال العملية خطوة بخطوة.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WhatsApp form -->
+<section class="max-w-3xl mx-auto px-4 pb-10">
+  {% if whatsapp_message %}
+  <!-- ============= SUCCESS — auto-open WhatsApp ============= -->
+  <div class="bg-surface-container-lowest border-2 border-[#25D366] rounded-2xl p-6 sm:p-8 text-center shadow-lg">
+    <div class="w-16 h-16 rounded-full bg-[#25D366]/15 mx-auto flex items-center justify-center mb-4">
+      <span class="material-symbols-outlined text-[#25D366] text-4xl icon-fill">check_circle</span>
+    </div>
+    <h2 class="text-2xl font-bold text-on-surface mb-2">جاهز للإرسال!</h2>
+    <p class="text-secondary mb-6 leading-relaxed">
+      اضغط على الزر الأخضر أدناه لإرسال طلبك عبر واتساب.
+      <br>
+      سنرافقك خطوة بخطوة حتى تفعيل اشتراكك.
+    </p>
+
+    <a href="https://wa.me/{{ whatsapp_number }}?text={{ whatsapp_message|urlencode }}"
+       target="_blank"
+       class="whatsapp-btn inline-flex items-center justify-center gap-3 text-white px-8 py-4 rounded-2xl text-lg font-bold w-full sm:w-auto">
+      <span class="material-symbols-outlined icon-fill text-[28px]">send</span>
+      فتح واتساب وإرسال الطلب
+    </a>
+
+    <div class="mt-6 pt-6 border-t border-outline-variant">
+      <p class="text-xs text-secondary mb-3">أو تواصل معنا مباشرة على الرقم:</p>
+      <p class="text-lg font-bold text-primary" dir="ltr">+222 31 70 88 35</p>
+    </div>
+  </div>
+
+  <script>
+    // Auto-open WhatsApp after 1 second
+    setTimeout(function () {
+      window.location.href = "https://wa.me/{{ whatsapp_number }}?text=" + encodeURIComponent("{{ whatsapp_message|escapejs }}");
+    }, 1000);
+  </script>
+
+  {% else %}
+  <!-- ============= FORM ============= -->
+  <div class="bg-surface-container-lowest border border-outline-variant rounded-2xl p-6 sm:p-8 shadow-sm">
+    <div class="text-center mb-6">
+      <div class="w-14 h-14 rounded-full bg-[#25D366]/15 mx-auto flex items-center justify-center mb-3">
+        <span class="material-symbols-outlined text-[#25D366] text-3xl icon-fill">chat</span>
+      </div>
+      <h2 class="text-2xl font-bold text-on-surface mb-2">اشترك الآن عبر واتساب</h2>
+      <p class="text-secondary text-sm max-w-md mx-auto leading-relaxed">
+        لا تحتاج إلى إنشاء حساب مسبقاً. أدخل اسمك ورقم هاتفك وسنتواصل معك لإكمال العملية.
+      </p>
+    </div>
+
+    <form method="post" class="space-y-4">
+      {% csrf_token %}
+
+      <div>
+        <label class="block text-sm font-bold text-on-surface mb-2">
+          👤 الاسم الكامل
+        </label>
+        <input type="text" name="name" required
+               value="{{ visitor_name }}"
+               placeholder="مثال: محمد أحمد"
+               class="w-full bg-surface-container-low border border-outline-variant rounded-xl px-4 py-3 text-base text-on-surface focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary">
+      </div>
+
+      <div>
+        <label class="block text-sm font-bold text-on-surface mb-2">
+          📞 رقم الهاتف (واتساب)
+        </label>
+        <input type="tel" name="phone" required
+               value="{{ visitor_phone }}"
+               placeholder="مثال: 31234567"
+               dir="ltr"
+               class="w-full bg-surface-container-low border border-outline-variant rounded-xl px-4 py-3 text-base text-on-surface focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary text-right">
+      </div>
+
+      <div>
+        <label class="block text-sm font-bold text-on-surface mb-2">
+          📝 ملاحظة (اختياري)
+        </label>
+        <textarea name="note" rows="2"
+                  placeholder="أي استفسار أو معلومة تريد إضافتها..."
+                  class="w-full bg-surface-container-low border border-outline-variant rounded-xl px-4 py-3 text-base text-on-surface focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary">{{ visitor_note }}</textarea>
+      </div>
+
+      <!-- Preview -->
+      <div class="bg-surface-container-low rounded-xl p-4 border border-outline-variant">
+        <p class="text-xs text-secondary mb-2">📨 سيتم إرسال هذه الرسالة إلى فريق تمهيدي:</p>
+        <div class="bg-white rounded-lg p-3 border border-outline-variant text-sm text-on-surface space-y-1 font-mono" dir="rtl">
+          <p>مرحباً، أريد الاشتراك في مادة "<strong>{{ concours.name }}</strong>"</p>
+          <p>👤 الاسم: ...................</p>
+          <p>📞 رقم الهاتف: ...................</p>
+          <p>💰 السعر: {{ concours.price|floatformat:0 }} أوقية جديدة</p>
+        </div>
+      </div>
+
+      <button type="submit"
+              class="whatsapp-btn w-full flex items-center justify-center gap-3 text-white py-4 rounded-2xl text-lg font-bold">
+        <span class="material-symbols-outlined icon-fill text-[24px]">send</span>
+        إرسال الطلب عبر واتساب
+      </button>
+
+      <p class="text-xs text-secondary text-center pt-2">
+        بالضغط على الزر، سيتم فتح واتساب برسالة جاهزة. فقط اضغط "إرسال".
+      </p>
+    </form>
+  </div>
+  {% endif %}
+
+  <!-- Trust strip -->
+  <div class="mt-6 bg-surface-container-lowest border border-outline-variant rounded-xl p-4 flex flex-wrap justify-center items-center gap-4 text-xs text-secondary">
+    <span class="inline-flex items-center gap-1.5">
+      <span class="material-symbols-outlined text-[#059669] text-[18px] icon-fill">verified</span>
+      دفع يدوي آمن
+    </span>
+    <span class="inline-flex items-center gap-1.5">
+      <span class="material-symbols-outlined text-[#059669] text-[18px] icon-fill">support_agent</span>
+      دعم مباشر عبر واتساب
+    </span>
+    <span class="inline-flex items-center gap-1.5">
+      <span class="material-symbols-outlined text-[#059669] text-[18px] icon-fill">bolt</span>
+      تفعيل سريع
+    </span>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="border-t border-outline-variant bg-surface-container-lowest py-6">
+  <div class="max-w-5xl mx-auto px-4 text-center">
+    <p class="text-sm text-secondary">© 2026 تمهيدي — جميع الحقوق محفوظة</p>
+    <p class="text-xs text-secondary mt-2">منصة موريتانية للتحضير لمواد كلية الاقتصاد والتسيير</p>
+  </div>
+</footer>
+
+</body>
+</html>

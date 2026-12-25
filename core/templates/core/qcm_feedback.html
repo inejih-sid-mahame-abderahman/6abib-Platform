@@ -1,0 +1,399 @@
+{% extends 'core/base.html' %}
+{% load static %}
+
+{% block title %}{{ page_title|default:"نتائج الاختبار" }} - تمهيدي{% endblock %}
+
+{% block extra_head %}
+<style>
+    .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    .material-symbols-outlined.fill {
+        font-variation-settings: 'FILL' 1;
+    }
+
+    @keyframes progress {
+        0% { stroke-dasharray: 0 100; }
+    }
+    .circle {
+        fill: none;
+        stroke-width: 3.8;
+        stroke-linecap: round;
+        animation: progress 1s ease-out forwards;
+    }
+    .circle-bg {
+        fill: none;
+        stroke: #e5eeff;
+        stroke-width: 3.8;
+    }
+    .percentage-text {
+        fill: #0b1c30;
+        font-family: "IBM Plex Sans", sans-serif;
+        font-weight: 600;
+        font-size: 0.5em;
+        text-anchor: middle;
+        dominant-baseline: central;
+    }
+
+    .stat-card {
+        transition: all 0.2s ease;
+    }
+    .stat-card:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    }
+
+    .review-item {
+        border-bottom: 1px dashed var(--outline-variant, #bccac0);
+        padding: 1.5rem 0;
+    }
+    .review-item:last-child {
+        border-bottom: none;
+    }
+    .review-answer {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 8px 12px;
+        border-radius: 8px;
+        margin-top: 8px;
+        font-size: 0.9rem;
+    }
+    .review-answer.correct {
+        background-color: #ECFDF5;
+        color: #065F46;
+        border: 1px solid #6EE7B7;
+    }
+    .review-answer.wrong {
+        background-color: #FEF2F2;
+        color: #991B1B;
+        border: 1px solid #FCA5A5;
+    }
+    .review-answer.unanswered {
+        background-color: #F1F5F9;
+        color: #475569;
+        border: 1px solid #CBD5E1;
+    }
+
+    .diff-badge {
+        display: inline-block;
+        padding: 2px 10px;
+        border-radius: 6px;
+        font-size: 11px;
+        font-weight: bold;
+    }
+    .diff-badge.easy   { background: #DCFCE7; color: #166534; }
+    .diff-badge.medium { background: #FEF3C7; color: #92400E; }
+    .diff-badge.hard   { background: #FEE2E2; color: #991B1B; }
+</style>
+{% endblock %}
+
+{% block content %}
+<!-- Header -->
+<header class="mb-xl flex flex-col md:flex-row md:items-end justify-between gap-md">
+    <div>
+        <a href="{% url 'dashboard' %}" class="text-secondary font-label-md text-label-md mb-xs flex items-center gap-xs hover:text-primary transition-colors">
+            <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+            العودة إلى لوحة التحكم
+        </a>
+        <h2 class="font-display-lg text-display-lg text-on-background mb-2">{{ page_title|default:"نتائج الاختبار" }}</h2>
+        <p class="text-on-surface-variant font-body-md text-body-md">{{ attempt.concours.name }} - اختبار تجريبي</p>
+    </div>
+    <p class="text-secondary font-label-md text-label-md bg-surface-container-low px-4 py-2 rounded-lg border border-outline-variant inline-flex items-center gap-sm w-fit">
+        <span class="material-symbols-outlined text-[18px]">calendar_today</span>
+        {{ attempt.completed_at|date:"d F Y"|default:"اليوم" }}
+    </p>
+</header>
+
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-lg">
+    <!-- Result Summary Card & Chart -->
+    <section class="lg:col-span-5 flex flex-col gap-lg">
+        <div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-lg shadow-sm flex flex-col items-center justify-center text-center relative overflow-hidden h-full min-h-[400px]">
+            <div class="absolute top-0 right-0 w-full h-32 bg-gradient-to-b from-surface-container-low to-transparent opacity-50 z-0 pointer-events-none"></div>
+            <div class="z-10 w-full flex flex-col items-center">
+                <h3 class="font-headline-md text-headline-md text-on-background mb-lg flex items-center gap-xs">
+                    {% if filter_difficulty %}
+                        انتهى المستوى
+                    {% else %}
+                        انتهى الاختبار
+                    {% endif %}
+                    <span class="text-2xl">🎉</span>
+                </h3>
+
+                <div class="relative w-48 h-48 mb-lg">
+                    <svg class="w-full h-full drop-shadow-sm" viewbox="0 0 36 36">
+                        <path class="circle-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"></path>
+                        <path class="circle stroke-primary" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" stroke-dasharray="{{ percentage_score }}, 100"></path>
+                        <text class="percentage-text font-numeral-xl" x="18" y="20.35">{{ percentage_score }}%</text>
+                    </svg>
+                </div>
+
+                <div class="flex items-baseline gap-xs justify-center mb-md">
+                    <span class="font-numeral-xl text-numeral-xl text-primary">{{ correct_count }}</span>
+                    <span class="font-numeral-md text-numeral-md text-secondary">/ {{ total_questions_shown }}</span>
+                </div>
+
+                <div class="inline-flex items-center gap-2 bg-primary-container text-on-primary-container px-4 py-2 rounded-full font-label-md text-label-md">
+                    <span class="material-symbols-outlined text-[18px] fill">verified</span>
+                    {{ readiness_level|default:"مستعد بقوة" }}
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Grid & Analysis -->
+    <section class="lg:col-span-7 flex flex-col gap-lg">
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-md">
+            <div class="stat-card bg-surface-container-lowest border border-outline-variant rounded-xl p-md shadow-sm flex flex-col justify-between items-start border-b-4 border-b-primary">
+                <div class="w-8 h-8 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center mb-md">
+                    <span class="material-symbols-outlined text-[18px] fill">check_circle</span>
+                </div>
+                <span class="font-numeral-xl text-[32px] leading-none font-semibold text-on-background mb-xs">{{ correct_count }}</span>
+                <span class="font-label-md text-label-md text-secondary">الإجابات الصحيحة</span>
+            </div>
+
+            <div class="stat-card bg-surface-container-lowest border border-outline-variant rounded-xl p-md shadow-sm flex flex-col justify-between items-start border-b-4 border-b-error">
+                <div class="w-8 h-8 rounded-full bg-error-container text-on-error-container flex items-center justify-center mb-md">
+                    <span class="material-symbols-outlined text-[18px] fill">cancel</span>
+                </div>
+                <span class="font-numeral-xl text-[32px] leading-none font-semibold text-on-background mb-xs">{{ wrong_count }}</span>
+                <span class="font-label-md text-label-md text-secondary">الإجابات الخاطئة</span>
+            </div>
+
+            <div class="stat-card bg-surface-container-lowest border border-outline-variant rounded-xl p-md shadow-sm flex flex-col justify-between items-start border-b-4 border-b-outline-variant">
+                <div class="w-8 h-8 rounded-full bg-surface-container-highest text-on-surface-variant flex items-center justify-center mb-md">
+                    <span class="material-symbols-outlined text-[18px]">help</span>
+                </div>
+                <span class="font-numeral-xl text-[32px] leading-none font-semibold text-on-background mb-xs">{{ unanswered_count }}</span>
+                <span class="font-label-md text-label-md text-secondary">غير مجابة</span>
+            </div>
+
+            <div class="stat-card bg-surface-container-lowest border border-outline-variant rounded-xl p-md shadow-sm flex flex-col justify-between items-start border-b-4 border-b-[#0F172A]">
+                <div class="w-8 h-8 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center mb-md">
+                    <span class="material-symbols-outlined text-[18px]">timer</span>
+                </div>
+                <span class="font-numeral-md text-[24px] leading-tight font-semibold text-on-background mb-xs tracking-tight" dir="ltr">{{ time_spent }}</span>
+                <span class="font-label-md text-label-md text-secondary">الوقت المستخدم</span>
+            </div>
+        </div>
+
+        <!-- ✅ DIFFICULTY BREAKDOWN (always shows all 3) -->
+        {% if difficulty_breakdown %}
+        <div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-lg shadow-sm">
+            <h3 class="font-headline-md text-[20px] font-semibold text-on-background mb-lg border-b border-outline-variant pb-xs flex items-center gap-2">
+                <span class="material-symbols-outlined text-primary">bar_chart</span>
+                الأداء حسب المستوى
+            </h3>
+
+            <div class="flex flex-col gap-4">
+                <!-- Easy -->
+                {% if difficulty_breakdown.easy.total > 0 %}
+                <div>
+                    <div class="flex items-center justify-between mb-1">
+                        <div class="flex items-center gap-2">
+                            <span class="diff-badge easy">سهل</span>
+                            <span class="text-sm text-secondary">{{ difficulty_breakdown.easy.correct }}/{{ difficulty_breakdown.easy.total }} صحيح</span>
+                        </div>
+                        <span class="font-bold text-sm text-green-600">{{ difficulty_breakdown.easy.percentage }}%</span>
+                    </div>
+                    <div class="w-full bg-surface-container-high rounded-full h-2">
+                        <div class="bg-green-500 h-2 rounded-full transition-all" style="width: {{ difficulty_breakdown.easy.percentage }}%"></div>
+                    </div>
+                </div>
+                {% endif %}
+
+                <!-- Medium -->
+                {% if difficulty_breakdown.medium.total > 0 %}
+                <div>
+                    <div class="flex items-center justify-between mb-1">
+                        <div class="flex items-center gap-2">
+                            <span class="diff-badge medium">متوسط</span>
+                            <span class="text-sm text-secondary">{{ difficulty_breakdown.medium.correct }}/{{ difficulty_breakdown.medium.total }} صحيح</span>
+                        </div>
+                        <span class="font-bold text-sm text-amber-600">{{ difficulty_breakdown.medium.percentage }}%</span>
+                    </div>
+                    <div class="w-full bg-surface-container-high rounded-full h-2">
+                        <div class="bg-amber-500 h-2 rounded-full transition-all" style="width: {{ difficulty_breakdown.medium.percentage }}%"></div>
+                    </div>
+                </div>
+                {% endif %}
+
+                <!-- Hard -->
+                {% if difficulty_breakdown.hard.total > 0 %}
+                <div>
+                    <div class="flex items-center justify-between mb-1">
+                        <div class="flex items-center gap-2">
+                            <span class="diff-badge hard">صعب</span>
+                            <span class="text-sm text-secondary">{{ difficulty_breakdown.hard.correct }}/{{ difficulty_breakdown.hard.total }} صحيح</span>
+                        </div>
+                        <span class="font-bold text-sm text-red-600">{{ difficulty_breakdown.hard.percentage }}%</span>
+                    </div>
+                    <div class="w-full bg-surface-container-high rounded-full h-2">
+                        <div class="bg-red-500 h-2 rounded-full transition-all" style="width: {{ difficulty_breakdown.hard.percentage }}%"></div>
+                    </div>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+        {% endif %}
+
+        <!-- Feedback Analysis -->
+        <div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-lg shadow-sm flex-1">
+            <h3 class="font-headline-md text-[20px] font-semibold text-on-background mb-lg border-b border-outline-variant pb-xs">تحليل الأداء التفصيلي</h3>
+
+            {% if feedback %}
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-lg">
+                <div>
+                    <h4 class="font-label-md text-label-md text-primary flex items-center gap-xs mb-md">
+                        <span class="material-symbols-outlined text-[18px] fill">trending_up</span>
+                        نقاط القوة
+                    </h4>
+                    <ul class="flex flex-col gap-xs">
+                        {% for strength in feedback.strengths_list %}
+                        <li class="flex items-center justify-between bg-surface-container-low px-md py-xs rounded-lg border border-outline-variant">
+                            <span class="font-body-md text-body-md text-on-background">{{ strength.name }}</span>
+                            <span class="font-numeral-md text-numeral-md text-primary bg-primary-container px-2 py-1 rounded">{{ strength.percentage }}%</span>
+                        </li>
+                        {% empty %}
+                        <li class="text-secondary font-body-md text-body-md">لا توجد بيانات كافية</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-label-md text-label-md text-error flex items-center gap-xs mb-md">
+                        <span class="material-symbols-outlined text-[18px] fill">trending_down</span>
+                        مجالات للتحسين
+                    </h4>
+                    <ul class="flex flex-col gap-xs">
+                        {% for weakness in feedback.weaknesses_list %}
+                        <li class="flex items-center justify-between bg-surface-container-low px-md py-xs rounded-lg border border-outline-variant">
+                            <span class="font-body-md text-body-md text-on-background">{{ weakness.name }}</span>
+                            <span class="font-numeral-md text-numeral-md text-error bg-error-container px-2 py-1 rounded">{{ weakness.percentage }}%</span>
+                        </li>
+                        {% empty %}
+                        <li class="text-secondary font-body-md text-body-md">لا توجد بيانات كافية</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            </div>
+
+            {% if feedback.overall_feedback %}
+            <div class="mt-lg p-4 bg-surface-container-low rounded-lg border border-outline-variant">
+                <h4 class="font-label-md text-label-md text-primary flex items-center gap-xs mb-2">
+                    <span class="material-symbols-outlined text-[18px]">lightbulb</span>
+                    توصيات عامة
+                </h4>
+                <p class="font-body-md text-body-md text-secondary">{{ feedback.overall_feedback }}</p>
+            </div>
+            {% endif %}
+            {% endif %}
+        </div>
+
+        <!-- Actions -->
+        <div class="flex flex-col gap-md mt-auto pt-sm">
+            <!-- ✅ Continue with other levels -->
+            <a href="{% url 'qcm' %}?attempt_id={{ attempt.id }}&view=select"
+               class="w-full bg-primary text-on-primary font-label-md text-label-md py-md px-lg rounded-xl hover:bg-tertiary-container transition-colors shadow-sm flex justify-center items-center gap-sm">
+                <span class="material-symbols-outlined text-[20px]">arrow_back</span>
+                العودة لاختيار المستوى
+            </a>
+
+            <a href="{% url 'qcm' %}?concours_id={{ attempt.concours.id }}&new=1"
+               class="w-full bg-surface-container-lowest text-primary font-label-md text-label-md py-md px-lg rounded-xl border-[1.5px] border-outline-variant hover:bg-surface-container-low transition-colors shadow-sm flex justify-center items-center gap-sm">
+                <span class="material-symbols-outlined text-[20px]">refresh</span>
+                إعادة الاختبار من جديد
+            </a>
+
+            <div class="flex flex-col sm:flex-row gap-md">
+                <a href="{% url 'competition_detail' attempt.concours.id %}"
+                   class="flex-1 bg-surface-container-lowest text-primary font-label-md text-label-md py-md px-lg rounded-xl border-[1.5px] border-outline-variant hover:bg-surface-container-low transition-colors shadow-sm flex justify-center items-center gap-sm">
+                    <span class="material-symbols-outlined text-[20px]">school</span>
+                    صفحة المادة
+                </a>
+                <a href="{% url 'my_concours' %}"
+                   class="flex-1 bg-surface-container-lowest text-secondary font-label-md text-label-md py-md px-lg rounded-xl border-[1.5px] border-outline-variant hover:bg-surface-container-low transition-colors shadow-sm flex justify-center items-center gap-sm">
+                    <span class="material-symbols-outlined text-[20px]">arrow_forward</span>
+                    العودة لموادي
+                </a>
+            </div>
+        </div>
+
+        <a href="{% url 'ai_helper' %}?context=feedback&attempt={{ attempt.id }}" class="w-full bg-[#ECFDF5] text-primary font-label-md text-label-md py-md px-lg rounded-xl border border-primary-container hover:bg-[#D1FAE5] transition-colors shadow-sm flex justify-center items-center gap-sm mt-xs">
+            <span class="material-symbols-outlined text-[20px]">smart_toy</span>
+            تحدث مع المساعد الذكي حول هذه النتيجة
+        </a>
+    </section>
+</div>
+
+<!-- ✅ Detailed Question Review Section -->
+<div class="mt-xl">
+    <h3 class="font-display-lg text-[24px] font-bold text-on-background mb-6 flex items-center gap-2">
+        <span class="material-symbols-outlined text-primary text-[28px]">fact_check</span>
+        مراجعة تفصيلية للأسئلة
+    </h3>
+
+    <div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-lg shadow-sm">
+        {% for q in questions_data %}
+        <div class="review-item" data-question-id="{{ q.id }}">
+            <div class="flex items-start gap-2 mb-3">
+                <span class="text-primary font-bold">{{ forloop.counter }}.</span>
+                <div class="flex-1">
+                    <h4 class="font-headline-md text-[17px] font-semibold text-on-background leading-relaxed">
+                        {{ q.text }}
+                    </h4>
+                    <span class="diff-badge {{ q.difficulty }} mt-1 inline-block">{{ q.difficulty_display }}</span>
+                </div>
+            </div>
+
+            <!-- User Answer -->
+            {% if q.is_answered %}
+                {% if q.user_is_correct %}
+                <div class="review-answer correct">
+                    <span class="material-symbols-outlined text-[18px] fill">check_circle</span>
+                    <span><strong>إجابتك:</strong> {{ q.user_choice_letter }}) {{ q.user_choice_text }} <span class="text-xs bg-green-200 px-2 py-0.5 rounded mr-2">صحيحة</span></span>
+                </div>
+                {% else %}
+                <div class="review-answer wrong">
+                    <span class="material-symbols-outlined text-[18px] fill">cancel</span>
+                    <span><strong>إجابتك:</strong> {{ q.user_choice_letter }}) {{ q.user_choice_text }} <span class="text-xs bg-red-200 px-2 py-0.5 rounded mr-2">خاطئة</span></span>
+                </div>
+                {% endif %}
+            {% else %}
+            <div class="review-answer unanswered">
+                <span class="material-symbols-outlined text-[18px]">help</span>
+                <span>لم تقم بالإجابة على هذا السؤال</span>
+            </div>
+            {% endif %}
+
+            <!-- Correct Answer -->
+            <div class="review-answer correct mt-2">
+                <span class="material-symbols-outlined text-[18px] fill">check_circle</span>
+                <span><strong>الإجابة الصحيحة:</strong> {{ q.correct_choice_letter }}) {{ q.correct_choice_text }}</span>
+            </div>
+
+            <!-- Explanation -->
+            {% if q.explanation %}
+            <div class="mt-3 p-3 bg-surface-container-low rounded-lg text-sm text-secondary border-l-4 border-primary">
+                <strong class="text-primary block mb-1">💡 شرح:</strong>
+                {{ q.explanation }}
+            </div>
+            {% endif %}
+        </div>
+        {% empty %}
+        <p class="text-center text-secondary py-8">لا توجد أسئلة لعرضها.</p>
+        {% endfor %}
+    </div>
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const attemptId = "{{ attempt.id }}";
+        // Optional: Clear localStorage review data
+        // localStorage.removeItem('qcm_review_' + attemptId);
+    });
+</script>
+{% endblock %}

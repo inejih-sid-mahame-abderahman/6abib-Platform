@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>{% block title %}Temhidi Admin{% endblock %}</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+
+    <script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                "outline-variant": "#bccac0",
+                "surface-container-high": "#dce9ff",
+                "on-primary-fixed": "#002114",
+                "secondary-container": "#dae2fd",
+                "error-container": "#ffdad6",
+                "on-tertiary-fixed-variant": "#005236",
+                "primary-fixed": "#85f8c4",
+                "secondary": "#565e74",
+                "on-primary-container": "#f5fff7",
+                "on-tertiary-container": "#f5fff6",
+                "tertiary-fixed": "#6ffbbe",
+                "surface-variant": "#d3e4fe",
+                "on-primary-fixed-variant": "#005137",
+                "primary": "#006948",
+                "outline": "#6d7a72",
+                "on-tertiary-fixed": "#002113",
+                "on-secondary-container": "#5c647a",
+                "primary-container": "#00855d",
+                "primary-fixed-dim": "#68dba9",
+                "on-primary": "#ffffff",
+                "surface-container-highest": "#d3e4fe",
+                "tertiary-fixed-dim": "#4edea3",
+                "secondary-fixed": "#dae2fd",
+                "tertiary-container": "#00855b",
+                "surface-container": "#e5eeff",
+                "surface-bright": "#f8f9ff",
+                "inverse-surface": "#213145",
+                "on-surface": "#0b1c30",
+                "tertiary": "#006947",
+                "inverse-on-surface": "#eaf1ff",
+                "inverse-primary": "#68dba9",
+                "surface-dim": "#cbdbf5",
+                "on-surface-variant": "#3d4a42",
+                "secondary-fixed-dim": "#bec6e0",
+                "on-background": "#0b1c30",
+                "surface-container-lowest": "#ffffff",
+                "on-secondary-fixed": "#131b2e",
+                "surface": "#f8f9ff",
+                "background": "#f8f9ff",
+                "error": "#ba1a1a",
+                "surface-tint": "#006c4a",
+                "on-tertiary": "#ffffff",
+                "on-error-container": "#93000a",
+                "on-secondary-fixed-variant": "#3f465c",
+                "on-error": "#ffffff",
+                "surface-container-low": "#eff4ff",
+                "on-secondary": "#ffffff"
+              },
+              "borderRadius": {
+                "DEFAULT": "0.125rem",
+                "lg": "0.25rem",
+                "xl": "0.5rem",
+                "full": "0.75rem"
+              },
+              "spacing": {
+                "container-max": "1280px",
+                "xl": "48px",
+                "md": "24px",
+                "sidebar-width": "280px",
+                "lg": "32px",
+                "base": "4px",
+                "sm": "16px",
+                "xs": "8px"
+              },
+              "fontFamily": {
+                "headline-lg": ["IBM Plex Sans Arabic"],
+                "numeral-md": ["IBM Plex Sans"],
+                "numeral-xl": ["IBM Plex Sans"],
+                "label-md": ["IBM Plex Sans Arabic"],
+                "body-md": ["IBM Plex Sans Arabic"],
+                "headline-md": ["IBM Plex Sans Arabic"],
+                "body-lg": ["IBM Plex Sans Arabic"],
+                "display-lg": ["IBM Plex Sans Arabic"]
+              },
+              "fontSize": {
+                "headline-lg": ["32px", {"lineHeight": "1.3", "fontWeight": "700"}],
+                "numeral-md": ["18px", {"lineHeight": "1", "fontWeight": "600"}],
+                "numeral-xl": ["40px", {"lineHeight": "1", "fontWeight": "600"}],
+                "label-md": ["14px", {"lineHeight": "1.2", "fontWeight": "500"}],
+                "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                "headline-md": ["24px", {"lineHeight": "1.4", "fontWeight": "600"}],
+                "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                "display-lg": ["48px", {"lineHeight": "1.2", "fontWeight": "700"}]
+              }
+            }
+          }
+        }
+    </script>
+
+    <style>
+        body { font-family: 'IBM Plex Sans Arabic', sans-serif; }
+        .numeral { font-family: 'IBM Plex Sans', sans-serif; }
+        .sidebar-link-active {
+            background-color: #00855d;
+            color: #f5fff7;
+            font-weight: 700;
+        }
+        .sidebar-link-active .material-symbols-outlined {
+            font-variation-settings: 'FILL' 1;
+        }
+        .scrollable-content::-webkit-scrollbar {
+            width: 6px;
+        }
+        .scrollable-content::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 4px;
+        }
+        .scrollable-content::-webkit-scrollbar-thumb {
+            background: #006948;
+            border-radius: 4px;
+        }
+    </style>
+    {% block extra_head %}{% endblock %}
+</head>
+<body class="bg-background text-on-background flex h-screen overflow-hidden rtl">
+
+<!-- SideNavBar -->
+<aside class="fixed right-0 top-0 h-screen w-sidebar-width bg-surface-container-lowest border-l border-outline-variant flex flex-col py-md px-sm gap-xs z-50">
+    <div class="mb-lg px-xs flex items-center gap-2">
+        <img src="https://res.cloudinary.com/dobbzalqp/image/upload/v1794746301/btnhrwqkgkwvmdlprr13.jpg"
+             alt="Temhidi Admin"
+             class="w-10 h-10 rounded-lg object-cover shadow-sm"/>
+        <div>
+            <h1 class="font-headline-md text-headline-md font-bold text-primary leading-tight">Temhidi Admin</h1>
+            <p class="font-label-md text-label-md text-on-surface-variant mt-1">لوحة التحكم الإدارية</p>
+        </div>
+    </div>
+
+    <!-- Main Navigation Links -->
+    <nav class="flex flex-col gap-xs flex-1 overflow-y-auto">
+        <!-- Dashboard -->
+        <a href="{% url 'admin_dashboard' %}" class="flex items-center gap-xs px-sm py-xs {% if request.resolver_match.url_name == 'admin_dashboard' %}sidebar-link-active{% else %}text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high{% endif %} transition-colors rounded-xl">
+            <span class="material-symbols-outlined">dashboard</span>
+            <span class="font-label-md text-label-md">نظرة عامة</span>
+        </a>
+
+        <!-- Statistics -->
+        <a href="{% url 'admin_statistics' %}" class="flex items-center gap-xs px-sm py-xs {% if request.resolver_match.url_name == 'admin_statistics' %}sidebar-link-active{% else %}text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high{% endif %} transition-colors rounded-xl">
+            <span class="material-symbols-outlined">analytics</span>
+            <span class="font-label-md text-label-md">الإحصائيات</span>
+        </a>
+
+        <!-- Users -->
+        <a href="{% url 'admin_user_list' %}" class="flex items-center gap-xs px-sm py-xs {% if 'user' in request.resolver_match.url_name %}sidebar-link-active{% else %}text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high{% endif %} transition-colors rounded-xl">
+            <span class="material-symbols-outlined">group</span>
+            <span class="font-label-md text-label-md">المستخدمون</span>
+        </a>
+
+        <!-- Referrals -->
+        <a href="{% url 'admin_referral_list' %}" class="flex items-center gap-xs px-sm py-xs {% if 'referral' in request.resolver_match.url_name %}sidebar-link-active{% else %}text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high{% endif %} transition-colors rounded-xl">
+            <span class="material-symbols-outlined">redeem</span>
+            <span class="font-label-md text-label-md">الإحالات</span>
+        </a>
+
+        <!-- Subjects (was Concours) -->
+        <a href="{% url 'admin_concours_list' %}" class="flex items-center gap-xs px-sm py-xs {% if 'concours' in request.resolver_match.url_name %}sidebar-link-active{% else %}text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high{% endif %} transition-colors rounded-xl">
+            <span class="material-symbols-outlined">menu_book</span>
+            <span class="font-label-md text-label-md">المواد</span>
+        </a>
+
+        <!-- Payments -->
+        <a href="{% url 'admin_payment_list' %}" class="flex items-center gap-xs px-sm py-xs {% if 'payment' in request.resolver_match.url_name %}sidebar-link-active{% else %}text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high{% endif %} transition-colors rounded-xl">
+            <span class="material-symbols-outlined">payments</span>
+            <span class="font-label-md text-label-md">المدفوعات</span>
+        </a>
+
+        <!-- Paid Resources -->
+        <a href="{% url 'admin_paid_resource_list' %}" class="flex items-center gap-xs px-sm py-xs {% if 'paid_resource' in request.resolver_match.url_name %}sidebar-link-active{% else %}text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high{% endif %} transition-colors rounded-xl">
+            <span class="material-symbols-outlined">inventory_2</span>
+            <span class="font-label-md text-label-md">الموارد المدفوعة</span>
+        </a>
+
+        <!-- Notifications Management -->
+        <a href="{% url 'admin_notification_list' %}" class="flex items-center gap-xs px-sm py-xs {% if 'notification' in request.resolver_match.url_name %}sidebar-link-active{% else %}text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high{% endif %} transition-colors rounded-xl">
+            <span class="material-symbols-outlined">campaign</span>
+            <span class="font-label-md text-label-md">الإشعارات</span>
+        </a>
+
+        <!-- Logout -->
+        <a href="{% url 'logout' %}" class="flex items-center gap-xs px-sm py-xs bg-error-container/30 text-error hover:bg-error-container hover:text-on-error-container transition-colors rounded-xl mt-2 font-bold">
+            <span class="material-symbols-outlined">logout</span>
+            <span class="font-label-md text-label-md">تسجيل الخروج</span>
+        </a>
+
+        <!-- My Profile -->
+        <a href="{% url 'admin_profile' %}" class="flex items-center gap-xs px-sm py-xs {% if request.resolver_match.url_name == 'admin_profile' %}sidebar-link-active{% else %}text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high{% endif %} transition-colors rounded-xl">
+            <span class="material-symbols-outlined">account_circle</span>
+            <span class="font-label-md text-label-md">ملفي الشخصي</span>
+        </a>
+    </nav>
+
+    <!-- Bottom section -->
+    <div class="border-t border-outline-variant pt-sm mt-sm flex flex-col gap-xs">
+        <!-- Notifications -->
+        <a href="#" class="flex items-center gap-xs px-sm py-xs text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors rounded-xl">
+            <span class="material-symbols-outlined">notifications</span>
+            <span class="font-label-md text-label-md">التنبيهات</span>
+            {% if notification_count %}
+            <span class="bg-error text-on-error text-xs rounded-full px-2 py-0.5 mr-auto">{{ notification_count }}</span>
+            {% endif %}
+        </a>
+
+        <!-- Settings -->
+        <a href="#" class="flex items-center gap-xs px-sm py-xs text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors rounded-xl">
+            <span class="material-symbols-outlined">settings</span>
+            <span class="font-label-md text-label-md">الإعدادات</span>
+        </a>
+
+        <!-- Logout -->
+        <a href="{% url 'logout' %}" class="flex items-center gap-xs px-sm py-xs bg-error-container/30 text-error hover:bg-error-container hover:text-on-error-container transition-colors rounded-xl mt-2 font-bold">
+            <span class="material-symbols-outlined">logout</span>
+            <span class="font-label-md text-label-md">تسجيل الخروج</span>
+        </a>
+    </div>
+</aside>
+
+<!-- Main Content Wrapper -->
+<div class="flex-1 flex flex-col mr-sidebar-width h-full overflow-hidden bg-surface">
+    <!-- TopNavBar -->
+    <header class="sticky top-0 z-40 w-full bg-surface-container-lowest border-b border-outline-variant flex justify-between items-center h-16 px-md">
+        <div class="flex items-center gap-md">
+            <div class="relative w-64">
+                <span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+                <input class="w-full pl-3 pr-10 py-2 bg-surface-container-low border border-outline-variant rounded-full font-body-md text-body-md text-on-surface focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors" placeholder="البحث..." type="text"/>
+            </div>
+        </div>
+        <div class="flex items-center gap-sm">
+            <button class="text-on-surface-variant hover:bg-surface-container rounded-full p-2 transition-all">
+                <span class="material-symbols-outlined">help</span>
+            </button>
+            <button class="text-on-surface-variant hover:bg-surface-container rounded-full p-2 transition-all" onclick="toggleTheme()">
+                <span class="material-symbols-outlined" id="themeIcon">dark_mode</span>
+            </button>
+            <div class="w-10 h-10 rounded-full bg-surface-container-high border border-outline-variant overflow-hidden ml-2 flex items-center justify-center text-primary">
+                {% if user.profile_picture %}
+                    <img src="{{ user.profile_picture.url }}" alt="{{ user.get_full_name }}" class="object-cover w-full h-full"/>
+                {% else %}
+                    <span class="material-symbols-outlined">person</span>
+                {% endif %}
+            </div>
+            <span class="font-label-md text-label-md text-on-surface hidden sm:block">{{ user.get_full_name|default:user.username }}</span>
+        </div>
+    </header>
+
+    <!-- Scrollable Canvas -->
+    <main class="flex-1 overflow-y-auto p-lg scrollable-content">
+        <div class="max-w-[1400px] mx-auto">
+            {% if messages %}
+            <div class="mb-4 space-y-2">
+                {% for message in messages %}
+                <div class="{% if message.tags == 'success' %}bg-[#ECFDF5] border-[#A7F3D0] text-[#059669]{% elif message.tags == 'error' %}bg-error-container border-error text-error{% else %}bg-surface-container border-outline-variant text-on-surface{% endif %} rounded-lg border p-3 font-body-md text-body-md">
+                    {{ message }}
+                </div>
+                {% endfor %}
+            </div>
+            {% endif %}
+
+            {% block content %}{% endblock %}
+        </div>
+    </main>
+</div>
+
+<script>
+    function toggleTheme() {
+        const html = document.documentElement;
+        const icon = document.getElementById('themeIcon');
+        if (html.classList.contains('dark')) {
+            html.classList.remove('dark');
+            icon.textContent = 'dark_mode';
+        } else {
+            html.classList.add('dark');
+            icon.textContent = 'light_mode';
+        }
+    }
+
+    // Check for saved theme preference
+    if (localStorage.getItem('adminTheme') === 'dark') {
+        document.documentElement.classList.add('dark');
+        document.getElementById('themeIcon').textContent = 'light_mode';
+    }
+
+    // Save theme preference
+    document.addEventListener('DOMContentLoaded', function() {
+        const themeToggle = document.querySelector('[onclick="toggleTheme()"]');
+        if (themeToggle) {
+            themeToggle.addEventListener('click', function() {
+                const isDark = document.documentElement.classList.contains('dark');
+                localStorage.setItem('adminTheme', isDark ? 'dark' : 'light');
+            });
+        }
+    });
+</script>
+
+{% block extra_js %}{% endblock %}
+</body>
+</html>

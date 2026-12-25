@@ -1,0 +1,218 @@
+{% extends 'core/base.html' %}
+{% load static %}
+
+{% block title %}الإحالة والمكافآت | تمهيدي{% endblock %}
+
+{% block content %}
+<div class="max-w-6xl mx-auto">
+    <!-- Page Header -->
+    <div class="text-center mb-lg py-8">
+        <div class="inline-flex items-center justify-center w-20 h-20 rounded-full bg-primary-container mb-4">
+            <span class="material-symbols-outlined text-4xl text-primary icon-fill">redeem</span>
+        </div>
+        <h1 class="font-headline-lg text-headline-lg text-on-surface mb-2">🎁 الإحالة والمكافآت</h1>
+        <p class="font-body-md text-body-md text-secondary max-w-2xl mx-auto">
+            ادعُ أصدقاءك إلى تمهيدي واكسب رصيداً للحصول على مواد مجانية.
+        </p>
+    </div>
+
+    <!-- Main Credit Card -->
+    <div class="bg-gradient-to-br from-primary to-tertiary-container rounded-2xl p-lg mb-lg text-white relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-40 h-40 bg-white/10 rounded-full blur-2xl"></div>
+        <div class="relative z-10">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-md">
+                <div>
+                    <p class="font-body-md text-body-md opacity-90 mb-xs">رصيدك الحالي</p>
+                    <div class="flex items-end gap-2">
+                        <span class="font-numeral-xl text-numeral-xl font-bold">{{ credit.balance|floatformat:2 }}</span>
+                        <span class="font-label-md text-label-md mb-2">MRU</span>
+                    </div>
+                </div>
+                <div class="text-right">
+                    <p class="font-body-md text-body-md opacity-90 mb-xs">نحو المادة القادمة</p>
+                    <div class="flex items-end gap-2">
+                        <span class="font-numeral-xl text-numeral-xl font-bold">{{ progress|floatformat:2 }}</span>
+                        <span class="font-label-md text-label-md mb-2">/ 250 MRU</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Progress Bar -->
+            <div class="mt-md bg-white/20 rounded-full h-3">
+                <div class="bg-white rounded-full h-3" style="width: {{ progress_percent }}%"></div>
+            </div>
+
+            <div class="flex justify-between items-center mt-sm">
+                <p class="font-body-md text-body-md text-sm">
+                    {% if can_redeem %}
+                    🎉 لديك مادة مجانية متاحة!
+                    {% else %}
+                    بقي {{ remaining|floatformat:2 }} MRU للحصول على مادة مجانية
+                    {% endif %}
+                </p>
+                {% if can_redeem %}
+                <a href="{% url 'referral_redeem' %}" class="bg-white text-primary px-lg py-2 rounded-lg font-label-md text-label-md hover:bg-surface-container-low transition-colors font-bold">
+                    استخدم رصيدك
+                </a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <!-- Stats Row -->
+    <div class="grid grid-cols-3 gap-md mb-lg">
+        <div class="bg-surface rounded-xl border border-outline-variant p-md text-center">
+            <p class="font-numeral-xl text-numeral-xl text-primary font-bold">{{ total_referred }}</p>
+            <p class="font-label-md text-label-md text-secondary mt-1">المستخدمون المدعوون</p>
+        </div>
+        <div class="bg-surface rounded-xl border border-outline-variant p-md text-center">
+            <p class="font-numeral-xl text-numeral-xl text-[#059669] font-bold">{{ qualified_referrals }}</p>
+            <p class="font-label-md text-label-md text-secondary mt-1">الإحالات المدفوعة</p>
+        </div>
+        <div class="bg-surface rounded-xl border border-outline-variant p-md text-center">
+            <p class="font-numeral-xl text-numeral-xl text-[#F59E0B] font-bold">{{ pending_referrals }}</p>
+            <p class="font-label-md text-label-md text-secondary mt-1">بانتظار الدفع</p>
+        </div>
+    </div>
+
+    <!-- Referral Link Section -->
+    <div class="bg-surface rounded-2xl border border-outline-variant p-lg mb-lg">
+        <h2 class="font-headline-md text-headline-md text-on-surface mb-md flex items-center gap-2">
+            <span class="material-symbols-outlined text-primary">link</span>
+            رابط الإحالة الخاص بك
+        </h2>
+        <p class="font-body-md text-body-md text-secondary mb-md">شارك هذا الرابط مع أصدقائك. عندما يسجلون من خلاله ويشترون مادة، تحصل على 83.33 MRU.</p>
+
+        <div class="bg-surface-container-low rounded-xl p-md flex flex-col sm:flex-row gap-3 items-center">
+            <code class="flex-1 font-mono text-on-surface text-sm bg-surface-container-lowest border border-outline-variant rounded-lg p-3 text-center" id="referral-url">{{ referral_url }}</code>
+            <div class="flex gap-2">
+                <button onclick="copyReferralUrl()" class="bg-primary text-on-primary px-lg py-2 rounded-lg font-label-md text-label-md hover:bg-tertiary-container transition-colors flex items-center gap-2">
+                    <span class="material-symbols-outlined text-sm">copy</span>
+                    نسخ الرابط
+                </button>
+                <a href="https://wa.me/?text=السلام%20عليكم%20👋%20سجل%20في%20تمهيدي%20من%20خلال%20رابط%20الإحالة%20الخاص%20بي%20واستعد%20لموادك%20بسهولة:%20{{ referral_url|urlencode }}" target="_blank" class="bg-[#25D366] text-white px-lg py-2 rounded-lg font-label-md text-label-md hover:bg-[#20BD5A] transition-colors flex items-center gap-2">
+                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+                    </svg>
+                    مشاركة عبر واتساب
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- How It Works -->
+    <div class="bg-surface rounded-2xl border border-outline-variant p-lg mb-lg">
+        <h2 class="font-headline-md text-headline-md text-on-surface mb-md">كيف يعمل النظام؟</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-md">
+            <div class="text-center p-md">
+                <div class="w-12 h-12 bg-primary-container text-primary rounded-full flex items-center justify-center mx-auto mb-sm">
+                    <span class="material-symbols-outlined">share</span>
+                </div>
+                <h3 class="font-body-md text-body-md font-bold text-on-surface mb-1">١ — شارك رابطك</h3>
+                <p class="font-body-md text-body-md text-secondary text-sm">شارك رابط الإحالة مع أصدقائك.</p>
+            </div>
+            <div class="text-center p-md">
+                <div class="w-12 h-12 bg-primary-container text-primary rounded-full flex items-center justify-center mx-auto mb-sm">
+                    <span class="material-symbols-outlined">payments</span>
+                </div>
+                <h3 class="font-body-md text-body-md font-bold text-on-surface mb-1">٢ — صديقك يدفع</h3>
+                <p class="font-body-md text-body-md text-secondary text-sm">عندما يسجل صديق جديد ويشتري مادة ويتم تأكيد الدفع، تحصل على 83.33 MRU.</p>
+            </div>
+            <div class="text-center p-md">
+                <div class="w-12 h-12 bg-primary-container text-primary rounded-full flex items-center justify-center mx-auto mb-sm">
+                    <span class="material-symbols-outlined">redeem</span>
+                </div>
+                <h3 class="font-body-md text-body-md font-bold text-on-surface mb-1">٣ — اجمع رصيدك</h3>
+                <p class="font-body-md text-body-md text-secondary text-sm">عندما يصل رصيدك إلى 250 MRU، يمكنك الحصول على مادة مجانية.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Referred Users -->
+    <div class="bg-surface rounded-2xl border border-outline-variant p-lg mb-lg">
+        <h2 class="font-headline-md text-headline-md text-on-surface mb-md">👥 الأشخاص الذين دعوتهم</h2>
+
+        {% if referrals %}
+        <div class="divide-y divide-outline-variant">
+            {% for referral in referrals %}
+            <div class="py-3 flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center">
+                        <span class="material-symbols-outlined text-primary">person</span>
+                    </div>
+                    <div>
+                        <p class="font-body-md text-body-md font-bold text-on-surface">{{ referral.referred_user.get_full_name|default:referral.referred_user.username }}</p>
+                        <p class="font-label-md text-label-md text-secondary text-xs">انضم: {{ referral.created_at|date:"d M Y" }}</p>
+                    </div>
+                </div>
+                <div class="text-left">
+                    {% if referral.is_qualified %}
+                    <span class="inline-flex items-center px-2 py-1 rounded-full text-xs font-semibold bg-[#d1fae5] text-[#065f46]">🟢 تم الدفع</span>
+                    <p class="font-numeral-md text-numeral-md text-primary text-sm mt-1">+83.33 MRU</p>
+                    {% else %}
+                    <span class="inline-flex items-center px-2 py-1 rounded-full text-xs font-semibold bg-[#fef3c7] text-[#92400e]">🟡 لم يدفع بعد</span>
+                    <p class="font-numeral-md text-numeral-md text-secondary text-sm mt-1">0 MRU</p>
+                    {% endif %}
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="text-center py-8">
+            <span class="material-symbols-outlined text-5xl text-secondary mb-3">group_add</span>
+            <p class="font-body-md text-body-md text-secondary">لم تدعو أحداً بعد</p>
+            <p class="font-label-md text-label-md text-secondary text-sm mt-1">شارك رابطك مع أصدقائك المهتمين بالمواد</p>
+        </div>
+        {% endif %}
+    </div>
+
+    <!-- Credit History -->
+    <div class="bg-surface rounded-2xl border border-outline-variant p-lg">
+        <h2 class="font-headline-md text-headline-md text-on-surface mb-md">💰 سجل الرصيد</h2>
+
+        {% if transactions %}
+        <div class="divide-y divide-outline-variant">
+            {% for transaction in transactions %}
+            <div class="py-3 flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <div class="w-8 h-8 rounded-full flex items-center justify-center {% if transaction.amount > 0 %}bg-primary-container text-primary{% else %}bg-error-container text-error{% endif %}">
+                        <span class="material-symbols-outlined text-[16px]">
+                            {% if transaction.amount > 0 %}add{% else %}remove{% endif %}
+                        </span>
+                    </div>
+                    <div>
+                        <p class="font-body-md text-body-md text-on-surface">{{ transaction.description }}</p>
+                        <p class="font-label-md text-label-md text-secondary text-xs">{{ transaction.created_at|date:"d M Y" }}</p>
+                    </div>
+                </div>
+                <span class="font-numeral-md text-numeral-md {% if transaction.amount > 0 %}text-primary{% else %}text-error{% endif %}">
+                    {% if transaction.amount > 0 %}+{% endif %}{{ transaction.amount|floatformat:2 }} MRU
+                </span>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <p class="text-center text-secondary py-4">لا توجد معاملات بعد</p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    function copyReferralUrl() {
+        const url = document.getElementById('referral-url').textContent.trim();
+        navigator.clipboard.writeText(window.location.origin + url).then(() => {
+            showToast('تم نسخ الرابط!');
+        });
+    }
+
+    function showToast(message) {
+        const toast = document.createElement('div');
+        toast.className = 'fixed bottom-4 left-4 bg-primary text-white px-lg py-3 rounded-xl shadow-lg z-50 font-body-md text-body-md';
+        toast.textContent = message;
+        document.body.appendChild(toast);
+        setTimeout(() => toast.remove(), 3000);
+    }
+</script>
+{% endblock %}

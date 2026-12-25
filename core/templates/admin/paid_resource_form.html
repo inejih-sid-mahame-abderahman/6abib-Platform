@@ -1,0 +1,202 @@
+{% extends 'admin/admin_base.html' %}
+
+{% block title %}تسجيل دفعة مورد — Naje7 Admin{% endblock %}
+
+{% block content %}
+<style>
+    .upload-preview {
+        border: 2px dashed #c3c6d7;
+        border-radius: 12px;
+        padding: 20px;
+        text-align: center;
+        transition: all 0.3s ease;
+        cursor: pointer;
+        min-height: 140px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+    }
+    .upload-preview:hover { border-color: #006948; background: #eff4ff; }
+    .upload-preview.has-image { border-color: #006948; background: #eff4ff; }
+    .upload-preview img { max-height: 200px; max-width: 100%; border-radius: 8px; object-fit: contain; }
+    .upload-status.success { color: #006948; }
+    .upload-status.error { color: #ba1a1a; }
+</style>
+
+<div class="max-w-3xl mx-auto">
+
+    <div class="mb-lg">
+        <a href="{% url 'admin_paid_resource_list' %}" class="text-secondary hover:text-primary font-label-md text-label-md flex items-center gap-1 mb-2">
+            <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+            رجوع للقائمة
+        </a>
+        <h2 class="font-headline-lg text-headline-lg font-bold text-on-surface">تسجيل دفعة مورد جديد</h2>
+        <p class="font-body-md text-body-md text-secondary mt-1">اختر المورد، ارفع الإيصال، واحفظ.</p>
+    </div>
+
+    <form method="post"
+          class="bg-surface-container-lowest rounded-xl border border-outline-variant p-lg space-y-md"
+          id="paymentForm">
+        {% csrf_token %}
+        <input type="hidden" name="receipt_url" id="receiptUrl">
+
+        <!-- Resource -->
+        <div>
+            <label class="font-label-md text-label-md text-on-surface font-bold block mb-2">
+                المورد <span class="text-error">*</span>
+            </label>
+            <select name="resource_id" required
+                    class="w-full bg-surface-container-low border border-outline-variant rounded-lg px-4 py-3 font-body-md text-body-md text-on-surface focus:outline-none focus:border-primary">
+                <option value="">— اختر مورداً —</option>
+                {% for r in resources %}
+                <option value="{{ r.id }}">{{ r.title }} — {{ r.category|default:"عام" }}</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <!-- Amount -->
+        <div>
+            <label class="font-label-md text-label-md text-on-surface font-bold block mb-2">المبلغ (MRU)</label>
+            <input type="number" name="amount" value="200" min="0" step="1"
+                   class="w-full bg-surface-container-low border border-outline-variant rounded-lg px-4 py-3 font-numeral-md text-numeral-md text-on-surface focus:outline-none focus:border-primary">
+        </div>
+
+        <!-- Payment method -->
+        <div>
+            <label class="font-label-md text-label-md text-on-surface font-bold block mb-2">طريقة الدفع</label>
+            <select name="payment_method"
+                    class="w-full bg-surface-container-low border border-outline-variant rounded-lg px-4 py-3 font-body-md text-body-md text-on-surface focus:outline-none focus:border-primary">
+                <option value="">— اختر —</option>
+                <option value="BANKILY">بنكيلي / Bankily</option>
+                <option value="MASRVI">مصرفي / Masrivi</option>
+                <option value="BIM">بيم بانك / BIM</option>
+                <option value="SEDAD">سداد / Sedad</option>
+            </select>
+        </div>
+
+        <!-- Receipt upload (Cloudinary via JS) -->
+        <div>
+            <label class="font-label-md text-label-md text-on-surface font-bold block mb-2">
+                📷 إيصال الدفع (مطلوب)
+            </label>
+            <div class="upload-preview" id="uploadPreview" onclick="document.getElementById('receiptInput').click()">
+                <div id="uploadPlaceholder">
+                    <span class="material-symbols-outlined text-4xl text-on-surface-variant">cloud_upload</span>
+                    <p class="font-body-md text-on-surface-variant">اضغط لرفع لقطة الشاشة</p>
+                    <p class="text-xs text-secondary mt-1 font-label-md">JPG, PNG, GIF, WEBP — حتى 10MB</p>
+                </div>
+                <div id="uploadImageContainer" style="display: none;">
+                    <img id="uploadPreviewImage" src="" alt="receipt" />
+                </div>
+                <div id="uploadProgress" style="display: none;" class="w-full">
+                    <div class="w-full bg-surface-container-high rounded-full h-2 mt-2">
+                        <div class="bg-primary h-2 rounded-full transition-all duration-300" id="uploadProgressFill" style="width: 0%"></div>
+                    </div>
+                    <div class="upload-status mt-1 font-label-md text-label-md" id="uploadStatus">جاري الرفع...</div>
+                </div>
+            </div>
+            <input type="file" id="receiptInput" accept="image/*" style="display: none;">
+        </div>
+
+        <!-- Note -->
+        <div>
+            <label class="font-label-md text-label-md text-on-surface font-bold block mb-2">ملاحظة (اختياري)</label>
+            <textarea name="note" rows="3" placeholder="أي تفاصيل إضافية..."
+                      class="w-full bg-surface-container-low border border-outline-variant rounded-lg px-4 py-3 font-body-md text-body-md text-on-surface focus:outline-none focus:border-primary resize-none"></textarea>
+        </div>
+
+        <!-- Actions -->
+        <div class="flex gap-3 pt-md border-t border-outline-variant">
+            <button type="submit" id="submitBtn"
+                    class="flex-1 bg-primary text-on-primary font-label-md text-label-md font-bold py-3 rounded-lg hover:opacity-90 transition-opacity flex items-center justify-center gap-2">
+                <span class="material-symbols-outlined">save</span>
+                حفظ السجل
+            </button>
+            <a href="{% url 'admin_paid_resource_list' %}"
+               class="px-lg py-3 rounded-lg border border-outline-variant font-label-md text-label-md text-secondary hover:text-on-surface hover:border-on-surface transition-colors">
+                إلغاء
+            </a>
+        </div>
+    </form>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+const CLOUDINARY_CLOUD_NAME = 'dx9l4j9s3';
+const CLOUDINARY_UPLOAD_PRESET = 'almarbat_payments';
+const CLOUDINARY_UPLOAD_URL = `https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD_NAME}/image/upload`;
+
+const fileInput = document.getElementById('receiptInput');
+const preview   = document.getElementById('uploadPreview');
+const imgEl     = document.getElementById('uploadPreviewImage');
+const imgWrap   = document.getElementById('uploadImageContainer');
+const placeholder = document.getElementById('uploadPlaceholder');
+const progress  = document.getElementById('uploadProgress');
+const progressFill = document.getElementById('uploadProgressFill');
+const uploadStatus = document.getElementById('uploadStatus');
+const receiptUrlInput = document.getElementById('receiptUrl');
+
+fileInput.addEventListener('change', function(e){
+    const f = e.target.files[0];
+    if (f) uploadToCloudinary(f);
+});
+
+// Drag and drop
+preview.addEventListener('dragover', e => { e.preventDefault(); preview.classList.add('border-primary'); });
+preview.addEventListener('dragleave', () => preview.classList.remove('border-primary'));
+preview.addEventListener('drop', e => {
+    e.preventDefault();
+    preview.classList.remove('border-primary');
+    if (e.dataTransfer.files.length) uploadToCloudinary(e.dataTransfer.files[0]);
+});
+
+function uploadToCloudinary(file){
+    const valid = ['image/jpeg','image/png','image/gif','image/webp'];
+    if(!valid.includes(file.type)){ alert('نوع الملف غير مسموح'); return; }
+    if(file.size > 10 * 1024 * 1024){ alert('حجم الملف كبير (الحد 10MB)'); return; }
+
+    progress.style.display = 'block';
+    uploadStatus.textContent = 'جاري الرفع...';
+    uploadStatus.className = 'upload-status';
+
+    const fd = new FormData();
+    fd.append('file', file);
+    fd.append('upload_preset', CLOUDINARY_UPLOAD_PRESET);
+    fd.append('folder', 'paid_resource_receipts');
+
+    fetch(CLOUDINARY_UPLOAD_URL, { method: 'POST', body: fd })
+        .then(r => r.json())
+        .then(data => {
+            progressFill.style.width = '100%';
+            if (data.secure_url) {
+                receiptUrlInput.value = data.secure_url;
+                imgEl.src = data.secure_url;
+                imgWrap.style.display = 'block';
+                placeholder.style.display = 'none';
+                preview.classList.add('has-image');
+                uploadStatus.textContent = '✅ تم الرفع بنجاح';
+                uploadStatus.className = 'upload-status success';
+            } else {
+                throw new Error('no url');
+            }
+        })
+        .catch(err => {
+            console.error(err);
+            uploadStatus.textContent = '❌ فشل الرفع';
+            uploadStatus.className = 'upload-status error';
+            progressFill.style.width = '0%';
+            alert('فشل رفع الصورة. حاول مرة أخرى.');
+        });
+}
+
+// Require receipt before submit
+document.getElementById('paymentForm').addEventListener('submit', function(e){
+    if(!receiptUrlInput.value){
+        e.preventDefault();
+        alert('يرجى رفع إيصال الدفع أولاً.');
+    }
+});
+</script>
+{% endblock %}

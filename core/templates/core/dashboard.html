@@ -1,0 +1,884 @@
+{% extends 'core/base.html' %}
+{% load static %}
+
+{% block title %}تمهيدي - لوحة التحكم{% endblock %}
+
+{% block content %}
+<div class="space-y-xl">
+    <!-- Welcome Section -->
+    <section class="flex flex-col sm:flex-row sm:items-center justify-between gap-md">
+        <div>
+            <h2 class="font-headline-lg text-headline-lg font-bold text-on-background mb-xs">مرحباً، {{ user.get_full_name|default:user.username }} 👋</h2>
+            <p class="font-body-lg text-body-lg text-secondary">جاهز لاختبار استعدادك اليوم؟</p>
+        </div>
+
+        <!-- ====== CREDIT BALANCE ====== -->
+        <a href="{% url 'referral_dashboard' %}" class="inline-flex items-center gap-3 bg-amber-50 border border-amber-200 rounded-xl px-md py-sm hover:bg-amber-100 transition-colors shrink-0">
+            <span class="material-symbols-outlined text-amber-600 text-2xl icon-fill">redeem</span>
+            <div>
+                <p class="font-label-md text-label-md text-amber-600 text-xs">رصيد تمهيدي</p>
+                <p class="font-numeral-md text-numeral-md text-amber-700 font-bold">{{ user.naje7_credit.balance|default:0|floatformat:2 }} MRU</p>
+            </div>
+        </a>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- ✅ NOTIFICATION ACTIVATION BANNER -->
+    <!-- ============================================================ -->
+    <div id="notifActivationBanner"
+         class="hidden relative overflow-hidden rounded-2xl border-2 border-primary/50 bg-gradient-to-l from-primary-container/40 via-primary-container/20 to-white p-md sm:p-lg shadow-md">
+        <div class="absolute -top-10 -left-10 w-40 h-40 bg-primary/20 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="relative flex flex-col sm:flex-row items-start sm:items-center justify-between gap-md">
+            <div class="flex items-start gap-3 flex-1">
+                <div class="relative w-14 h-14 rounded-2xl bg-primary text-on-primary flex items-center justify-center shrink-0 shadow-md">
+                    <span class="material-symbols-outlined text-3xl icon-fill">notifications_active</span>
+                    <span class="absolute -top-1 -left-1 w-4 h-4 bg-error rounded-full animate-ping"></span>
+                    <span class="absolute -top-1 -left-1 w-4 h-4 bg-error rounded-full"></span>
+                </div>
+                <div>
+                    <div class="flex items-center gap-2 mb-1 flex-wrap">
+                        <h3 class="font-headline-md text-headline-md font-bold text-primary">
+                            🔔 فعّل الإشعارات الآن!
+                        </h3>
+                        <span class="bg-error text-on-error text-xs font-bold px-2 py-0.5 rounded-full">
+                            مفعّل عند 0% من المستخدمين
+                        </span>
+                    </div>
+                    <p class="font-body-md text-body-md text-on-surface-variant text-sm mb-2">
+                        لا تفوّت العروض الجديدة والمواد! فعّل الإشعارات ليصلك كل شيء لحظة نزوله —
+                        <strong class="text-primary">العروض، المواد، نتائج الاختبارات</strong>.
+                    </p>
+                    <div class="flex items-center gap-3 text-xs text-on-surface-variant font-label-md flex-wrap">
+                        <span class="flex items-center gap-1">
+                            <span class="material-symbols-outlined text-[16px] text-primary">bolt</span>
+                            تنبيهات فورية
+                        </span>
+                        <span class="flex items-center gap-1">
+                            <span class="material-symbols-outlined text-[16px] text-primary">lock</span>
+                            مجاني وآمن
+                        </span>
+                        <span class="flex items-center gap-1">
+                            <span class="material-symbols-outlined text-[16px] text-primary">timer</span>
+                            يأخذ ثانيتين
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-2 shrink-0 w-full sm:w-auto">
+                <button type="button" onclick="activateNotifsNow()"
+                        class="bg-primary hover:bg-primary-container text-on-primary px-lg py-2.5 rounded-xl font-label-md text-label-md font-bold flex items-center justify-center gap-2 shadow-sm transition-colors">
+                    <span class="material-symbols-outlined text-sm">notifications_active</span>
+                    فعّل الآن
+                </button>
+                <button type="button" onclick="dismissNotifActivation()"
+                        class="bg-surface-container-high hover:bg-surface-container-highest text-on-surface px-md py-2.5 rounded-xl font-label-md text-label-md font-bold transition-colors">
+                    لاحقاً
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ====== REFERRAL NOTIFICATION BANNER ====== -->
+    <div class="bg-amber-50 border border-amber-200 rounded-xl p-md flex flex-col sm:flex-row items-start sm:items-center justify-between gap-md shadow-sm">
+        <div class="flex items-start sm:items-center gap-3 flex-1">
+            <div class="w-12 h-12 rounded-full bg-amber-100 flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-amber-600 icon-fill">redeem</span>
+            </div>
+            <div>
+                <h3 class="font-headline-md text-headline-md text-amber-800 font-bold mb-1">🎁 اربح مادة مجانية!</h3>
+                <p class="font-body-md text-body-md text-amber-700 text-sm">
+                    ادعُ 3 أصدقاء وهم يدفعون، ستحصل على مادة مجانية. ابدأ الآن!
+                </p>
+            </div>
+        </div>
+        <a href="{% url 'referral_dashboard' %}" class="bg-amber-600 hover:bg-amber-700 text-white px-lg py-2 rounded-lg font-label-md text-label-md transition-colors font-bold shrink-0 flex items-center gap-2">
+            <span class="material-symbols-outlined text-sm">arrow_back</span>
+            ابدأ الإحالة
+        </a>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- STATS GRID (REDESIGNED — bigger cards, icon on top) -->
+    <!-- ============================================================ -->
+    <section class="grid grid-cols-2 md:grid-cols-4 gap-md">
+        <!-- Subjects card -->
+        <div class="group relative bg-gradient-to-br from-primary/5 via-surface to-surface rounded-2xl p-lg border border-outline-variant hover:shadow-md hover:border-primary/40 transition-all overflow-hidden">
+            <div class="absolute -top-8 -right-8 w-24 h-24 bg-primary/10 rounded-full blur-2xl pointer-events-none group-hover:bg-primary/20 transition-colors"></div>
+            <div class="relative">
+                <div class="w-12 h-12 rounded-xl bg-primary-container text-primary flex items-center justify-center mb-md shadow-sm">
+                    <span class="material-symbols-outlined icon-fill text-2xl">library_books</span>
+                </div>
+                <p class="font-label-md text-label-md text-secondary mb-xs">موادي</p>
+                <div class="font-numeral-xl text-numeral-xl text-on-surface font-bold">{{ total_concours|default:0 }}</div>
+            </div>
+        </div>
+
+        <!-- Completed tests card -->
+        <div class="group relative bg-gradient-to-br from-tertiary/5 via-surface to-surface rounded-2xl p-lg border border-outline-variant hover:shadow-md hover:border-tertiary/40 transition-all overflow-hidden">
+            <div class="absolute -top-8 -right-8 w-24 h-24 bg-tertiary/10 rounded-full blur-2xl pointer-events-none group-hover:bg-tertiary/20 transition-colors"></div>
+            <div class="relative">
+                <div class="w-12 h-12 rounded-xl bg-tertiary/15 text-tertiary flex items-center justify-center mb-md shadow-sm">
+                    <span class="material-symbols-outlined text-2xl">task_alt</span>
+                </div>
+                <p class="font-label-md text-label-md text-secondary mb-xs">الاختبارات المكتملة</p>
+                <div class="font-numeral-xl text-numeral-xl text-on-surface font-bold">{{ completed_attempts|default:0 }}</div>
+            </div>
+        </div>
+
+        <!-- Average score card -->
+        <div class="group relative bg-gradient-to-br from-amber-400/5 via-surface to-surface rounded-2xl p-lg border border-outline-variant hover:shadow-md hover:border-amber-400/40 transition-all overflow-hidden">
+            <div class="absolute -top-8 -right-8 w-24 h-24 bg-amber-400/10 rounded-full blur-2xl pointer-events-none group-hover:bg-amber-400/20 transition-colors"></div>
+            <div class="relative">
+                <div class="w-12 h-12 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center mb-md shadow-sm">
+                    <span class="material-symbols-outlined text-2xl">percent</span>
+                </div>
+                <p class="font-label-md text-label-md text-secondary mb-xs">متوسط النتيجة</p>
+                <div class="font-numeral-xl text-numeral-xl text-on-surface font-bold">
+                    {{ average_score|default:0 }}<span class="text-lg text-secondary ml-1">%</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Readiness card -->
+        <div class="group relative bg-gradient-to-br from-primary/10 via-surface to-surface rounded-2xl p-lg border-2 border-primary/30 hover:shadow-md hover:border-primary transition-all overflow-hidden">
+            <div class="absolute -top-8 -right-8 w-24 h-24 bg-primary/20 rounded-full blur-2xl pointer-events-none group-hover:bg-primary/30 transition-colors"></div>
+            <div class="relative">
+                <div class="flex items-center justify-between mb-md">
+                    <div class="w-12 h-12 rounded-xl bg-primary text-on-primary flex items-center justify-center shadow-sm">
+                        <span class="material-symbols-outlined icon-fill text-2xl">trending_up</span>
+                    </div>
+                    <span class="text-xs font-bold text-primary bg-primary-container px-2 py-1 rounded-full">
+                        {{ readiness_percent|default:0 }}%
+                    </span>
+                </div>
+                <p class="font-label-md text-label-md text-secondary mb-xs">مستوى الاستعداد</p>
+                <div class="font-headline-md text-headline-md text-primary font-bold">{{ readiness_level|default:'مستعد' }}</div>
+            </div>
+        </div>
+    </section>
+
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-lg">
+        <!-- Left Column (Main Content) -->
+        <div class="lg:col-span-2 space-y-xl">
+            <!-- My Subjects (REDESIGNED) -->
+            <section>
+                <div class="flex justify-between items-center mb-md">
+                    <h3 class="font-headline-md text-headline-md font-bold text-on-surface">موادي</h3>
+                    <a href="{% url 'my_concours' %}" class="text-primary hover:text-tertiary-container font-label-md text-label-md flex items-center gap-xs">
+                        عرض الكل
+                        <span class="material-symbols-outlined text-sm">arrow_back</span>
+                    </a>
+                </div>
+
+                {% if user_concours %}
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-md">
+                    {% for access in user_concours %}
+                    <div class="group bg-surface rounded-2xl border border-outline-variant overflow-hidden hover:shadow-md hover:border-primary/40 transition-all flex flex-col">
+                        <!-- Gradient Header (redesigned) -->
+                        <div class="relative h-24 bg-gradient-to-br from-primary/15 via-primary/8 to-transparent flex items-center justify-between px-md overflow-hidden">
+                            <div class="absolute -top-6 -left-6 w-24 h-24 bg-primary/10 rounded-full blur-2xl pointer-events-none"></div>
+                            <div class="relative w-14 h-14 rounded-2xl bg-primary text-on-primary flex items-center justify-center shadow-md group-hover:scale-110 transition-transform">
+                                <span class="material-symbols-outlined text-2xl icon-fill">school</span>
+                            </div>
+                            <span class="relative {% if access.is_active %}bg-emerald-500 text-white{% else %}bg-slate-400 text-white{% endif %} text-xs font-bold px-3 py-1 rounded-full flex items-center gap-1">
+                                <span class="material-symbols-outlined" style="font-size:14px;">{% if access.is_active %}check_circle{% else %}pause_circle{% endif %}</span>
+                                {% if access.is_active %}نشط{% else %}غير نشط{% endif %}
+                            </span>
+                        </div>
+
+                        <div class="p-md flex-1 flex flex-col gap-sm">
+                            <a href="{% url 'competition_detail' access.concours.id %}" class="block hover:text-primary transition-colors">
+                                <h4 class="font-headline-md text-headline-md font-bold text-on-surface text-lg line-clamp-2">{{ access.concours.name }}</h4>
+                            </a>
+
+                            <div>
+                                <div class="flex justify-between font-label-md text-label-md text-secondary mb-2">
+                                    <span>التقدم العام</span>
+                                    <span class="font-numeral-md text-sm font-bold text-primary">{{ access.progress|default:0 }}%</span>
+                                </div>
+                                <div class="w-full bg-surface-container-high rounded-full h-2.5 overflow-hidden">
+                                    <div class="bg-gradient-to-l from-primary to-emerald-400 h-2.5 rounded-full transition-all" style="width: {{ access.progress|default:0 }}%"></div>
+                                </div>
+                            </div>
+
+                            <div class="flex items-center justify-between pt-2 border-t border-outline-variant/50">
+                                <span class="text-xs text-secondary font-body-md">آخر نتيجة:</span>
+                                <span class="font-numeral-md font-bold text-on-surface">{{ access.last_score|default:'--' }}</span>
+                            </div>
+
+                            <a href="{% url 'competition_detail' access.concours.id %}" class="w-full bg-primary text-on-primary hover:bg-primary-container py-2.5 rounded-lg font-label-md text-label-md font-bold text-center transition-colors flex items-center justify-center gap-2">
+                                <span class="material-symbols-outlined" style="font-size:18px;">visibility</span>
+                                عرض التفاصيل
+                            </a>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+                {% else %}
+                <div class="bg-surface rounded-2xl p-lg border border-dashed border-outline-variant text-center">
+                    <div class="w-16 h-16 mx-auto mb-3 rounded-2xl bg-primary-container text-primary flex items-center justify-center">
+                        <span class="material-symbols-outlined text-3xl">library_books</span>
+                    </div>
+                    <p class="font-body-md text-body-md text-secondary mb-3">ليس لديك مواد مسجلة بعد</p>
+                    <a href="{% url 'explore_concours_studentdashbaord' %}" class="inline-flex items-center gap-2 bg-primary text-on-primary px-md py-2 rounded-lg font-bold text-sm hover:bg-primary-container transition-colors">
+                        <span class="material-symbols-outlined text-sm">explore</span>
+                        استكشف المواد المتاحة
+                    </a>
+                </div>
+                {% endif %}
+            </section>
+
+            <!-- Available Subjects (REDESIGNED) -->
+            <section>
+                <div class="flex justify-between items-center mb-md">
+                    <h3 class="font-headline-md text-headline-md font-bold text-on-surface">المواد المتاحة</h3>
+                    <span class="bg-primary-container text-on-primary-container text-xs font-bold px-3 py-1 rounded-full">
+                        {{ available_concours|length }} مادة
+                    </span>
+                </div>
+
+                {% if available_concours %}
+                <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-md">
+                    {% for concours in available_concours %}
+                    <a href="{% url 'competition_detail' concours.id %}" class="group bg-surface rounded-2xl border border-outline-variant overflow-hidden hover:shadow-lg hover:border-primary/50 transition-all flex flex-col">
+                        <!-- Gradient header -->
+                        <div class="relative h-32 bg-gradient-to-br from-primary/15 via-primary/8 to-transparent flex items-center justify-center overflow-hidden">
+                            <div class="absolute -top-6 -left-6 w-28 h-28 bg-primary/15 rounded-full blur-2xl pointer-events-none"></div>
+                            <div class="absolute -bottom-6 -right-6 w-24 h-24 bg-tertiary/10 rounded-full blur-2xl pointer-events-none"></div>
+                            <div class="relative w-16 h-16 rounded-2xl bg-primary text-on-primary flex items-center justify-center shadow-lg group-hover:scale-110 group-hover:rotate-3 transition-all duration-300">
+                                <span class="material-symbols-outlined text-3xl icon-fill">menu_book</span>
+                            </div>
+                            <!-- Price tag -->
+                            <div class="absolute top-3 left-3 bg-white/95 backdrop-blur-sm border border-primary/20 rounded-full px-2.5 py-1 flex items-center gap-1 shadow-sm">
+                                <span class="text-[10px] line-through text-secondary/60">500</span>
+                                <span class="text-xs font-bold text-primary">{{ concours.price|floatformat:0 }} MRU</span>
+                            </div>
+                        </div>
+
+                        <!-- Body -->
+                        <div class="p-md flex-1 flex flex-col gap-3">
+                            <h4 class="font-headline-md text-headline-md font-bold text-on-surface text-base line-clamp-2 group-hover:text-primary transition-colors">
+                                {{ concours.name }}
+                            </h4>
+                            <p class="font-body-md text-body-md text-secondary text-sm line-clamp-2 flex-1">
+                                {{ concours.description|truncatechars:70 }}
+                            </p>
+
+                            <!-- Stats chips -->
+                            <div class="flex items-center gap-2 flex-wrap">
+                                <span class="inline-flex items-center gap-1 bg-surface-container-low border border-outline-variant/50 text-xs text-secondary font-bold px-2 py-1 rounded-lg">
+                                    <span class="material-symbols-outlined" style="font-size:14px;">quiz</span>
+                                    {{ concours.question_count }} سؤال
+                                </span>
+                                <span class="inline-flex items-center gap-1 bg-surface-container-low border border-outline-variant/50 text-xs text-secondary font-bold px-2 py-1 rounded-lg">
+                                    <span class="material-symbols-outlined" style="font-size:14px;">schedule</span>
+                                    {{ concours.duration_minutes }} د
+                                </span>
+                            </div>
+
+                            <!-- CTA -->
+                            <div class="mt-auto pt-3 border-t border-outline-variant/50 flex items-center justify-between">
+                                <span class="text-primary font-bold text-sm flex items-center gap-1 group-hover:gap-2 transition-all">
+                                    عرض التفاصيل
+                                    <span class="material-symbols-outlined" style="font-size:16px;">arrow_back</span>
+                                </span>
+                                <span class="w-9 h-9 rounded-xl bg-primary-container text-primary flex items-center justify-center group-hover:bg-primary group-hover:text-on-primary transition-colors">
+                                    <span class="material-symbols-outlined" style="font-size:18px;">visibility</span>
+                                </span>
+                            </div>
+                        </div>
+                    </a>
+                    {% endfor %}
+                </div>
+                {% else %}
+                <div class="bg-surface rounded-2xl p-lg border border-dashed border-outline-variant text-center">
+                    <div class="w-16 h-16 mx-auto mb-3 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center">
+                        <span class="material-symbols-outlined text-3xl">check_circle</span>
+                    </div>
+                    <p class="font-body-md text-body-md text-secondary">لا توجد مواد متاحة حالياً</p>
+                    <p class="font-label-md text-label-md text-secondary text-xs mt-1">أنت مشترك في جميع المواد المتاحة! 🎉</p>
+                </div>
+                {% endif %}
+            </section>
+        </div>
+
+        <!-- Right Column (Sidebar Widgets) -->
+        <div class="space-y-lg">
+            <!-- Daily Goal Widget -->
+            <div class="bg-surface rounded-2xl p-lg border border-outline-variant relative overflow-hidden">
+                <div class="absolute top-0 right-0 w-32 h-32 bg-primary-container rounded-full blur-3xl opacity-50 -mr-16 -mt-16 pointer-events-none"></div>
+                <div class="relative z-10 text-center flex flex-col items-center">
+                    <div class="w-16 h-16 bg-primary-container text-primary rounded-full flex items-center justify-center mb-md border-4 border-surface">
+                        <span class="material-symbols-outlined icon-fill text-3xl">target</span>
+                    </div>
+                    <h3 class="font-headline-md text-headline-md font-bold text-on-surface mb-xs text-lg">هدفك اليوم</h3>
+                    <p class="font-body-md text-body-md text-secondary mb-md">حل {{ daily_goal|default:20 }} سؤالاً</p>
+                    <div class="relative w-32 h-32 flex items-center justify-center mb-md">
+                        <svg class="w-full h-full transform -rotate-90" viewbox="0 0 36 36">
+                            <path class="text-surface-container-high" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-width="3"></path>
+                            <path class="text-primary" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-dasharray="{{ daily_progress|default:0 }}, 100" stroke-linecap="round" stroke-width="3"></path>
+                        </svg>
+                        <div class="absolute flex flex-col items-center">
+                            <span class="font-numeral-xl text-numeral-xl text-on-surface">{{ daily_questions_done|default:0 }}</span>
+                            <span class="text-xs text-secondary font-label-md">من {{ daily_goal|default:20 }}</span>
+                        </div>
+                    </div>
+                    <a href="{% url 'qcm' %}" class="w-full bg-surface-container-low border border-outline-variant text-on-surface hover:bg-surface-container py-xs px-md rounded-lg font-label-md text-label-md transition-colors font-bold text-center">
+                        أكمل هدفك
+                    </a>
+                </div>
+            </div>
+
+            <!-- Quick Stats -->
+            <div class="bg-surface rounded-2xl p-lg border border-outline-variant">
+                <h3 class="font-headline-md text-headline-md font-bold text-on-surface mb-md">إحصائيات سريعة</h3>
+                <div class="space-y-sm">
+                    <div class="flex justify-between items-center py-2 border-b border-outline-variant/50">
+                        <span class="font-body-md text-body-md text-secondary">إجمالي الأسئلة المحلولة</span>
+                        <span class="font-numeral-md text-numeral-md text-on-surface">{{ total_questions_solved|default:0 }}</span>
+                    </div>
+                    <div class="flex justify-between items-center py-2 border-b border-outline-variant/50">
+                        <span class="font-body-md text-body-md text-secondary">نسبة الإجابات الصحيحة</span>
+                        <span class="font-numeral-md text-numeral-md text-primary">{{ accuracy|default:0 }}%</span>
+                    </div>
+                    <div class="flex justify-between items-center py-2 border-b border-outline-variant/50">
+                        <span class="font-body-md text-body-md text-secondary">أيام التدريب المتواصلة</span>
+                        <span class="font-numeral-md text-numeral-md text-on-surface">{{ streak_days|default:0 }}</span>
+                    </div>
+                    <div class="flex justify-between items-center py-2">
+                        <span class="font-body-md text-body-md text-secondary">المستوى</span>
+                        <span class="font-label-md text-label-md text-primary font-bold">{{ user_level|default:'مبتدئ' }}</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- MODAL 1: 50% OFF (logic untouched) -->
+<!-- ============================================================ -->
+<div id="offer1Modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full shadow-2xl overflow-hidden max-h-[90vh] overflow-y-auto">
+        <div class="bg-gradient-to-l from-[#F59E0B] to-[#D97706] p-md text-white flex items-center justify-between sticky top-0 z-10">
+            <div class="flex items-center gap-2">
+                <span class="material-symbols-outlined icon-fill">local_fire_department</span>
+                <h3 class="font-headline-md text-headline-md font-bold">عرض الإطلاق 50%</h3>
+            </div>
+            <button onclick="closeOffer1()" class="text-white/80 hover:text-white">
+                <span class="material-symbols-outlined">close</span>
+            </button>
+        </div>
+
+        <div class="p-lg space-y-md">
+            <p class="text-sm text-secondary">اختر المادة التي تريد الاشتراك بها، وسنرسل طلبك مباشرة لفريق تمهيدي عبر واتساب.</p>
+
+            <div>
+                <label class="block font-label-md text-label-md text-on-surface mb-1">📚 المادة</label>
+                <select id="offer1Concours" class="w-full border border-outline-variant rounded-lg py-2 px-3 focus:outline-none focus:border-primary">
+                    <option value="">-- اختر مادة --</option>
+                    {% for c in available_concours %}
+                    <option value="{{ c.name }}">{{ c.name }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="bg-[#FEF3C7] rounded-lg p-3 text-sm text-[#92400e]">
+                <p><strong>👤 الاسم:</strong> {{ user.get_full_name|default:user.username }}</p>
+                <p><strong>📞 الهاتف:</strong> {{ user.phone_number|default:"غير محدد" }}</p>
+                <p><strong>💰 السعر:</strong> 200 MRU (بدلاً من 400 MRU)</p>
+            </div>
+
+            <div>
+                <div class="flex items-center gap-2 mb-2">
+                    <span class="material-symbols-outlined text-[#D97706] icon-fill" style="font-size:20px;">account_balance_wallet</span>
+                    <span class="font-label-md text-label-md text-on-surface font-bold">اختر طريقة الدفع وحوّل المبلغ:</span>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                    <div class="flex items-center gap-2 border border-outline-variant rounded-lg p-2 bg-surface">
+                        <div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center shrink-0 overflow-hidden border border-outline-variant">
+                            <img src="https://res.cloudinary.com/dobbzalqp/image/upload/v1784469744/rdhnjzqxyp4qmqsm40ck.png" alt="Bankily" loading="lazy" class="w-full h-full object-contain p-0.5">
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <div class="text-xs font-bold text-on-surface">بنكيلي / Bankily</div>
+                            <div class="font-mono text-sm text-primary font-bold cursor-pointer" style="direction:ltr;text-align:left;" onclick="copyPaymentNumber('31708835', this)">31708835</div>
+                        </div>
+                        <button type="button" onclick="copyPaymentNumber('31708835', this)" class="w-8 h-8 rounded-lg bg-primary-container text-primary flex items-center justify-center shrink-0 hover:bg-primary hover:text-white transition-colors" aria-label="نسخ الرقم">
+                            <span class="material-symbols-outlined" style="font-size:16px;">content_copy</span>
+                        </button>
+                    </div>
+
+                    <div class="flex items-center gap-2 border border-outline-variant rounded-lg p-2 bg-surface">
+                        <div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center shrink-0 overflow-hidden border border-outline-variant">
+                            <img src="https://res.cloudinary.com/dobbzalqp/image/upload/v1784469739/wftfghzhkm16ndfcpuud.avif" alt="Masrivi" loading="lazy" class="w-full h-full object-contain p-0.5">
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <div class="text-xs font-bold text-on-surface">مصرفي / Masrivi</div>
+                            <div class="font-mono text-sm text-primary font-bold cursor-pointer" style="direction:ltr;text-align:left;" onclick="copyPaymentNumber('31708835', this)">31708835</div>
+                        </div>
+                        <button type="button" onclick="copyPaymentNumber('31708835', this)" class="w-8 h-8 rounded-lg bg-primary-container text-primary flex items-center justify-center shrink-0 hover:bg-primary hover:text-white transition-colors" aria-label="نسخ الرقم">
+                            <span class="material-symbols-outlined" style="font-size:16px;">content_copy</span>
+                        </button>
+                    </div>
+
+                    <div class="flex items-center gap-2 border border-outline-variant rounded-lg p-2 bg-surface">
+                        <div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center shrink-0 overflow-hidden border border-outline-variant">
+                            <img src="https://res.cloudinary.com/dobbzalqp/image/upload/v1784469733/ay8ln66pk15asfkvp28h.jpg" alt="BIM Bank" loading="lazy" class="w-full h-full object-contain p-0.5">
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <div class="text-xs font-bold text-on-surface">بيم بانك / BIM</div>
+                            <div class="font-mono text-sm text-primary font-bold cursor-pointer" style="direction:ltr;text-align:left;" onclick="copyPaymentNumber('31708835', this)">31708835</div>
+                        </div>
+                        <button type="button" onclick="copyPaymentNumber('31708835', this)" class="w-8 h-8 rounded-lg bg-primary-container text-primary flex items-center justify-center shrink-0 hover:bg-primary hover:text-white transition-colors" aria-label="نسخ الرقم">
+                            <span class="material-symbols-outlined" style="font-size:16px;">content_copy</span>
+                        </button>
+                    </div>
+
+                    <div class="flex items-center gap-2 border border-outline-variant rounded-lg p-2 bg-surface">
+                        <div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center shrink-0 overflow-hidden border border-outline-variant">
+                            <img src="https://res.cloudinary.com/dobbzalqp/image/upload/v1789464497/yau8yruich0sebr18qax.jpg" alt="Sedad" loading="lazy" class="w-full h-full object-contain p-0.5">
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <div class="text-xs font-bold text-on-surface">سداد / Sedad</div>
+                            <div class="font-mono text-sm text-primary font-bold cursor-pointer" style="direction:ltr;text-align:left;" onclick="copyPaymentNumber('41882214', this)">41882214</div>
+                        </div>
+                        <button type="button" onclick="copyPaymentNumber('41882214', this)" class="w-8 h-8 rounded-lg bg-primary-container text-primary flex items-center justify-center shrink-0 hover:bg-primary hover:text-white transition-colors" aria-label="نسخ الرقم">
+                            <span class="material-symbols-outlined" style="font-size:16px;">content_copy</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <button onclick="sendOffer1()" class="w-full bg-[#25D366] hover:bg-[#128C7E] text-white py-3 rounded-xl font-bold flex items-center justify-center gap-2 transition-colors">
+                <span class="material-symbols-outlined fill-icon">send</span>
+                إرسال الطلب عبر واتساب
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- MODAL 2: PAY WHAT YOU CAN (logic untouched) -->
+<!-- ============================================================ -->
+<div id="offer2Modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full shadow-2xl overflow-hidden max-h-[90vh] overflow-y-auto">
+        <div class="bg-gradient-to-l from-emerald-500 to-emerald-600 p-md text-white flex items-center justify-between sticky top-0 z-10">
+            <div class="flex items-center gap-2">
+                <span class="material-symbols-outlined icon-fill">volunteer_activism</span>
+                <h3 class="font-headline-md text-headline-md font-bold">ادفع ما تستطيع</h3>
+            </div>
+            <button onclick="closeOffer2()" class="text-white/80 hover:text-white">
+                <span class="material-symbols-outlined">close</span>
+            </button>
+        </div>
+
+        <div class="p-lg space-y-md">
+            <p class="text-sm text-secondary">أخبرنا بالمبلغ الذي تستطيع دفعه (الحد الأدنى 150 MRU) وسنتواصل معك.</p>
+
+            <div>
+                <label class="block font-label-md text-label-md text-on-surface mb-1">📚 المادة</label>
+                <select id="offer2Concours" class="w-full border border-outline-variant rounded-lg py-2 px-3 focus:outline-none focus:border-emerald-500">
+                    <option value="">-- اختر مادة --</option>
+                    {% for c in available_concours %}
+                    <option value="{{ c.name }}">{{ c.name }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div>
+                <label class="block font-label-md text-label-md text-on-surface mb-1">💰 المبلغ (MRU)</label>
+                <input type="number" id="offer2Amount" min="150" value="150"
+                       class="w-full border border-outline-variant rounded-lg py-2 px-3 focus:outline-none focus:border-emerald-500"
+                       placeholder="الحد الأدنى 150">
+                <p class="text-xs text-secondary mt-1">الحد الأدنى 150 MRU</p>
+            </div>
+
+            <div class="bg-emerald-50 rounded-lg p-3 text-sm text-emerald-800">
+                <p><strong>👤 الاسم:</strong> {{ user.get_full_name|default:user.username }}</p>
+                <p><strong>📞 الهاتف:</strong> {{ user.phone_number|default:"غير محدد" }}</p>
+            </div>
+
+            <div>
+                <div class="flex items-center gap-2 mb-2">
+                    <span class="material-symbols-outlined text-emerald-600 icon-fill" style="font-size:20px;">account_balance_wallet</span>
+                    <span class="font-label-md text-label-md text-on-surface font-bold">اختر طريقة الدفع وحوّل المبلغ:</span>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                    <div class="flex items-center gap-2 border border-outline-variant rounded-lg p-2 bg-surface">
+                        <div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center shrink-0 overflow-hidden border border-outline-variant">
+                            <img src="https://res.cloudinary.com/dobbzalqp/image/upload/v1784469744/rdhnjzqxyp4qmqsm40ck.png" alt="Bankily" loading="lazy" class="w-full h-full object-contain p-0.5">
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <div class="text-xs font-bold text-on-surface">بنكيلي / Bankily</div>
+                            <div class="font-mono text-sm text-primary font-bold cursor-pointer" style="direction:ltr;text-align:left;" onclick="copyPaymentNumber('31708835', this)">31708835</div>
+                        </div>
+                        <button type="button" onclick="copyPaymentNumber('31708835', this)" class="w-8 h-8 rounded-lg bg-primary-container text-primary flex items-center justify-center shrink-0 hover:bg-primary hover:text-white transition-colors" aria-label="نسخ الرقم">
+                            <span class="material-symbols-outlined" style="font-size:16px;">content_copy</span>
+                        </button>
+                    </div>
+
+                    <div class="flex items-center gap-2 border border-outline-variant rounded-lg p-2 bg-surface">
+                        <div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center shrink-0 overflow-hidden border border-outline-variant">
+                            <img src="https://res.cloudinary.com/dobbzalqp/image/upload/v1784469739/wftfghzhkm16ndfcpuud.avif" alt="Masrivi" loading="lazy" class="w-full h-full object-contain p-0.5">
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <div class="text-xs font-bold text-on-surface">مصرفي / Masrivi</div>
+                            <div class="font-mono text-sm text-primary font-bold cursor-pointer" style="direction:ltr;text-align:left;" onclick="copyPaymentNumber('31708835', this)">31708835</div>
+                        </div>
+                        <button type="button" onclick="copyPaymentNumber('31708835', this)" class="w-8 h-8 rounded-lg bg-primary-container text-primary flex items-center justify-center shrink-0 hover:bg-primary hover:text-white transition-colors" aria-label="نسخ الرقم">
+                            <span class="material-symbols-outlined" style="font-size:16px;">content_copy</span>
+                        </button>
+                    </div>
+
+                    <div class="flex items-center gap-2 border border-outline-variant rounded-lg p-2 bg-surface">
+                        <div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center shrink-0 overflow-hidden border border-outline-variant">
+                            <img src="https://res.cloudinary.com/dobbzalqp/image/upload/v1784469733/ay8ln66pk15asfkvp28h.jpg" alt="BIM Bank" loading="lazy" class="w-full h-full object-contain p-0.5">
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <div class="text-xs font-bold text-on-surface">بيم بانك / BIM</div>
+                            <div class="font-mono text-sm text-primary font-bold cursor-pointer" style="direction:ltr;text-align:left;" onclick="copyPaymentNumber('31708835', this)">31708835</div>
+                        </div>
+                        <button type="button" onclick="copyPaymentNumber('31708835', this)" class="w-8 h-8 rounded-lg bg-primary-container text-primary flex items-center justify-center shrink-0 hover:bg-primary hover:text-white transition-colors" aria-label="نسخ الرقم">
+                            <span class="material-symbols-outlined" style="font-size:16px;">content_copy</span>
+                        </button>
+                    </div>
+
+                    <div class="flex items-center gap-2 border border-outline-variant rounded-lg p-2 bg-surface">
+                        <div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center shrink-0 overflow-hidden border border-outline-variant">
+                            <img src="https://res.cloudinary.com/dobbzalqp/image/upload/v1789464497/yau8yruich0sebr18qax.jpg" alt="Sedad" loading="lazy" class="w-full h-full object-contain p-0.5">
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <div class="text-xs font-bold text-on-surface">سداد / Sedad</div>
+                            <div class="font-mono text-sm text-primary font-bold cursor-pointer" style="direction:ltr;text-align:left;" onclick="copyPaymentNumber('41882214', this)">41882214</div>
+                        </div>
+                        <button type="button" onclick="copyPaymentNumber('41882214', this)" class="w-8 h-8 rounded-lg bg-primary-container text-primary flex items-center justify-center shrink-0 hover:bg-primary hover:text-white transition-colors" aria-label="نسخ الرقم">
+                            <span class="material-symbols-outlined" style="font-size:16px;">content_copy</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <button onclick="sendOffer2()" class="w-full bg-[#25D366] hover:bg-[#128C7E] text-white py-3 rounded-xl font-bold flex items-center justify-center gap-2 transition-colors">
+                <span class="material-symbols-outlined fill-icon">send</span>
+                إرسال الطلب عبر واتساب
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- Copy toast -->
+<div id="dashCopyToast" class="fixed bottom-6 left-1/2 -translate-x-1/2 translate-y-4 bg-emerald-700 text-white px-5 py-2.5 rounded-full text-sm font-bold shadow-2xl opacity-0 pointer-events-none transition-all z-[10000] flex items-center gap-2">
+    <span class="material-symbols-outlined icon-fill" style="font-size:18px;">check_circle</span>
+    <span>تم النسخ!</span>
+</div>
+
+<!-- ============================================================ -->
+<!-- JAVASCRIPT (Offers + Copy) — UNTOUCHED -->
+<!-- ============================================================ -->
+<script>
+    const WA_NUMBER = "{{ whatsapp_number|default:'22231708835' }}";
+    const USER_NAME = "{{ user.get_full_name|default:user.username|escapejs }}";
+    const USER_PHONE = "{{ user.phone_number|default:'غير محدد'|escapejs }}";
+
+    function copyPaymentNumber(number, btnElement) {
+        const text = String(number);
+
+        function showToast() {
+            const toast = document.getElementById('dashCopyToast');
+            if (!toast) return;
+            toast.classList.remove('opacity-0', 'translate-y-4');
+            toast.classList.add('opacity-100', 'translate-y-0');
+            clearTimeout(window._dashCopyToastTimer);
+            window._dashCopyToastTimer = setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-4');
+                toast.classList.remove('opacity-100', 'translate-y-0');
+            }, 1800);
+        }
+
+        function markCopied(btn) {
+            if (!btn) return;
+            const original = btn.innerHTML;
+            btn.innerHTML = '<span class="material-symbols-outlined" style="font-size:16px;">check</span>';
+            btn.classList.add('bg-emerald-500', 'text-white');
+            setTimeout(() => {
+                btn.innerHTML = original;
+                btn.classList.remove('bg-emerald-500', 'text-white');
+            }, 1800);
+        }
+
+        function findBtn(el) {
+            if (!el) return null;
+            if (el.tagName === 'BUTTON') return el;
+            const card = el.closest('.flex.items-center');
+            return card ? card.querySelector('button') : null;
+        }
+
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(() => {
+                showToast();
+                markCopied(findBtn(btnElement));
+            }).catch(() => fallbackCopy(text));
+        } else {
+            fallbackCopy(text);
+        }
+
+        function fallbackCopy(txt) {
+            try {
+                const ta = document.createElement('textarea');
+                ta.value = txt;
+                ta.style.position = 'fixed';
+                ta.style.opacity = '0';
+                document.body.appendChild(ta);
+                ta.select();
+                document.execCommand('copy');
+                document.body.removeChild(ta);
+                showToast();
+                markCopied(findBtn(btnElement));
+            } catch (e) {
+                console.warn('Copy failed', e);
+            }
+        }
+    }
+
+    function openOffer1() {
+        const m = document.getElementById('offer1Modal');
+        m.classList.remove('hidden');
+        m.classList.add('flex');
+    }
+    function closeOffer1() {
+        const m = document.getElementById('offer1Modal');
+        m.classList.add('hidden');
+        m.classList.remove('flex');
+    }
+    function sendOffer1() {
+        const concours = document.getElementById('offer1Concours').value;
+        if (!concours) { alert('يرجى اختيار المادة'); return; }
+        const msg =
+            "🔥 عرض الإطلاق 50% — أول 10 مشتركين فقط\n\n" +
+            "👤 الاسم: " + USER_NAME + "\n" +
+            "📞 رقم الهاتف: " + USER_PHONE + "\n" +
+            "📚 المادة: " + concours + "\n" +
+            "💰 المبلغ: 200 MRU (بدلاً من 400 MRU)\n\n" +
+            "مرفق إيصال الدفع.";
+        const url = "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(msg);
+        window.open(url, "_blank");
+        closeOffer1();
+    }
+
+    function openOffer2() {
+        const m = document.getElementById('offer2Modal');
+        m.classList.remove('hidden');
+        m.classList.add('flex');
+    }
+    function closeOffer2() {
+        const m = document.getElementById('offer2Modal');
+        m.classList.add('hidden');
+        m.classList.remove('flex');
+    }
+    function sendOffer2() {
+        const concours = document.getElementById('offer2Concours').value;
+        const amount = parseFloat(document.getElementById('offer2Amount').value || 0);
+        if (!concours) { alert('يرجى اختيار المادة'); return; }
+        if (!amount || amount < 150) { alert('الحد الأدنى هو 150 MRU'); return; }
+        const msg =
+            "💚 عرض \"ادفع ما تستطيع\" (الحد الأدنى 150 MRU)\n\n" +
+            "👤 الاسم: " + USER_NAME + "\n" +
+            "📞 رقم الهاتف: " + USER_PHONE + "\n" +
+            "📚 المادة: " + concours + "\n" +
+            "💰 المبلغ المدفوع: " + amount + " MRU\n\n" +
+            "مرفق إيصال الدفع.";
+        const url = "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(msg);
+        window.open(url, "_blank");
+        closeOffer2();
+    }
+
+    ['offer1Modal', 'offer2Modal'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.addEventListener('click', e => {
+            if (e.target === el) {
+                el.classList.add('hidden');
+                el.classList.remove('flex');
+            }
+        });
+    });
+</script>
+
+<!-- ============================================================ -->
+<!-- ✅ NOTIFICATION ACTIVATION LOGIC (UNTOUCHED) -->
+<!-- ============================================================ -->
+<script>
+(function () {
+    'use strict';
+
+    const BANNER_ID = 'notifActivationBanner';
+    const DISMISS_KEY = 'nje7_notif_banner_dismissed_v2';
+    const DEBUG = true;
+
+    function log(...args) {
+        if (DEBUG) console.log('[Temhidi Notif]', ...args);
+    }
+
+    function shouldShowBanner() {
+        if (!('Notification' in window)) {
+            log('Browser does not support Notification API');
+            return false;
+        }
+        if (Notification.permission === 'granted') {
+            log('Permission already granted — hiding banner');
+            return false;
+        }
+        const until = parseInt(localStorage.getItem(DISMISS_KEY + '_until') || '0', 10);
+        if (until && Date.now() < until) {
+            log('Dismissed until', new Date(until).toLocaleString());
+            return false;
+        }
+        if (localStorage.getItem(DISMISS_KEY) === 'granted') {
+            log('Permanently dismissed (granted before)');
+            return false;
+        }
+        log('Banner SHOULD show. Current permission:', Notification.permission);
+        return true;
+    }
+
+    function showBanner() {
+        const b = document.getElementById(BANNER_ID);
+        if (!b) { log('ERROR: Banner element not found'); return; }
+        b.classList.remove('hidden');
+        b.style.opacity = '0';
+        b.style.transform = 'translateY(8px)';
+        b.style.transition = 'opacity .4s ease, transform .4s ease';
+        requestAnimationFrame(() => {
+            b.style.opacity = '1';
+            b.style.transform = 'translateY(0)';
+        });
+        log('Banner shown ✓');
+    }
+
+    function hideBanner() {
+        const b = document.getElementById(BANNER_ID);
+        if (b) b.classList.add('hidden');
+    }
+
+    window.activateNotifsNow = function () {
+        log('activateNotifsNow() clicked');
+
+        if (!('Notification' in window)) {
+            alert('متصفحك لا يدعم الإشعارات. جرّب Chrome أو Firefox أو Safari.');
+            return;
+        }
+
+        if (Notification.permission === 'denied') {
+            hideBanner();
+            localStorage.setItem(DISMISS_KEY, 'denied');
+            showActivationToast(
+                '⚠️ الإشعارات محظورة. من إعدادات المتصفح → الموقع → الإشعارات → اسمح.',
+                'error'
+            );
+            return;
+        }
+
+        Notification.requestPermission().then(function (perm) {
+            log('Permission result:', perm);
+
+            if (perm === 'granted') {
+                hideBanner();
+                localStorage.setItem(DISMISS_KEY, 'granted');
+                showActivationToast('✅ تم تفعيل الإشعارات بنجاح! ستصلك كل العروض الجديدة.');
+
+                try {
+                    new Notification('🎉 تم تفعيل إشعارات تمهيدي!', {
+                        body: 'ستصلك العروض الجديدة والمواد فور نزولها.',
+                        icon: 'https://res.cloudinary.com/dobbzalqp/image/upload/v1794746301/btnhrwqkgkwvmdlprr13.jpg',
+                        dir: 'rtl',
+                        lang: 'ar',
+                    });
+                } catch (e) {
+                    log('Test notification failed:', e);
+                }
+            } else if (perm === 'denied') {
+                hideBanner();
+                localStorage.setItem(DISMISS_KEY, 'denied');
+                showActivationToast(
+                    '⚠️ تم رفض الإشعارات. يمكنك تفعيلها من إعدادات المتصفح لاحقاً.',
+                    'error'
+                );
+            }
+        }).catch(function (err) {
+            log('requestPermission error:', err);
+            showActivationToast('حدث خطأ أثناء تفعيل الإشعارات.', 'error');
+        });
+    };
+
+    window.dismissNotifActivation = function () {
+        log('dismissNotifActivation() clicked');
+        hideBanner();
+        const threeDays = 3 * 24 * 60 * 60 * 1000;
+        localStorage.setItem(DISMISS_KEY, '1');
+        localStorage.setItem(DISMISS_KEY + '_until', String(Date.now() + threeDays));
+    };
+
+    function showActivationToast(msg, kind) {
+        let toast = document.getElementById('notifActivationToast');
+        if (!toast) {
+            toast = document.createElement('div');
+            toast.id = 'notifActivationToast';
+            document.body.appendChild(toast);
+        }
+        const color = kind === 'error' ? 'bg-error' : 'bg-emerald-600';
+        toast.className =
+            'fixed top-20 left-1/2 -translate-x-1/2 z-[9999] px-5 py-3 rounded-xl ' +
+            'text-white text-sm font-bold shadow-2xl transition-all flex items-center gap-2 max-w-md ' + color;
+        toast.innerHTML =
+            '<span class="material-symbols-outlined icon-fill" style="font-size:18px;">' +
+            (kind === 'error' ? 'error' : 'check_circle') +
+            '</span><span>' + msg + '</span>';
+
+        toast.style.opacity = '0';
+        toast.style.transform = 'translate(-50%, -16px)';
+        requestAnimationFrame(function () {
+            toast.style.opacity = '1';
+            toast.style.transform = 'translate(-50%, 0)';
+        });
+
+        setTimeout(function () {
+            toast.style.opacity = '0';
+            toast.style.transform = 'translate(-50%, -16px)';
+            setTimeout(function () { toast.remove(); }, 500);
+        }, 4000);
+    }
+
+    function boot() {
+        log('Boot running');
+        const until = parseInt(localStorage.getItem(DISMISS_KEY + '_until') || '0', 10);
+        if (until && Date.now() > until) {
+            localStorage.removeItem(DISMISS_KEY);
+            localStorage.removeItem(DISMISS_KEY + '_until');
+            log('Cleared expired dismissal');
+        }
+        if (shouldShowBanner()) {
+            setTimeout(showBanner, 1500);
+        }
+        if ('permissions' in navigator && navigator.permissions.query) {
+            try {
+                navigator.permissions.query({ name: 'notifications' }).then(function (status) {
+                    status.onchange = function () {
+                        log('Permission changed to:', Notification.permission);
+                        if (Notification.permission === 'granted') hideBanner();
+                    };
+                });
+            } catch (e) { /* Firefox */ }
+        }
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', boot);
+    } else {
+        boot();
+    }
+})();
+</script>
+{% endblock %}

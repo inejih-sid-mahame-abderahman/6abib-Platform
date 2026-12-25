@@ -1,0 +1,858 @@
+{% extends 'admin/admin_base.html' %}
+{% load static %}
+
+{% block title %}إدارة المدفوعات | Temhidi Admin{% endblock %}
+
+{% block content %}
+<style>
+    .search-result { transition: all 0.2s ease; cursor: pointer; border: 1px solid #e1e2ed; }
+    .search-result:hover { border-color: #006948; background: #eff4ff; }
+    .search-result.selected { border-color: #006948; background: #e5eeff; }
+    .stat-box { transition: all 0.3s ease; }
+    .stat-box:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.06); }
+    .upload-preview {
+        border: 2px dashed #c3c6d7; border-radius: 12px; padding: 20px; text-align: center;
+        transition: all 0.3s ease; cursor: pointer; min-height: 120px;
+        display: flex; flex-direction: column; align-items: center; justify-content: center;
+    }
+    .upload-preview:hover { border-color: #006948; background: #eff4ff; }
+    .upload-preview.has-image { border-color: #006948; background: #eff4ff; }
+    .upload-preview img { max-height: 150px; max-width: 100%; border-radius: 8px; object-fit: contain; }
+    .upload-status.success { color: #006948; }
+    .upload-status.error { color: #ba1a1a; }
+    .package-card {
+        transition: all 0.3s ease; cursor: pointer;
+        border: 2px solid transparent; position: relative;
+    }
+    .package-card:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.05); }
+    .package-card.selected { border-color: #006948; background: #eff4ff; }
+    .package-card .check-mark {
+        position: absolute; top: 8px; right: 8px; width: 24px; height: 24px;
+        border-radius: 50%; background: #006948; color: white;
+        display: none; align-items: center; justify-content: center; font-size: 14px;
+    }
+    .package-card.selected .check-mark { display: flex; }
+    .discount-badge {
+        background: linear-gradient(135deg, #F59E0B, #D97706); color: white;
+        font-size: 10px; font-weight: 700; padding: 2px 8px;
+        border-radius: 20px; display: inline-block; margin-right: 6px;
+    }
+    .custom-badge {
+        background: linear-gradient(135deg, #6366F1, #4F46E5); color: white;
+        font-size: 10px; font-weight: 700; padding: 2px 8px;
+        border-radius: 20px; display: inline-block; margin-right: 6px;
+    }
+    .custom-price-input {
+        border: 2px solid #6366F1; border-radius: 8px; padding: 6px 10px;
+        font-weight: 700; color: #4F46E5; width: 100%; text-align: center;
+        font-size: 16px; outline: none;
+    }
+    .custom-price-input:focus { border-color: #4F46E5; box-shadow: 0 0 0 3px rgba(99,102,241,0.15); }
+
+    /* ==== NEW: TABS ==== */
+    .tab-bar {
+        display: flex; gap: 6px; padding: 6px;
+        background: #eef0f3; border-radius: 12px;
+    }
+    .tab-btn {
+        flex: 1; padding: 10px 14px; border-radius: 8px;
+        font-weight: 600; font-size: 14px; cursor: pointer;
+        transition: all 0.2s ease; background: transparent;
+        color: #5f6470; border: none; outline: none;
+        display: flex; align-items: center; justify-content: center; gap: 6px;
+    }
+    .tab-btn:hover { color: #006948; }
+    .tab-btn.active { background: white; color: #006948; box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
+
+    /* ==== NEW: SPECIALITY DURATION CARDS ==== */
+    .duration-card {
+        border: 2px solid #e1e2ed; border-radius: 12px; padding: 16px;
+        text-align: center; cursor: pointer; transition: all 0.2s ease;
+        position: relative; display: block;
+    }
+    .duration-card:hover { border-color: #006948; background: #f6fefb; }
+    .duration-card.selected { border-color: #006948; background: #eff4ff; }
+    .duration-card input[type="radio"] { position: absolute; opacity: 0; pointer-events: none; }
+    .duration-card .duration-price { font-size: 22px; font-weight: 800; color: #006948; }
+    .duration-card .duration-label { font-size: 13px; color: #5f6470; margin-top: 2px; }
+    .duration-card .duration-savings {
+        font-size: 11px; color: #059669; font-weight: 700; margin-top: 4px;
+    }
+</style>
+
+<!-- Page Header -->
+<div class="flex justify-between items-end mb-lg">
+    <div>
+        <h2 class="font-headline-md text-headline-md text-on-surface mb-1">إدارة المدفوعات</h2>
+        <p class="font-body-md text-on-surface-variant">تسجيل الاشتراكات، مراجعة الحوالات، ومتابعة الإيرادات.</p>
+    </div>
+</div>
+
+<!-- Stats Grid -->
+<div class="grid grid-cols-1 md:grid-cols-4 gap-sm mb-lg">
+    <div class="stat-box bg-surface-container-lowest border border-outline-variant rounded-xl p-md">
+        <p class="text-sm text-secondary font-label-md text-label-md">إجمالي النقاط المباعة</p>
+        <p class="text-2xl font-bold text-primary font-numeral-xl">{{ stats.total_credits_sold|default:0 }}</p>
+    </div>
+    <div class="stat-box bg-surface-container-lowest border border-outline-variant rounded-xl p-md">
+        <p class="text-sm text-secondary font-label-md text-label-md">مستخدمين لديهم رصيد</p>
+        <p class="text-2xl font-bold text-secondary font-numeral-xl">{{ stats.total_users_with_credits|default:0 }}</p>
+    </div>
+    <div class="stat-box bg-surface-container-lowest border border-outline-variant rounded-xl p-md">
+        <p class="text-sm text-secondary font-label-md text-label-md">طلبات اليوم</p>
+        <p class="text-2xl font-bold text-tertiary font-numeral-xl">{{ stats.today_orders|default:0 }}</p>
+    </div>
+    <div class="stat-box bg-surface-container-lowest border border-outline-variant rounded-xl p-md">
+        <p class="text-sm text-secondary font-label-md text-label-md">إجمالي المدفوعات</p>
+        <p class="text-2xl font-bold text-primary font-numeral-xl">{{ stats.total_payments|default:0 }}</p>
+    </div>
+</div>
+
+<!-- Two Column Layout -->
+<div class="grid grid-cols-1 lg:grid-cols-5 gap-md">
+    <!-- Left: Search & Add -->
+    <div class="lg:col-span-3 space-y-md">
+        <!-- Search User -->
+        <div class="bg-surface-container-lowest rounded-xl border border-outline-variant p-lg">
+            <h3 class="font-headline-md text-headline-md text-on-surface mb-md">🔍 البحث عن مستخدم</h3>
+            <div class="flex gap-3">
+                <input type="text" id="userSearch" placeholder="ابحث بالاسم، البريد الإلكتروني أو رقم الهاتف..."
+                       class="flex-1 border border-outline-variant rounded-xl px-4 py-2 focus:ring-2 focus:ring-primary outline-none font-body-md"
+                       onkeyup="searchUser(this.value)">
+                <button class="px-4 py-2 bg-primary text-on-primary rounded-xl font-bold hover:bg-primary-container transition-colors" onclick="searchUser(document.getElementById('userSearch').value)">
+                    بحث
+                </button>
+            </div>
+
+            <!-- Search Results -->
+            <div id="searchResults" class="mt-4 space-y-2 max-h-60 overflow-y-auto">
+                <p class="text-sm text-secondary text-center py-4 font-body-md">ابحث عن مستخدم لبدء إضافة الرصيد</p>
+            </div>
+
+            <!-- Selected User -->
+            <div id="selectedUser" class="mt-4 hidden">
+                <div class="bg-primary/5 border border-primary/20 rounded-xl p-4 flex items-center justify-between">
+                    <div>
+                        <p class="font-bold text-on-surface font-body-md" id="selectedUserName">-</p>
+                        <p class="text-sm text-secondary font-body-md" id="selectedUserEmail">-</p>
+                        <p class="text-sm text-secondary font-body-md" id="selectedUserPhone">-</p>
+                        <p class="text-sm text-primary font-bold mt-1 font-body-md">الرصيد الحالي: <span id="selectedUserBalance">0</span> نقطة</p>
+                    </div>
+                    <button onclick="clearSelected()" class="text-error hover:text-error-container">
+                        <span class="material-symbols-outlined">close</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ═══════ TABS: Subject Access | Speciality Access ═══════ -->
+        <div class="bg-surface-container-lowest rounded-xl border border-outline-variant p-lg">
+            <div class="tab-bar mb-md">
+                <button type="button" class="tab-btn active" data-tab="subject" onclick="switchTab('subject')">
+                    <span class="material-symbols-outlined text-[18px]">menu_book</span>
+                    الوصول بالمواد
+                </button>
+                <button type="button" class="tab-btn" data-tab="speciality" onclick="switchTab('speciality')">
+                    <span class="material-symbols-outlined text-[18px]">school</span>
+                    الوصول بالتخصصات
+                </button>
+            </div>
+
+            <!-- ═══════ TAB 1: SUBJECT ACCESS (EXISTING FORM — UNCHANGED) ═══════ -->
+            <div id="subjectFormContainer">
+                <h3 class="font-headline-md text-headline-md text-on-surface mb-md">➕ إضافة رصيد لمادة</h3>
+                <form method="POST" action="{% url 'admin_payment_create' %}" enctype="multipart/form-data" id="paymentForm">
+                    {% csrf_token %}
+                    <input type="hidden" name="user_id" id="userId">
+                    <input type="hidden" name="screenshot_url" id="screenshotUrl">
+                    <input type="hidden" name="order_id" id="orderId">
+                    <input type="hidden" name="action" id="formAction" value="add">
+                    <input type="hidden" name="access_type" value="subject">
+
+                    <!-- Price Selection -->
+                    <div class="mb-md">
+                        <label class="block font-label-md text-label-md text-on-surface mb-2">اختر السعر</label>
+                        <div class="grid grid-cols-3 gap-3">
+                            <div class="package-card border border-outline-variant rounded-xl p-3 text-center cursor-pointer" onclick="selectPrice('full', 150)">
+                                <div class="check-mark">✓</div>
+                                <p class="font-numeral-md text-numeral-md text-on-surface font-bold">150 MRU</p>
+                                <p class="font-label-md text-label-md text-secondary text-xs mt-1">السعر العادي</p>
+                                <span class="text-xs text-secondary">بدون خصم</span>
+                            </div>
+                            <div class="package-card border-2 border-[#F59E0B] rounded-xl p-3 text-center cursor-pointer relative" onclick="selectPrice('discount', 75)">
+                                <div class="check-mark">✓</div>
+                                <div class="absolute -top-2 -right-2">
+                                    <span class="discount-badge">-50%</span>
+                                </div>
+                                <p class="font-numeral-md text-numeral-md text-[#059669] font-bold">75 MRU</p>
+                                <p class="font-label-md text-label-md text-secondary text-xs mt-1">عرض خاص</p>
+                                <span class="text-xs text-secondary line-through">150 MRU</span>
+                                <span class="text-xs text-[#059669] font-bold mr-1 block">وفر 75 MRU</span>
+                            </div>
+                            <div class="package-card border-2 border-[#6366F1] rounded-xl p-3 text-center cursor-pointer relative" onclick="selectPrice('custom', 0)">
+                                <div class="check-mark">✓</div>
+                                <div class="absolute -top-2 -right-2">
+                                    <span class="custom-badge">مخصص</span>
+                                </div>
+                                <p class="font-numeral-md text-numeral-md text-[#4F46E5] font-bold">سعر مخصص</p>
+                                <p class="font-label-md text-label-md text-secondary text-xs mt-1">لعميل محدد</p>
+                                <span class="text-xs text-secondary">أي مبلغ</span>
+                            </div>
+                        </div>
+
+                        <div id="customPriceWrapper" class="mt-3 hidden">
+                            <label class="block font-label-md text-label-md text-[#4F46E5] mb-1">
+                                💰 أدخل السعر المخصص لهذا العميل
+                            </label>
+                            <input type="number" id="customPriceInput" step="0.01" min="0"
+                                   class="custom-price-input"
+                                   placeholder="مثال: 100 أو 300"
+                                   oninput="updateCustomPrice(this.value)">
+                        </div>
+
+                        <input type="hidden" id="priceType" name="price_type" value="full">
+                        <input type="hidden" id="discountApplied" name="discount_applied" value="0">
+                    </div>
+
+                    <!-- Subject Selection -->
+                    <div class="mb-md">
+                        <label class="block font-label-md text-label-md text-on-surface mb-1">اختيار المادة</label>
+                        <div class="relative">
+                            <select id="concoursSelect" name="concours" class="w-full bg-surface-container-lowest border border-outline-variant rounded-lg py-2 px-3 appearance-none focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary font-body-md text-on-surface pr-3 pl-8">
+                                <option disabled selected value="">اختر مادة...</option>
+                                {% for concours in concours %}
+                                <option value="{{ concours.id }}" data-price="{{ concours.price }}">{{ concours.name }} - {{ concours.price }} MRU</option>
+                                {% endfor %}
+                            </select>
+                            <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant pointer-events-none">expand_more</span>
+                        </div>
+                    </div>
+
+                    <!-- Amount -->
+                    <div class="mb-md">
+                        <label class="block font-label-md text-label-md text-on-surface mb-1">المبلغ (أوقية جديدة)</label>
+                        <div class="relative">
+                            <input type="number" id="amountInput" name="amount" step="0.01" min="0" class="w-full bg-surface-container-lowest border border-outline-variant rounded-lg py-2 px-3 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary font-body-md text-on-surface" placeholder="0.00"/>
+                            <div id="discountBadge" class="hidden absolute left-3 top-1/2 -translate-y-1/2 bg-[#FEF3C7] text-[#D97706] text-xs font-bold px-2 py-1 rounded-full">خصم 50%</div>
+                            <div id="customBadge" class="hidden absolute left-3 top-1/2 -translate-y-1/2 bg-[#E0E7FF] text-[#4F46E5] text-xs font-bold px-2 py-1 rounded-full">سعر مخصص</div>
+                        </div>
+                        <p id="priceNote" class="text-xs text-secondary mt-1 font-label-md">⚠️ السعر العادي: <span id="fullPriceDisplay">150</span> MRU | الخصم: <span id="discountDisplay">0</span> MRU</p>
+                    </div>
+
+                    <!-- Payment Method -->
+                    <div class="mb-md">
+                        <label class="block font-label-md text-label-md text-on-surface mb-1">طريقة الدفع</label>
+                        <select name="payment_method" id="paymentMethod" class="w-full bg-surface-container-lowest border border-outline-variant rounded-lg py-2 px-3 appearance-none focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary font-body-md text-on-surface">
+                            <option value="BANKILY">🏦 Bankily</option>
+                            <option value="MASRVI">💳 Masrvi</option>
+                            <option value="BIM">🏛️ BIM</option>
+                            <option value="SEDAD">💻 Sedad</option>
+                            <option value="BAMIS">🏦 Bamis</option>
+                            <option value="AMANETY">🏦 Amanety</option>
+                        </select>
+                    </div>
+
+                    <!-- Transaction Reference -->
+                    <div class="mb-md">
+                        <label class="block font-label-md text-label-md text-on-surface mb-1">رقم العملية (اختياري)</label>
+                        <input type="text" name="transaction_reference" class="w-full bg-surface-container-lowest border border-outline-variant rounded-lg py-2 px-3 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary font-body-md text-on-surface" placeholder="رقم العملية"/>
+                    </div>
+
+                    <!-- Screenshot Upload -->
+                    <div class="mb-md">
+                        <label class="block font-label-md text-label-md text-on-surface mb-1">📷 إيصال الدفع (مطلوب)</label>
+                        <div class="upload-preview" id="uploadPreview" onclick="document.getElementById('screenshotInput').click()">
+                            <div class="upload-placeholder" id="uploadPlaceholder">
+                                <span class="material-symbols-outlined text-4xl text-on-surface-variant">cloud_upload</span>
+                                <p class="font-body-md text-on-surface-variant">اضغط لرفع لقطة الشاشة</p>
+                                <p class="text-xs text-secondary mt-1 font-label-md">صيغ مدعومة: JPG, PNG, GIF, WEBP (حتى 10MB)</p>
+                            </div>
+                            <div id="uploadImageContainer" style="display: none;">
+                                <img id="uploadPreviewImage" src="" alt="لقطة شاشة الدفع" />
+                            </div>
+                            <div class="upload-progress" id="uploadProgress" style="display: none;">
+                                <div class="w-full bg-surface-container-high rounded-full h-2 mt-2">
+                                    <div class="bg-primary h-2 rounded-full transition-all duration-300" id="uploadProgressFill" style="width: 0%"></div>
+                                </div>
+                                <div class="upload-status mt-1 font-label-md text-label-md" id="uploadStatus">جاري الرفع...</div>
+                            </div>
+                        </div>
+                        <input type="file" id="screenshotInput" accept="image/*" style="display: none;">
+                    </div>
+
+                    <!-- Notes -->
+                    <div class="mb-md">
+                        <label class="block font-label-md text-label-md text-on-surface mb-1">ملاحظات</label>
+                        <textarea name="notes" id="noteInput" rows="3" class="w-full bg-surface-container-lowest border border-outline-variant rounded-lg py-2 px-3 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary font-body-md text-on-surface" placeholder="ملاحظات إدارية..."></textarea>
+                    </div>
+
+                    <div class="p-4 rounded-xl border border-[#25D366]/30 bg-[#25D366]/5 mb-md">
+                        <p class="text-sm text-secondary flex items-center gap-2 font-body-md">
+                            <span class="text-2xl">📱</span>
+                            <span>تأكد من استلام لقطة الشاشة على واتساب <strong>+222 31 70 88 35</strong> قبل تأكيد الدفع</span>
+                        </p>
+                    </div>
+
+                    <button type="submit" class="w-full bg-primary text-on-primary hover:bg-primary-container py-2 px-4 rounded-lg font-label-md text-label-md font-semibold transition-colors mt-2" id="submitBtn">
+                        ✅ منح الوصول للمادة
+                    </button>
+                </form>
+            </div>
+
+            <!-- ═══════ TAB 2: SPECIALITY ACCESS (NEW FORM) ═══════ -->
+            <div id="specialityFormContainer" class="hidden">
+                <h3 class="font-headline-md text-headline-md text-on-surface mb-md">🎓 إضافة رصيد لتخصص كامل</h3>
+                <p class="text-sm text-secondary mb-md font-body-md">
+                    يمنح هذا الخيار الوصول إلى <strong>جميع مواد التخصص المحدد</strong> لمدة اختيارية (شهر أو سيمستر كامل).
+                </p>
+
+                <form method="POST" action="{% url 'admin_payment_create' %}" enctype="multipart/form-data" id="specialityForm">
+                    {% csrf_token %}
+                    <input type="hidden" name="user_id" id="specialityUserId">
+                    <input type="hidden" name="screenshot_url" id="specialityScreenshotUrl">
+                    <input type="hidden" name="access_type" value="speciality">
+                    <input type="hidden" name="amount" id="specialityAmount" value="500">
+
+                    <!-- Speciality Selection -->
+                    <div class="mb-md">
+                        <label class="block font-label-md text-label-md text-on-surface mb-1">اختيار التخصص</label>
+                        <div class="relative">
+                            <select id="specialitySelect" name="speciality_name" class="w-full bg-surface-container-lowest border border-outline-variant rounded-lg py-2 px-3 appearance-none focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary font-body-md text-on-surface pr-3 pl-8">
+                                <option disabled selected value="">اختر تخصصاً...</option>
+                                {% regroup concours|dictsort:"concours_type" by concours_type as specialities %}
+                                {% for speciality in specialities %}
+                                    {% if speciality.grouper %}
+                                    <option value="{{ speciality.grouper }}">{{ speciality.grouper }} ({{ speciality.list|length }} مادة)</option>
+                                    {% endif %}
+                                {% endfor %}
+                            </select>
+                            <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant pointer-events-none">expand_more</span>
+                        </div>
+                    </div>
+
+                    <!-- Duration Selection -->
+                    <div class="mb-md">
+                        <label class="block font-label-md text-label-md text-on-surface mb-2">مدة الوصول</label>
+                        <div class="grid grid-cols-2 gap-3">
+                            <label class="duration-card selected" id="durationCard1" onclick="selectDuration(1)">
+                                <input type="radio" name="duration_months" value="1" checked onchange="selectDuration(1)">
+                                <p class="duration-price">500 MRU</p>
+                                <p class="duration-label">📅 شهر واحد</p>
+                                <p class="duration-savings">وصول لجميع مواد التخصص</p>
+                            </label>
+                            <label class="duration-card" id="durationCard4" onclick="selectDuration(4)">
+                                <input type="radio" name="duration_months" value="4" onchange="selectDuration(4)">
+                                <p class="duration-price">700 MRU</p>
+                                <p class="duration-label">📅 سيمستر كامل (4 أشهر)</p>
+                                <p class="duration-savings">✦ وفر 1300 MRU مقارنة بشهري</p>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Amount (Read-only display) -->
+                    <div class="mb-md">
+                        <label class="block font-label-md text-label-md text-on-surface mb-1">المبلغ الإجمالي</label>
+                        <input type="number" id="specialityAmountDisplay" step="0.01" readonly class="w-full bg-surface-container-high border border-outline-variant rounded-lg py-2 px-3 font-bold text-primary font-body-md cursor-not-allowed" value="500"/>
+                        <p class="text-xs text-secondary mt-1 font-label-md">💡 يتم تحديد المبلغ تلقائياً حسب المدة المختارة</p>
+                    </div>
+
+                    <!-- Payment Method -->
+                    <div class="mb-md">
+                        <label class="block font-label-md text-label-md text-on-surface mb-1">طريقة الدفع</label>
+                        <select name="payment_method" id="specialityPaymentMethod" class="w-full bg-surface-container-lowest border border-outline-variant rounded-lg py-2 px-3 appearance-none focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary font-body-md text-on-surface">
+                            <option value="BANKILY">🏦 Bankily</option>
+                            <option value="MASRVI">💳 Masrvi</option>
+                            <option value="BIM">🏛️ BIM</option>
+                            <option value="SEDAD">💻 Sedad</option>
+                            <option value="BAMIS">🏦 Bamis</option>
+                            <option value="AMANETY">🏦 Amanety</option>
+                        </select>
+                    </div>
+
+                    <!-- Transaction Reference -->
+                    <div class="mb-md">
+                        <label class="block font-label-md text-label-md text-on-surface mb-1">رقم العملية (اختياري)</label>
+                        <input type="text" name="transaction_reference" class="w-full bg-surface-container-lowest border border-outline-variant rounded-lg py-2 px-3 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary font-body-md text-on-surface" placeholder="رقم العملية"/>
+                    </div>
+
+                    <!-- Screenshot Upload (Speciality) -->
+                    <div class="mb-md">
+                        <label class="block font-label-md text-label-md text-on-surface mb-1">📷 إيصال الدفع (مطلوب)</label>
+                        <div class="upload-preview" id="specialityUploadPreview" onclick="document.getElementById('specialityScreenshotInput').click()">
+                            <div class="upload-placeholder" id="specialityUploadPlaceholder">
+                                <span class="material-symbols-outlined text-4xl text-on-surface-variant">cloud_upload</span>
+                                <p class="font-body-md text-on-surface-variant">اضغط لرفع لقطة الشاشة</p>
+                                <p class="text-xs text-secondary mt-1 font-label-md">صيغ مدعومة: JPG, PNG, GIF, WEBP (حتى 10MB)</p>
+                            </div>
+                            <div id="specialityUploadImageContainer" style="display: none;">
+                                <img id="specialityUploadPreviewImage" src="" alt="لقطة شاشة الدفع" />
+                            </div>
+                            <div class="upload-progress" id="specialityUploadProgress" style="display: none;">
+                                <div class="w-full bg-surface-container-high rounded-full h-2 mt-2">
+                                    <div class="bg-primary h-2 rounded-full transition-all duration-300" id="specialityUploadProgressFill" style="width: 0%"></div>
+                                </div>
+                                <div class="upload-status mt-1 font-label-md text-label-md" id="specialityUploadStatus">جاري الرفع...</div>
+                            </div>
+                        </div>
+                        <input type="file" id="specialityScreenshotInput" accept="image/*" style="display: none;">
+                    </div>
+
+                    <!-- Notes -->
+                    <div class="mb-md">
+                        <label class="block font-label-md text-label-md text-on-surface mb-1">ملاحظات</label>
+                        <textarea name="notes" id="specialityNoteInput" rows="3" class="w-full bg-surface-container-lowest border border-outline-variant rounded-lg py-2 px-3 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary font-body-md text-on-surface" placeholder="ملاحظات إدارية..."></textarea>
+                    </div>
+
+                    <div class="p-4 rounded-xl border border-[#25D366]/30 bg-[#25D366]/5 mb-md">
+                        <p class="text-sm text-secondary flex items-center gap-2 font-body-md">
+                            <span class="text-2xl">📱</span>
+                            <span>تأكد من استلام لقطة الشاشة على واتساب <strong>+222 31 70 88 35</strong> قبل تأكيد الدفع</span>
+                        </p>
+                    </div>
+
+                    <button type="submit" class="w-full bg-primary text-on-primary hover:bg-primary-container py-2 px-4 rounded-lg font-label-md text-label-md font-semibold transition-colors mt-2" id="specialitySubmitBtn">
+                        ✅ منح الوصول للتخصص
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Right: Recent Payments -->
+    <div class="lg:col-span-2">
+        <div class="bg-surface-container-lowest rounded-xl border border-outline-variant p-lg">
+            <div class="flex items-center justify-between mb-md">
+                <h3 class="font-headline-md text-headline-md text-on-surface">📋 المدفوعات الأخيرة</h3>
+                <span class="text-xs text-secondary font-label-md">{{ recent_payments|length }} دفعة</span>
+            </div>
+
+            <div class="space-y-3 max-h-[600px] overflow-y-auto">
+                {% for payment in recent_payments %}
+                <div class="p-3 rounded-xl border border-outline-variant hover:border-primary/50 transition-all cursor-pointer" onclick="editPayment({{ payment.id }})">
+                    <div class="flex items-center justify-between">
+                        <div class="flex-1 min-w-0">
+                            <p class="font-bold text-sm truncate font-body-md">{{ payment.user.get_full_name|default:payment.user.username }}</p>
+                            <p class="text-xs text-secondary truncate font-body-md">{{ payment.user.phone_number }}</p>
+                        </div>
+                        <div class="text-left flex-shrink-0 mr-3">
+                            <p class="font-bold text-primary font-numeral-md">{{ payment.amount }} MRU</p>
+                            <p class="text-[10px] text-secondary font-label-md">{{ payment.created_at|date:"Y/m/d" }}</p>
+                        </div>
+                        <div class="flex gap-1">
+                            <button onclick="event.stopPropagation(); editPayment({{ payment.id }})" class="p-1.5 hover:bg-primary/10 rounded-lg text-primary transition-colors" title="تعديل">
+                                <span class="material-symbols-outlined text-[18px]">edit</span>
+                            </button>
+                            <button onclick="event.stopPropagation(); deletePayment({{ payment.id }})" class="p-1.5 hover:bg-error/10 rounded-lg text-error transition-colors" title="حذف">
+                                <span class="material-symbols-outlined text-[18px]">delete</span>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2 mt-1">
+                        <span class="text-xs px-2 py-0.5 rounded-full {% if payment.status == 'approved' %}bg-[#ECFDF5] text-[#059669]{% elif payment.status == 'pending' %}bg-[#FEF3C7] text-[#92400e]{% else %}bg-[#FEE2E2] text-[#991b1b]{% endif %} font-label-md">
+                            {% if payment.status == 'approved' %}مكتمل{% elif payment.status == 'pending' %}معلق{% else %}مرفوض{% endif %}
+                        </span>
+                        <span class="text-xs text-secondary font-label-md">{{ payment.concours.name }}</span>
+                        {% if payment.discount_applied %}
+                        <span class="text-xs bg-[#FEF3C7] text-[#D97706] px-2 py-0.5 rounded-full font-bold">خصم</span>
+                        {% endif %}
+                    </div>
+                    {% if payment.notes %}
+                    <p class="text-xs text-secondary mt-1 truncate font-body-md">{{ payment.notes }}</p>
+                    {% endif %}
+                </div>
+                {% empty %}
+                <p class="text-center text-secondary py-8 font-body-md">لا توجد مدفوعات مسجلة</p>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Delete Confirmation Modal -->
+<div id="deleteModal" class="fixed inset-0 z-50 hidden overflow-y-auto">
+    <div class="flex items-end justify-center min-h-screen pt-4 px-4 pb-20 text-center sm:block sm:p-0">
+        <div class="fixed inset-0 bg-gray-500 bg-opacity-75 transition-opacity" onclick="closeDeleteModal()"></div>
+        <span class="hidden sm:inline-block sm:align-middle sm:h-screen">&#8203;</span>
+        <div class="inline-block align-bottom bg-white rounded-lg text-left overflow-hidden shadow-xl transform transition-all sm:my-8 sm:align-middle sm:max-w-lg sm:w-full">
+            <form method="POST" id="deleteForm" action="">
+                {% csrf_token %}
+                <div class="bg-white px-4 pt-5 pb-4 sm:p-6 sm:pb-4">
+                    <div class="sm:flex sm:items-start">
+                        <div class="mx-auto flex-shrink-0 flex items-center justify-center h-12 w-12 rounded-full bg-red-100 sm:mx-0 sm:h-10 sm:w-10">
+                            <span class="material-symbols-outlined text-red-600">warning</span>
+                        </div>
+                        <div class="mt-3 text-center sm:mt-0 sm:mr-4 sm:text-right">
+                            <h3 class="text-lg leading-6 font-medium text-gray-900">حذف الدفعة</h3>
+                            <div class="mt-2">
+                                <p class="text-sm text-gray-500">هل أنت متأكد من حذف هذه الدفعة؟ لا يمكن التراجع عن هذا الإجراء.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-gray-50 px-4 py-3 sm:px-6 sm:flex sm:flex-row-reverse gap-2">
+                    <button type="submit" class="w-full inline-flex justify-center rounded-md border border-transparent shadow-sm px-4 py-2 bg-red-600 text-base font-medium text-white hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-red-500 sm:ml-3 sm:w-auto sm:text-sm">حذف نهائي</button>
+                    <button type="button" onclick="closeDeleteModal()" class="mt-3 w-full inline-flex justify-center rounded-md border border-gray-300 shadow-sm px-4 py-2 bg-white text-base font-medium text-gray-700 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 sm:mt-0 sm:ml-3 sm:w-auto sm:text-sm">إلغاء</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+// ============================================================
+// CLOUDINARY CONFIG
+// ============================================================
+const CLOUDINARY_CLOUD_NAME = 'dx9l4j9s3';
+const CLOUDINARY_UPLOAD_PRESET = 'almarbat_payments';
+const CLOUDINARY_UPLOAD_URL = `https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD_NAME}/image/upload`;
+
+let selectedUserData = null;
+let editingPaymentId = null;
+
+// ============================================================
+// TAB SWITCHING
+// ============================================================
+function switchTab(tab) {
+    document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+    document.querySelector(`.tab-btn[data-tab="${tab}"]`).classList.add('active');
+
+    const subjectContainer = document.getElementById('subjectFormContainer');
+    const specialityContainer = document.getElementById('specialityFormContainer');
+
+    if (tab === 'subject') {
+        subjectContainer.classList.remove('hidden');
+        specialityContainer.classList.add('hidden');
+    } else {
+        subjectContainer.classList.add('hidden');
+        specialityContainer.classList.remove('hidden');
+    }
+}
+
+// ============================================================
+// SUBJECT TAB: PRICE SELECTION (UNCHANGED)
+// ============================================================
+let selectedPrice = 'full';
+let selectedAmount = 150;
+
+function selectPrice(type, amount) {
+    selectedPrice = type;
+    selectedAmount = amount;
+
+    document.querySelectorAll('#subjectFormContainer .package-card').forEach(card => card.classList.remove('selected'));
+    const cards = document.querySelectorAll('#subjectFormContainer .package-card');
+    const customWrapper = document.getElementById('customPriceWrapper');
+    const discountBadge = document.getElementById('discountBadge');
+    const customBadge = document.getElementById('customBadge');
+
+    discountBadge.classList.add('hidden');
+    customBadge.classList.add('hidden');
+    customWrapper.classList.add('hidden');
+
+    if (type === 'full') {
+        cards[0].classList.add('selected');
+        document.getElementById('priceType').value = 'full';
+        document.getElementById('discountApplied').value = '0';
+        document.getElementById('priceNote').innerHTML = '⚠️ السعر العادي: <span>150</span> MRU | الخصم: <span>0</span> MRU';
+        document.getElementById('amountInput').value = 150;
+    } else if (type === 'discount') {
+        cards[1].classList.add('selected');
+        document.getElementById('priceType').value = 'discount';
+        document.getElementById('discountApplied').value = '1';
+        discountBadge.classList.remove('hidden');
+        document.getElementById('priceNote').innerHTML = '🎉 عرض خاص: <span class="text-[#059669] font-bold">75 MRU</span> (بدلاً من <span class="line-through">150 MRU</span>) — خصم 50%';
+        document.getElementById('amountInput').value = 75;
+    } else if (type === 'custom') {
+        cards[2].classList.add('selected');
+        document.getElementById('priceType').value = 'custom';
+        document.getElementById('discountApplied').value = '0';
+        customBadge.classList.remove('hidden');
+        customWrapper.classList.remove('hidden');
+        document.getElementById('priceNote').innerHTML = '💜 سعر مخصص: أدخل المبلغ في الحقل أعلاه';
+        document.getElementById('customPriceInput').value = '';
+        document.getElementById('customPriceInput').focus();
+        document.getElementById('amountInput').value = '';
+    }
+}
+
+function updateCustomPrice(value) {
+    if (value && parseFloat(value) >= 0) {
+        document.getElementById('amountInput').value = value;
+        const numValue = parseFloat(value);
+        if (numValue < 150) {
+            document.getElementById('priceNote').innerHTML = `💜 سعر مخصص: <span class="text-[#4F46E5] font-bold">${numValue} MRU</span> — وفر ${(150 - numValue).toFixed(2)} MRU`;
+        } else if (numValue > 150) {
+            document.getElementById('priceNote').innerHTML = `💜 سعر مخصص: <span class="text-[#4F46E5] font-bold">${numValue} MRU</span> — رسوم إضافية ${(numValue - 150).toFixed(2)} MRU`;
+        } else {
+            document.getElementById('priceNote').innerHTML = `💜 سعر مخصص: <span class="text-[#4F46E5] font-bold">${numValue} MRU</span>`;
+        }
+    } else {
+        document.getElementById('amountInput').value = '';
+    }
+}
+
+document.getElementById('concoursSelect').addEventListener('change', function() {
+    if (selectedPrice === 'full') {
+        const selectedOption = this.options[this.selectedIndex];
+        const price = selectedOption.getAttribute('data-price');
+        if (price) document.getElementById('amountInput').value = price;
+    }
+});
+
+// ============================================================
+// SPECIALITY TAB: DURATION SELECTION
+// ============================================================
+function selectDuration(months) {
+    const card1 = document.getElementById('durationCard1');
+    const card4 = document.getElementById('durationCard4');
+    const amountField = document.getElementById('specialityAmount');
+    const amountDisplay = document.getElementById('specialityAmountDisplay');
+
+    if (months === 1) {
+        card1.classList.add('selected');
+        card4.classList.remove('selected');
+        amountField.value = 500;
+        amountDisplay.value = 500;
+    } else {
+        card4.classList.add('selected');
+        card1.classList.remove('selected');
+        amountField.value = 700;
+        amountDisplay.value = 700;
+    }
+}
+
+// ============================================================
+// SHARED: USER SEARCH
+// ============================================================
+function searchUser(query) {
+    const container = document.getElementById('searchResults');
+    if (query.length < 2) {
+        container.innerHTML = `<p class="text-sm text-secondary text-center py-4 font-body-md">ابحث عن مستخدم (أدخل حرفين على الأقل)</p>`;
+        return;
+    }
+    container.innerHTML = `<p class="text-sm text-secondary text-center py-4 font-body-md">جاري البحث...</p>`;
+
+    fetch(`/api/users/search/?q=${encodeURIComponent(query)}`)
+        .then(r => r.json())
+        .then(data => {
+            if (data.users.length === 0) {
+                container.innerHTML = `<p class="text-sm text-secondary text-center py-4 font-body-md">❌ لا يوجد مستخدمين</p>`;
+                return;
+            }
+            container.innerHTML = data.users.map(user => `
+                <div class="search-result p-3 rounded-xl flex items-center justify-between" onclick="selectUser(${user.id}, '${user.name.replace(/'/g, "\\'")}', '${(user.email || '').replace(/'/g, "\\'")}', '${(user.phone || '').replace(/'/g, "\\'")}', 0)">
+                    <div>
+                        <p class="font-bold font-body-md">${user.name}</p>
+                        <p class="text-sm text-secondary font-body-md">${user.email || user.phone}</p>
+                    </div>
+                    <div class="text-left"><p class="text-sm text-primary font-bold font-body-md">0 نقطة</p></div>
+                </div>
+            `).join('');
+        })
+        .catch(() => {
+            container.innerHTML = `<p class="text-sm text-error text-center py-4 font-body-md">حدث خطأ في البحث</p>`;
+        });
+}
+
+function selectUser(id, name, email, phone, balance) {
+    selectedUserData = { id, name, email, phone, balance };
+    document.getElementById('userId').value = id;
+    document.getElementById('specialityUserId').value = id;
+    document.getElementById('selectedUserName').textContent = name;
+    document.getElementById('selectedUserEmail').textContent = email || '-';
+    document.getElementById('selectedUserPhone').textContent = phone || '-';
+    document.getElementById('selectedUserBalance').textContent = balance || 0;
+    document.getElementById('selectedUser').classList.remove('hidden');
+    document.getElementById('searchResults').innerHTML = '';
+    document.getElementById('userSearch').value = '';
+}
+
+function clearSelected() {
+    selectedUserData = null;
+    document.getElementById('userId').value = '';
+    document.getElementById('specialityUserId').value = '';
+    document.getElementById('selectedUser').classList.add('hidden');
+}
+
+document.getElementById('userSearch').addEventListener('keypress', function(e) {
+    if (e.key === 'Enter') searchUser(this.value);
+});
+
+// ============================================================
+// SHARED: CLOUDINARY UPLOADER
+// ============================================================
+function setupImageUploader(config) {
+    const fileInput = document.getElementById(config.inputId);
+    const urlField = document.getElementById(config.urlId);
+    const preview = document.getElementById(config.previewId);
+    const img = document.getElementById(config.imgId);
+    const container = document.getElementById(config.containerId);
+    const placeholder = document.getElementById(config.placeholderId);
+    const progress = document.getElementById(config.progressId);
+    const progressFill = document.getElementById(config.progressFillId);
+    const status = document.getElementById(config.statusId);
+
+    function upload(file) {
+        const validTypes = ['image/jpeg', 'image/png', 'image/gif', 'image/webp'];
+        if (!validTypes.includes(file.type)) {
+            alert('نوع الملف غير مسموح. يرجى رفع صورة (JPG, PNG, GIF, WEBP)');
+            return;
+        }
+        if (file.size > 10 * 1024 * 1024) {
+            alert('حجم الملف كبير جداً. الحد الأقصى 10MB');
+            return;
+        }
+
+        progress.style.display = 'block';
+        status.textContent = 'جاري الرفع...';
+        status.className = 'upload-status';
+
+        const formData = new FormData();
+        formData.append('file', file);
+        formData.append('upload_preset', CLOUDINARY_UPLOAD_PRESET);
+        formData.append('folder', 'payments');
+
+        fetch(CLOUDINARY_UPLOAD_URL, { method: 'POST', body: formData })
+            .then(r => r.json())
+            .then(data => {
+                progressFill.style.width = '100%';
+                if (data.secure_url) {
+                    urlField.value = data.secure_url;
+                    img.src = data.secure_url;
+                    container.style.display = 'block';
+                    placeholder.style.display = 'none';
+                    preview.classList.add('has-image');
+                    status.textContent = '✅ تم الرفع بنجاح';
+                    status.className = 'upload-status success';
+                } else {
+                    throw new Error('Upload failed');
+                }
+            })
+            .catch(err => {
+                console.error('Upload error:', err);
+                status.textContent = '❌ فشل الرفع';
+                status.className = 'upload-status error';
+                progressFill.style.width = '0%';
+                alert('فشل رفع الصورة. حاول مرة أخرى');
+            });
+    }
+
+    fileInput.addEventListener('change', e => { if (e.target.files[0]) upload(e.target.files[0]); });
+    preview.addEventListener('dragover', e => { e.preventDefault(); preview.classList.add('border-primary'); });
+    preview.addEventListener('dragleave', () => preview.classList.remove('border-primary'));
+    preview.addEventListener('drop', e => {
+        e.preventDefault();
+        preview.classList.remove('border-primary');
+        if (e.dataTransfer.files[0]) upload(e.dataTransfer.files[0]);
+    });
+
+    return {
+        remove: () => {
+            urlField.value = '';
+            img.src = '';
+            container.style.display = 'none';
+            placeholder.style.display = 'block';
+            preview.classList.remove('has-image');
+            fileInput.value = '';
+            progress.style.display = 'none';
+        }
+    };
+}
+
+// Existing (Subject) uploader
+const subjectUploader = setupImageUploader({
+    inputId: 'screenshotInput',
+    urlId: 'screenshotUrl',
+    previewId: 'uploadPreview',
+    imgId: 'uploadPreviewImage',
+    containerId: 'uploadImageContainer',
+    placeholderId: 'uploadPlaceholder',
+    progressId: 'uploadProgress',
+    progressFillId: 'uploadProgressFill',
+    statusId: 'uploadStatus',
+});
+
+// New (Speciality) uploader
+const specialityUploader = setupImageUploader({
+    inputId: 'specialityScreenshotInput',
+    urlId: 'specialityScreenshotUrl',
+    previewId: 'specialityUploadPreview',
+    imgId: 'specialityUploadPreviewImage',
+    containerId: 'specialityUploadImageContainer',
+    placeholderId: 'specialityUploadPlaceholder',
+    progressId: 'specialityUploadProgress',
+    progressFillId: 'specialityUploadProgressFill',
+    statusId: 'specialityUploadStatus',
+});
+
+// ============================================================
+// FORM VALIDATION
+// ============================================================
+document.getElementById('paymentForm').addEventListener('submit', function(e) {
+    const userId = document.getElementById('userId').value;
+    const concours = document.getElementById('concoursSelect').value;
+    const amount = document.getElementById('amountInput').value;
+    const screenshot = document.getElementById('screenshotUrl').value;
+    const priceType = document.getElementById('priceType').value;
+
+    if (!userId) { e.preventDefault(); alert('يرجى اختيار مستخدم أولاً'); return; }
+    if (!concours) { e.preventDefault(); alert('يرجى اختيار المادة'); return; }
+    if (priceType === 'custom' && (!amount || parseFloat(amount) <= 0)) {
+        e.preventDefault();
+        alert('يرجى إدخال السعر المخصص (أكثر من 0)');
+        document.getElementById('customPriceInput').focus();
+        return;
+    }
+    if (!amount || parseFloat(amount) <= 0) { e.preventDefault(); alert('يرجى إدخال المبلغ'); return; }
+    if (!screenshot) { e.preventDefault(); alert('يرجى رفع إيصال الدفع'); return; }
+});
+
+document.getElementById('specialityForm').addEventListener('submit', function(e) {
+    const userId = document.getElementById('specialityUserId').value;
+    const speciality = document.getElementById('specialitySelect').value;
+    const duration = document.querySelector('input[name="duration_months"]:checked');
+    const amount = document.getElementById('specialityAmount').value;
+    const screenshot = document.getElementById('specialityScreenshotUrl').value;
+
+    if (!userId) { e.preventDefault(); alert('يرجى اختيار مستخدم أولاً'); return; }
+    if (!speciality) { e.preventDefault(); alert('يرجى اختيار التخصص'); return; }
+    if (!duration) { e.preventDefault(); alert('يرجى اختيار مدة الوصول'); return; }
+    if (!amount || parseFloat(amount) <= 0) { e.preventDefault(); alert('المبلغ غير صالح'); return; }
+    if (!screenshot) { e.preventDefault(); alert('يرجى رفع إيصال الدفع'); return; }
+});
+
+// ============================================================
+// EDIT / DELETE
+// ============================================================
+function editPayment(paymentId) {
+    window.location.href = `/admin/payments/${paymentId}/edit/`;
+}
+
+function deletePayment(paymentId) {
+    if (confirm('هل أنت متأكد من حذف هذه الدفعة؟')) {
+        document.getElementById('deleteForm').action = `/admin/payments/${paymentId}/delete/`;
+        document.getElementById('deleteModal').classList.remove('hidden');
+    }
+}
+
+function closeDeleteModal() {
+    document.getElementById('deleteModal').classList.add('hidden');
+}
+
+// ============================================================
+// INIT
+// ============================================================
+document.addEventListener('DOMContentLoaded', function() {
+    selectPrice('discount', 75);
+
+    const select = document.getElementById('concoursSelect');
+    if (select.options.length > 1) {
+        select.selectedIndex = 1;
+        select.dispatchEvent(new Event('change'));
+    }
+
+    selectDuration(1);
+});
+</script>
+{% endblock %}

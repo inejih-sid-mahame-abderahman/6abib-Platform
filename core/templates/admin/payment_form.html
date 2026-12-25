@@ -1,0 +1,209 @@
+{% extends 'admin/admin_base.html' %}
+
+{% block title %}{{ title }} | Naje7 Admin{% endblock %}
+
+{% block content %}
+<div class="max-w-3xl mx-auto">
+    <!-- Page Header -->
+    <div class="flex items-center gap-4 mb-6">
+        <a href="{% url 'admin_payment_list' %}" class="p-2 bg-surface-container-lowest rounded-lg border border-outline-variant hover:bg-surface-container transition-colors">
+            <span class="material-symbols-outlined">arrow_back</span>
+        </a>
+        <div>
+            <h1 class="font-headline-lg text-headline-lg text-on-surface">{{ title }}</h1>
+            {% if payment %}
+            <p class="font-body-md text-body-md text-on-surface-variant mt-1">تم الإنشاء: {{ payment.created_at|date:"Y/m/d H:i" }}</p>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- Form -->
+    <div class="bg-surface-container-lowest rounded-xl border border-outline-variant shadow-sm overflow-hidden">
+        <form method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+            
+            <div class="p-md space-y-lg">
+                <!-- Payment Details -->
+                <div>
+                    <h2 class="font-headline-md text-headline-md text-on-surface mb-4 flex items-center gap-2">
+                        <span class="material-symbols-outlined text-primary">payments</span>
+                        تفاصيل الدفعة
+                    </h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-md">
+                        <div>
+                            <label class="block font-label-md text-label-md text-on-surface mb-1">المستخدم *</label>
+                            {{ form.user }}
+                            {% if form.user.errors %}
+                            <p class="text-error text-sm mt-1">{{ form.user.errors }}</p>
+                            {% endif %}
+                        </div>
+                        <div>
+                            <label class="block font-label-md text-label-md text-on-surface mb-1">المسابقة *</label>
+                            {{ form.concours }}
+                            {% if form.concours.errors %}
+                            <p class="text-error text-sm mt-1">{{ form.concours.errors }}</p>
+                            {% endif %}
+                        </div>
+                        <div>
+                            <label class="block font-label-md text-label-md text-on-surface mb-1">المبلغ *</label>
+                            {{ form.amount }}
+                            {% if form.amount.errors %}
+                            <p class="text-error text-sm mt-1">{{ form.amount.errors }}</p>
+                            {% endif %}
+                        </div>
+                        <div>
+                            <label class="block font-label-md text-label-md text-on-surface mb-1">الحالة</label>
+                            {{ form.status }}
+                            {% if form.status.errors %}
+                            <p class="text-error text-sm mt-1">{{ form.status.errors }}</p>
+                            {% endif %}
+                        </div>
+                        <div>
+                            <label class="block font-label-md text-label-md text-on-surface mb-1">طريقة الدفع</label>
+                            {{ form.payment_method }}
+                            {% if form.payment_method.errors %}
+                            <p class="text-error text-sm mt-1">{{ form.payment_method.errors }}</p>
+                            {% endif %}
+                        </div>
+                        <div>
+                            <label class="block font-label-md text-label-md text-on-surface mb-1">رقم العملية</label>
+                            {{ form.transaction_reference }}
+                            {% if form.transaction_reference.errors %}
+                            <p class="text-error text-sm mt-1">{{ form.transaction_reference.errors }}</p>
+                            {% endif %}
+                        </div>
+                        <div class="md:col-span-2">
+                            <label class="block font-label-md text-label-md text-on-surface mb-1">ملاحظات</label>
+                            {{ form.notes }}
+                            {% if form.notes.errors %}
+                            <p class="text-error text-sm mt-1">{{ form.notes.errors }}</p>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Screenshot Upload -->
+                <div>
+                    <h2 class="font-headline-md text-headline-md text-on-surface mb-4 flex items-center gap-2">
+                        <span class="material-symbols-outlined text-primary">image</span>
+                        إيصال الدفع
+                    </h2>
+                    <div id="screenshotUploadArea" class="mt-1 flex justify-center px-6 pt-5 pb-6 border-2 border-outline-variant border-dashed rounded-lg hover:border-primary transition-colors cursor-pointer bg-surface-container-lowest">
+                        <div class="space-y-1 text-center">
+                            <span id="uploadIcon" class="material-symbols-outlined text-4xl text-on-surface-variant mx-auto mb-2">upload_file</span>
+                            <div class="flex text-sm text-on-surface-variant justify-center">
+                                <label class="relative cursor-pointer bg-surface-container-lowest rounded-md font-medium text-primary hover:text-primary-container focus-within:outline-none focus-within:ring-2 focus-within:ring-offset-2 focus-within:ring-primary" for="file-upload">
+                                    <span id="uploadText">اضغط للرفع</span>
+                                    <input class="sr-only" id="file-upload" name="screenshot" type="file" accept="image/*"/>
+                                </label>
+                                <p class="pr-1">أو اسحب وأفلت الملف هنا</p>
+                            </div>
+                            <p id="uploadHint" class="text-xs text-on-surface-variant">PNG, JPG, GIF حتى 10MB</p>
+                        </div>
+                    </div>
+                    {{ form.screenshot_url }}
+                    <div id="uploadPreview" class="mt-2 hidden">
+                        <img id="previewImage" src="" alt="معاينة" class="w-full h-32 object-cover rounded-lg border border-outline-variant">
+                        <button type="button" onclick="removeScreenshot()" class="mt-1 text-error text-xs font-medium hover:underline">إزالة الصورة</button>
+                    </div>
+                </div>
+                
+                {% if form.non_field_errors %}
+                <div class="bg-error-container rounded-lg p-sm">
+                    {% for error in form.non_field_errors %}
+                    <p class="text-error text-sm">{{ error }}</p>
+                    {% endfor %}
+                </div>
+                {% endif %}
+            </div>
+            
+            <!-- Form Actions -->
+            <div class="bg-surface p-md border-t border-outline-variant flex justify-end gap-3">
+                <a href="{% url 'admin_payment_list' %}" class="px-4 py-2 rounded-lg border border-outline-variant text-on-surface-variant hover:bg-surface-container transition-colors font-label-md text-label-md">
+                    إلغاء
+                </a>
+                <button type="submit" class="px-6 py-2 rounded-lg bg-primary text-on-primary hover:bg-primary-container transition-colors font-label-md text-label-md font-bold">
+                    {{ submit_text }}
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+const CLOUDINARY_CLOUD_NAME = 'dx9l4j9s3';
+const CLOUDINARY_UPLOAD_PRESET = 'almarbat_payments';
+const CLOUDINARY_UPLOAD_URL = `https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD_NAME}/image/upload`;
+
+const fileUpload = document.getElementById('file-upload');
+const uploadPreview = document.getElementById('uploadPreview');
+const previewImage = document.getElementById('previewImage');
+const screenshotUrl = document.getElementById('screenshot_url');
+
+fileUpload.addEventListener('change', function(e) {
+    const file = e.target.files[0];
+    if (file) {
+        uploadToCloudinary(file);
+    }
+});
+
+function uploadToCloudinary(file) {
+    const validTypes = ['image/jpeg', 'image/png', 'image/gif', 'image/webp'];
+    if (!validTypes.includes(file.type)) {
+        alert('نوع الملف غير مسموح. يرجى رفع صورة (JPG, PNG, GIF, WEBP)');
+        return;
+    }
+    
+    if (file.size > 10 * 1024 * 1024) {
+        alert('حجم الملف كبير جداً. الحد الأقصى 10MB');
+        return;
+    }
+    
+    document.getElementById('uploadIcon').textContent = 'hourglass_top';
+    document.getElementById('uploadText').textContent = 'جاري الرفع...';
+    document.getElementById('uploadHint').textContent = 'يرجى الانتظار...';
+    
+    const formData = new FormData();
+    formData.append('file', file);
+    formData.append('upload_preset', CLOUDINARY_UPLOAD_PRESET);
+    formData.append('folder', 'payments');
+    
+    fetch(CLOUDINARY_UPLOAD_URL, {
+        method: 'POST',
+        body: formData
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.secure_url) {
+            screenshotUrl.value = data.secure_url;
+            previewImage.src = data.secure_url;
+            uploadPreview.classList.remove('hidden');
+            document.getElementById('uploadIcon').textContent = 'check_circle';
+            document.getElementById('uploadText').textContent = 'تم الرفع بنجاح';
+            document.getElementById('uploadHint').textContent = 'اضغط لتغيير الصورة';
+        } else {
+            throw new Error('Upload failed');
+        }
+    })
+    .catch(error => {
+        console.error('Upload error:', error);
+        document.getElementById('uploadIcon').textContent = 'error';
+        document.getElementById('uploadText').textContent = 'فشل الرفع';
+        document.getElementById('uploadHint').textContent = 'حاول مرة أخرى';
+        alert('فشل رفع الصورة. حاول مرة أخرى');
+    });
+}
+
+function removeScreenshot() {
+    screenshotUrl.value = '';
+    previewImage.src = '';
+    uploadPreview.classList.add('hidden');
+    fileUpload.value = '';
+    document.getElementById('uploadIcon').textContent = 'upload_file';
+    document.getElementById('uploadText').textContent = 'اضغط للرفع';
+    document.getElementById('uploadHint').textContent = 'PNG, JPG, GIF حتى 10MB';
+}
+</script>
+{% endblock %}

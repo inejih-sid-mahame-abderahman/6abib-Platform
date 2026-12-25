@@ -1,0 +1,41 @@
+{% extends 'admin/admin_base.html' %}
+{% block title %}Naje7 Admin - تأكيد الحذف{% endblock %}
+
+{% block content %}
+<div class="max-w-xl mx-auto">
+    <div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-lg">
+        <div class="flex items-center gap-3 mb-lg">
+            <div class="w-12 h-12 rounded-full bg-error-container text-error flex items-center justify-center">
+                <span class="material-symbols-outlined text-2xl">warning</span>
+            </div>
+            <div>
+                <h2 class="font-headline-lg text-headline-lg text-on-surface">تأكيد الحذف</h2>
+                <p class="font-body-md text-body-md text-on-surface-variant">هذا الإجراء لا يمكن التراجع عنه</p>
+            </div>
+        </div>
+
+        <div class="bg-surface-container-low border border-outline-variant rounded-lg p-md mb-lg">
+            <p class="font-label-md text-label-md text-on-surface-variant mb-1">الإشعار:</p>
+            <p class="font-headline-md text-headline-md text-on-surface font-bold">{{ notification.title }}</p>
+            <p class="font-body-md text-body-md text-on-surface-variant mt-2">{{ notification.message }}</p>
+        </div>
+
+        <p class="font-body-md text-body-md text-error mb-6">
+            ⚠️ سيتم حذف الإشعار نهائياً من عند جميع المستخدمين.
+        </p>
+
+        <form method="post" class="flex gap-2">
+            {% csrf_token %}
+            <button type="submit"
+                    class="bg-error text-on-error px-lg py-3 rounded-lg font-label-md text-label-md hover:bg-error/80 transition-colors flex items-center gap-2 font-bold">
+                <span class="material-symbols-outlined text-[18px]">delete</span>
+                نعم، احذف الإشعار
+            </button>
+            <a href="{% url 'admin_notification_list' %}"
+               class="bg-surface-container-high text-on-surface px-lg py-3 rounded-lg font-label-md text-label-md hover:bg-surface-container-highest transition-colors">
+                إلغاء
+            </a>
+        </form>
+    </div>
+</div>
+{% endblock %}

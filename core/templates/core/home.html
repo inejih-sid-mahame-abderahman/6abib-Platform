@@ -1,0 +1,1729 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+
+  <title>تمهيدي | Temhidi - منصة التحضير لمواد كلية الاقتصاد والتسيير</title>
+  <meta name="description" content="تمهيدي Temhidi هي منصة موريتانية رقمية تساعد طلاب كلية الاقتصاد والتسيير على التدرب على موادهم عبر اختبارات QCM للفصل الأول — L1 وL12.">
+  <meta name="keywords" content="تمهيدي, Temhidi, مواد, كلية الاقتصاد والتسيير, QCM موريتانيا, L1 L2">
+  <meta name="author" content="Temhidi">
+  <meta name="robots" content="index, follow">
+  <meta name="language" content="Arabic">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,300..500,0..1,-25..0" rel="stylesheet">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="تمهيدي | Temhidi - استعد لموادك بثقة">
+  <meta property="og:description" content="منصة موريتانية رقمية للتدرب على مواد كلية الاقتصاد والتسيير بنظام QCM — L1 وL2.">
+  <meta property="og:image" content="https://res.cloudinary.com/dobbzalqp/image/upload/v1794746301/btnhrwqkgkwvmdlprr13.jpg">
+  <meta property="og:site_name" content="Temhidi">
+
+  <link rel="apple-touch-icon" href="https://res.cloudinary.com/dobbzalqp/image/upload/v1794746301/btnhrwqkgkwvmdlprr13.jpg">
+  <link rel="icon" type="image/jpeg" href="https://res.cloudinary.com/dobbzalqp/image/upload/v1794746301/btnhrwqkgkwvmdlprr13.jpg">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    /* ================= ROOT ================= */
+    :root{
+      --emerald-900:#063C2B;--emerald-800:#0B6B4F;--emerald-700:#0E8562;--emerald-500:#2FA97C;
+      --emerald-300:#8FDCB9;--emerald-100:#E4F5EC;
+      --bg:#F6F4EE;--surface:#FFFFFF;--surface-2:#EFEDE4;--surface-3:#E3E0D4;--border:#DAD6C8;
+      --text:#12211D;--text-muted:#54655F;--text-soft:#7C8B84;--gold:#B98B3E;--danger:#B3261E;
+      --shadow-sm:0 1px 2px rgba(10,26,34,.06),0 1px 1px rgba(10,26,34,.04);
+      --shadow-md:0 8px 24px rgba(10,26,34,.08),0 2px 6px rgba(10,26,34,.05);
+      --shadow-lg:0 24px 60px rgba(6,20,26,.16),0 6px 16px rgba(6,20,26,.08);
+      --radius-sm:8px;--radius-md:14px;--radius-lg:22px;--radius-full:999px;
+      --space-sm:16px;--space-md:24px;--space-lg:40px;--space-xl:64px;--space-2xl:96px;
+      --font-ar:'IBM Plex Sans Arabic',sans-serif;--font-latin:'IBM Plex Sans',sans-serif;--font-mono:'IBM Plex Mono',monospace;
+      --font-body:var(--font-ar);--container:1240px;--nav-h:76px;color-scheme:light;
+    }
+    html[data-theme="dark"]{
+      --bg:#081512;--surface:#0D211B;--surface-2:#122A22;--surface-3:#183328;--border:#1F3D31;
+      --text:#EAF3ED;--text-muted:#9FB6AC;--text-soft:#728A80;--emerald-100:#123024;--emerald-300:#2E6B4E;
+      --shadow-sm:0 1px 2px rgba(0,0,0,.35);--shadow-md:0 10px 28px rgba(0,0,0,.45);--shadow-lg:0 28px 70px rgba(0,0,0,.55);
+      color-scheme:dark;
+    }
+    html[lang="fr"],html[lang="en"]{--font-body:var(--font-latin);}
+    *,*::before,*::after{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font-body);-webkit-font-smoothing:antialiased;overflow-x:hidden;transition:background .35s,color .35s}
+    img{max-width:100%;display:block}
+    a{color:inherit;text-decoration:none}
+    button{font-family:inherit;cursor:pointer}
+    ul{list-style:none;margin:0;padding:0}
+    h1,h2,h3,h4,p{margin:0}
+
+    .material-symbols-outlined{font-family:'Material Symbols Outlined';font-weight:normal;font-style:normal;font-size:24px;line-height:1;letter-spacing:normal;text-transform:none;display:inline-block;white-space:nowrap;word-wrap:normal;direction:ltr;-webkit-font-feature-settings:'liga';-webkit-font-smoothing:antialiased;font-variation-settings:'FILL' 0,'wght' 400,'GRAD' 0,'opsz' 24;user-select:none}
+    .material-symbols-outlined.fill-icon,.icon-fill{font-variation-settings:'FILL' 1,'wght' 400,'GRAD' 0,'opsz' 24}
+
+    :focus-visible{outline:2.5px solid var(--emerald-700);outline-offset:3px;border-radius:6px}
+    .wrap{max-width:var(--container);margin-inline:auto;padding-inline:var(--space-md)}
+    @media (max-width:640px){.wrap{padding-inline:var(--space-sm)}}
+
+    .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;letter-spacing:.02em;color:var(--emerald-700);background:var(--emerald-100);padding:6px 14px;border-radius:var(--radius-full)}
+    html[data-theme="dark"] .eyebrow{color:var(--emerald-300)}
+
+    .section-head{max-width:640px;margin-bottom:var(--space-lg)}
+    .section-head h2{font-size:clamp(28px,3.6vw,40px);font-weight:700;line-height:1.28;margin-top:14px;color:var(--text)}
+    .section-head p{margin-top:12px;font-size:17px;line-height:1.7;color:var(--text-muted)}
+    .section-head.center{margin-inline:auto;text-align:center}
+
+    .section-cta{margin-top:var(--space-lg);display:flex;justify-content:center;flex-wrap:wrap;gap:12px}
+
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:600;font-size:15.5px;padding:14px 26px;border-radius:var(--radius-md);border:1.5px solid transparent;transition:transform .18s,box-shadow .18s,background .18s,color .18s,border-color .18s;white-space:nowrap}
+    .btn:active{transform:scale(.97)}
+    .btn-primary{background:var(--emerald-800);color:#fff;box-shadow:var(--shadow-sm)}
+    .btn-primary:hover{background:var(--emerald-700);box-shadow:var(--shadow-md)}
+    .btn-secondary{background:transparent;color:var(--text);border-color:var(--border)}
+    .btn-secondary:hover{border-color:var(--emerald-700);color:var(--emerald-700);background:var(--emerald-100)}
+    .btn-ghost{background:transparent;color:var(--text-muted);border-color:var(--border)}
+    .btn-ghost:hover{color:var(--text);border-color:var(--text-soft)}
+    .btn-sm{padding:9px 16px;font-size:14px;border-radius:var(--radius-sm)}
+    .btn-block{width:100%}
+
+    /* NAVBAR */
+    .navbar{position:sticky;top:0;z-index:100;height:var(--nav-h);display:flex;align-items:center;background:color-mix(in srgb,var(--surface) 88%,transparent);backdrop-filter:blur(14px) saturate(140%);-webkit-backdrop-filter:blur(14px) saturate(140%);border-bottom:1px solid var(--border);transition:height .25s,background .35s,border-color .35s}
+    .navbar.is-compact{height:60px}
+    .nav-inner{width:100%;display:flex;align-items:center;justify-content:space-between;gap:var(--space-md)}
+    .brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:22px;color:var(--text);flex-shrink:0}
+    .brand-logo{width:40px;height:40px;border-radius:10px;object-fit:cover;box-shadow:var(--shadow-sm);flex-shrink:0}
+    .brand-latin{font-family:var(--font-latin);color:var(--emerald-700);font-size:12px;font-weight:600;letter-spacing:.08em;display:block;line-height:1.2}
+    .brand-ar{font-size:20px;font-weight:700;line-height:1.2;display:block}
+    html[data-theme="dark"] .brand-latin{color:var(--emerald-300)}
+    .nav-links{display:flex;align-items:center;gap:var(--space-md)}
+    .nav-links a{font-size:15px;font-weight:500;color:var(--text-muted);padding:8px 4px;position:relative;transition:color .2s}
+    .nav-links a::after{content:"";position:absolute;bottom:0;inset-inline-start:0;width:0;height:2px;background:var(--emerald-700);transition:width .25s;border-radius:2px}
+    .nav-links a:hover{color:var(--text)}
+    .nav-links a:hover::after{width:100%}
+    .nav-actions{display:flex;align-items:center;gap:10px}
+    .icon-btn{width:40px;height:40px;border-radius:var(--radius-full);display:flex;align-items:center;justify-content:center;background:transparent;border:1.5px solid var(--border);color:var(--text-muted);transition:all .2s;flex-shrink:0}
+    .icon-btn:hover{border-color:var(--emerald-700);color:var(--emerald-700);background:var(--emerald-100)}
+    .icon-btn .material-symbols-outlined{font-size:22px}
+    .lang-switch{display:flex;align-items:center;border:1.5px solid var(--border);border-radius:var(--radius-full);padding:3px;gap:2px}
+    .lang-switch button{border:none;background:transparent;color:var(--text-soft);font-size:12.5px;font-weight:700;padding:6px 11px;border-radius:var(--radius-full);transition:all .2s;font-family:var(--font-latin);letter-spacing:.02em}
+    .lang-switch button.active{background:var(--emerald-800);color:#fff}
+    .lang-switch button:not(.active):hover{color:var(--text)}
+    .hamburger{display:none;width:40px;height:40px;border-radius:var(--radius-sm);border:1.5px solid var(--border);background:transparent;align-items:center;justify-content:center;color:var(--text);flex-shrink:0}
+    .mobile-panel{position:fixed;inset-inline:0;top:var(--nav-h);bottom:0;background:var(--surface);z-index:99;padding:var(--space-md);display:flex;flex-direction:column;gap:var(--space-sm);transform:translateY(-12px);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .25s,transform .25s,visibility .25s;overflow-y:auto}
+    .mobile-panel.open{opacity:1;transform:translateY(0);visibility:visible;pointer-events:auto}
+    .mobile-panel a{font-size:19px;font-weight:600;padding:14px 6px;border-bottom:1px solid var(--border);color:var(--text)}
+    .mobile-panel-actions{display:flex;flex-direction:column;gap:10px;margin-top:8px}
+    .mobile-panel-utils{display:flex;align-items:center;justify-content:space-between;margin-top:6px}
+    @media (max-width:900px){.nav-links{display:none}.nav-actions .btn{display:none}.hamburger{display:flex}}
+
+    /* HERO */
+    .hero{position:relative;padding-block:var(--space-2xl) var(--space-xl);overflow:hidden;min-height:calc(100vh - var(--nav-h));display:flex;align-items:center}
+    .hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;opacity:.65}
+    .hero-video-overlay{position:absolute;inset:0;background:linear-gradient(155deg,rgba(6,60,43,.72) 0%,rgba(8,21,18,.85) 100%);z-index:0}
+    .hero-inner{position:relative;z-index:1;display:grid;grid-template-columns:1fr;gap:var(--space-xl);align-items:center;max-width:880px;margin-inline:auto;text-align:center}
+    @media (max-width:980px){.hero{padding-block:var(--space-lg);min-height:auto}}
+    .hero-copy h1{font-size:clamp(34px,5vw,58px);font-weight:700;line-height:1.2;color:#fff;letter-spacing:-.01em;text-shadow:0 2px 12px rgba(0,0,0,.35)}
+    .hero-copy h1 .accent{color:#8FDCB9}
+    .hero-copy p.lead{margin-top:22px;font-size:18px;line-height:1.75;color:rgba(255,255,255,.88);max-width:640px;margin-inline:auto}
+    .hero-cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:32px;justify-content:center}
+    .hero-cta .btn-secondary{background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.3)}
+    .hero-cta .btn-secondary:hover{background:rgba(255,255,255,.22);border-color:rgba(255,255,255,.55);color:#fff}
+    .trust-strip{margin-top:36px;display:flex;flex-wrap:wrap;gap:10px 26px;justify-content:center}
+    .trust-item{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:500;color:rgba(255,255,255,.78)}
+    .trust-item .material-symbols-outlined{font-size:18px;color:#8FDCB9}
+
+    /* ============ FLASH SALE BANNER ============ */
+    .flash-sale{padding-block:var(--space-lg);background:linear-gradient(135deg,#DC2626 0%,#B91C1C 50%,#991B1B 100%);color:#fff;position:relative;overflow:hidden}
+    .flash-sale::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 15% 20%,rgba(255,255,255,.22),transparent 50%),radial-gradient(circle at 85% 80%,rgba(253,224,71,.18),transparent 55%);pointer-events:none}
+    .flash-sale::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(-45deg,transparent 0 20px,rgba(255,255,255,.04) 20px 40px);pointer-events:none}
+    .flash-sale-inner{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;gap:var(--space-lg);flex-wrap:wrap;text-align:center}
+    .flash-sale-content{flex:1;min-width:280px}
+    .flash-sale-badge{display:inline-flex;align-items:center;gap:8px;background:#FDE047;color:#7F1D1D;padding:8px 20px;border-radius:var(--radius-full);font-weight:800;font-size:14px;margin-bottom:14px;box-shadow:0 4px 16px rgba(0,0,0,.25);animation:flashPulse 2s ease-in-out infinite}
+    @keyframes flashPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
+    .flash-sale-title{font-size:clamp(24px,3.4vw,36px);font-weight:800;line-height:1.3;text-shadow:0 2px 12px rgba(0,0,0,.2)}
+    .flash-sale-title .flash-price{font-family:var(--font-mono);color:#FDE047;font-size:1.15em;letter-spacing:-.02em;text-shadow:0 0 20px rgba(253,224,71,.6)}
+    .flash-sale-title s{opacity:.6;font-size:.6em;font-weight:500;margin-inline-start:8px}
+    .flash-sale-sub{font-size:15px;margin-top:10px;color:rgba(255,255,255,.9);font-weight:500}
+    .flash-countdown{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+    .cd-box{background:rgba(0,0,0,.38);border:1.5px solid rgba(255,255,255,.3);border-radius:14px;padding:12px 18px;min-width:80px;text-align:center;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 4px 14px rgba(0,0,0,.3)}
+    .cd-box b{display:block;font-family:var(--font-mono);font-size:28px;font-weight:700;line-height:1.15;color:#FDE047;text-shadow:0 2px 8px rgba(0,0,0,.4)}
+    .cd-box small{display:block;font-size:11px;font-weight:600;opacity:.85;margin-top:3px;letter-spacing:.04em}
+    .flash-sale-cta{background:#FDE047!important;color:#7F1D1D!important;border:2px solid #FDE047!important;padding:14px 32px!important;font-size:16px!important;font-weight:800!important;box-shadow:0 8px 24px rgba(253,224,71,.45)!important;animation:flashPulse 2s ease-in-out infinite}
+    .flash-sale-cta:hover{background:#FEF08A!important;transform:translateY(-2px)!important;box-shadow:0 12px 32px rgba(253,224,71,.6)!important}
+    @media (max-width:880px){
+      .flash-sale-inner{flex-direction:column;gap:var(--space-md)}
+      .cd-box{min-width:64px;padding:10px 14px}
+      .cd-box b{font-size:22px}
+    }
+
+    /* UPCOMING (essential subjects - STATIC) */
+    .upcoming{padding-block:var(--space-xl);position:relative;overflow:hidden;background:var(--bg)}
+    .upcoming::before{content:"";position:absolute;inset-inline-start:-8%;top:-15%;width:520px;height:520px;background:radial-gradient(circle,color-mix(in srgb,var(--emerald-500) 14%,transparent) 0%,transparent 68%);pointer-events:none;z-index:0}
+    .upcoming-inner{position:relative;z-index:1}
+    .upcoming-hero-banner{display:flex;align-items:center;gap:20px;flex-wrap:wrap;background:linear-gradient(135deg,var(--emerald-900),#052C1F);color:#fff;padding:var(--space-md) var(--space-lg);border-radius:var(--radius-lg);margin-bottom:var(--space-lg);position:relative;overflow:hidden}
+    .upcoming-hero-banner::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 80% 20%,rgba(143,220,185,.18),transparent 55%);pointer-events:none}
+    .upcoming-hero-banner > *{position:relative;z-index:1}
+    .upcoming-hero-badge{display:inline-flex;align-items:center;gap:10px;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.25);padding:8px 16px;border-radius:var(--radius-full);font-weight:700;font-size:14px;backdrop-filter:blur(6px)}
+    .upcoming-hero-badge .material-symbols-outlined{font-size:20px;font-variation-settings:'FILL' 1}
+    .upcoming-hero-banner h3{font-size:clamp(20px,2.4vw,26px);font-weight:700;line-height:1.4;flex:1;min-width:260px}
+    .upcoming-hero-banner h3 .highlight{color:#8FDCB9}
+    .upcoming-hero-banner p{font-size:14.5px;color:rgba(255,255,255,.8);margin-top:6px;line-height:1.7}
+
+    .upcoming-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--space-md)}
+    @media (max-width:880px){.upcoming-grid{grid-template-columns:1fr}}
+
+    .upcoming-card{background:var(--surface);border:1.5px solid var(--border);border-radius:var(--radius-lg);padding:var(--space-md);display:flex;flex-direction:column;gap:14px;transition:transform .25s,box-shadow .25s,border-color .25s;position:relative;overflow:hidden}
+    .upcoming-card:hover{transform:translateY(-5px);box-shadow:var(--shadow-md);border-color:var(--emerald-500)}
+    .upcoming-card::before{content:"";position:absolute;top:0;inset-inline:0;height:4px;background:linear-gradient(90deg,var(--emerald-700),var(--emerald-500));border-radius:var(--radius-lg) var(--radius-lg) 0 0}
+    .upcoming-card.flash::before{background:linear-gradient(90deg,#DC2626,#F59E0B)}
+    .upcoming-card-icon{width:52px;height:52px;border-radius:14px;background:var(--emerald-100);color:var(--emerald-800);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+    html[data-theme="dark"] .upcoming-card-icon{background:var(--surface-3);color:var(--emerald-300)}
+    .upcoming-card-icon .material-symbols-outlined{font-size:28px;font-variation-settings:'FILL' 1}
+    .upcoming-card-title{font-size:17px;font-weight:700;color:var(--text);line-height:1.4;font-family:var(--font-latin)}
+    .upcoming-card-diploma{font-size:12.5px;color:var(--text-muted);line-height:1.7;padding:10px 12px;background:var(--surface-2);border:1px dashed var(--border);border-radius:var(--radius-sm);font-family:var(--font-latin)}
+    html[data-theme="dark"] .upcoming-card-diploma{background:var(--surface-2);border-color:var(--border)}
+    .upcoming-card-diploma strong{color:var(--text);font-weight:700;display:block;margin-bottom:4px;font-size:12px;font-family:var(--font-ar)}
+    .upcoming-card-meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+    .upcoming-card-positions{display:inline-flex;align-items:center;gap:6px;background:#D1FAE5;color:#065F46;border:1px solid #6EE7B7;font-size:12.5px;font-weight:700;padding:5px 12px;border-radius:var(--radius-full);font-family:var(--font-mono)}
+    html[data-theme="dark"] .upcoming-card-positions{background:#062E22;color:#A7F3D0;border-color:#065F46}
+    .upcoming-card-positions .material-symbols-outlined{font-size:15px}
+    .upcoming-card-price-row{display:flex;align-items:baseline;gap:8px;padding-block:10px;border-top:1px dashed var(--border);border-bottom:1px dashed var(--border);flex-wrap:wrap}
+    .upcoming-card-price{font-family:var(--font-mono);font-size:28px;font-weight:700;color:var(--emerald-800);letter-spacing:-.02em;line-height:1}
+    .upcoming-card.flash .upcoming-card-price{color:#DC2626}
+    html[data-theme="dark"] .upcoming-card-price{color:var(--emerald-300)}
+    html[data-theme="dark"] .upcoming-card.flash .upcoming-card-price{color:#F87171}
+    .upcoming-card-currency{font-size:14px;font-weight:700;color:var(--text-muted)}
+    .upcoming-card-old-price{font-family:var(--font-mono);font-size:14px;font-weight:600;color:var(--text-soft);text-decoration:line-through;text-decoration-color:#DC2626;text-decoration-thickness:2px}
+    .upcoming-card-badge{position:absolute;top:14px;inset-inline-end:14px;background:#F59E0B;color:#fff;font-size:11px;font-weight:700;padding:4px 10px;border-radius:var(--radius-full);display:flex;align-items:center;gap:4px;box-shadow:0 2px 6px rgba(245,158,11,.35);z-index:2}
+    .upcoming-card-badge.flash{background:#DC2626;box-shadow:0 2px 10px rgba(220,38,38,.55);animation:flashPulse 2s ease-in-out infinite}
+    .upcoming-card-badge .material-symbols-outlined{font-size:12px;font-variation-settings:'FILL' 1}
+    .upcoming-card-cta{margin-top:auto;width:100%;display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--emerald-800);color:#fff;border:none;padding:13px 20px;border-radius:var(--radius-md);font-weight:700;font-size:15px;cursor:pointer;transition:background .2s,transform .2s,box-shadow .2s}
+    .upcoming-card.flash .upcoming-card-cta{background:linear-gradient(135deg,#DC2626,#B91C1C)}
+    .upcoming-card-cta:hover{background:var(--emerald-700);box-shadow:var(--shadow-md);transform:translateY(-1px)}
+    .upcoming-card.flash .upcoming-card-cta:hover{background:linear-gradient(135deg,#B91C1C,#991B1B)}
+    .upcoming-card-cta:active{transform:scale(.98)}
+    .upcoming-card-cta .material-symbols-outlined{font-size:20px;font-variation-settings:'FILL' 1}
+
+    .upcoming-note{margin-top:var(--space-lg);padding:14px 18px;background:var(--emerald-100);border:1px solid var(--emerald-300);border-radius:var(--radius-md);display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600;color:var(--emerald-900);flex-wrap:wrap}
+    html[data-theme="dark"] .upcoming-note{background:var(--surface-3);border-color:var(--emerald-700);color:var(--emerald-300)}
+    .upcoming-note .material-symbols-outlined{font-size:20px;flex-shrink:0}
+
+    /* WHY */
+    .why{padding-block:var(--space-xl)}
+    .why-grid{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-lg)}
+    @media (max-width:880px){.why-grid{grid-template-columns:1fr}}
+    .why-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:var(--space-lg);position:relative;overflow:hidden}
+    .why-card .tag{font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--text-soft);font-family:var(--font-latin)}
+    .why-card h3{font-size:23px;font-weight:700;margin-top:12px;line-height:1.4}
+    .why-card p{margin-top:14px;color:var(--text-muted);line-height:1.75;font-size:15.5px}
+    .why-card.solution{background:var(--emerald-900);color:#fff;border-color:var(--emerald-900)}
+    .why-card.solution .tag{color:var(--emerald-300)}
+    .why-card.solution h3{color:#fff}
+    .why-card.solution p{color:color-mix(in srgb,#fff 78%,transparent)}
+    .why-flow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:var(--space-md);font-size:14px;font-weight:600;color:var(--text-muted)}
+    .why-flow .material-symbols-outlined{font-size:18px;color:var(--text-soft)}
+    .why-flow .step{background:var(--surface-2);border:1px solid var(--border);padding:8px 14px;border-radius:var(--radius-full);color:var(--text)}
+
+    /* MISSION */
+    .mission{padding-block:var(--space-xl);background:var(--surface-2);border-block:1px solid var(--border);position:relative;overflow:hidden}
+    .mission::before{content:"";position:absolute;inset-inline-start:-8%;top:-30%;width:480px;height:480px;background:radial-gradient(circle,color-mix(in srgb,var(--emerald-500) 18%,transparent) 0%,transparent 68%);pointer-events:none}
+    .mission-inner{position:relative;z-index:1;max-width:880px;margin-inline:auto;text-align:center}
+    .mission-inner .mission-icon{width:64px;height:64px;border-radius:18px;background:var(--emerald-100);color:var(--emerald-800);display:inline-flex;align-items:center;justify-content:center;margin-bottom:20px}
+    html[data-theme="dark"] .mission-inner .mission-icon{background:var(--surface-3);color:var(--emerald-300)}
+    .mission-inner .mission-icon .material-symbols-outlined{font-size:32px}
+    .mission-quote{font-size:clamp(22px,3vw,34px);font-weight:700;line-height:1.5;color:var(--text)}
+    .mission-quote .em{color:var(--emerald-700)}
+    .mission-text{margin-top:24px;font-size:17px;line-height:1.85;color:var(--text-muted)}
+    .mission-text + .mission-text{margin-top:14px}
+    .mission-badge{margin-top:30px;display:inline-flex;align-items:center;gap:8px;font-size:13.5px;font-weight:600;color:var(--emerald-700);background:var(--emerald-100);padding:8px 16px;border-radius:var(--radius-full)}
+    html[data-theme="dark"] .mission-badge{color:var(--emerald-300);background:var(--surface-3)}
+
+    /* TESTIMONIALS */
+    .testimonials{padding-block:var(--space-xl)}
+    .testimonials-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--space-md);margin-top:var(--space-lg)}
+    @media (max-width:1100px){.testimonials-grid{grid-template-columns:repeat(3,1fr)}}
+    @media (max-width:860px){.testimonials-grid{display:flex;flex-wrap:nowrap;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;gap:14px;padding-bottom:14px;margin-inline:calc(-1*var(--space-sm));padding-inline:var(--space-sm);scrollbar-width:thin}.testimonial-card{flex:0 0 82%;min-width:82%;scroll-snap-align:start}.testimonial-card.featured{flex:0 0 88%;min-width:88%}}
+    .testimonial-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:var(--space-md);display:flex;flex-direction:column;gap:12px;transition:transform .25s,box-shadow .25s,border-color .25s;position:relative;overflow:hidden}
+    .testimonial-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-md);border-color:var(--emerald-500)}
+    .testimonial-card .quote-icon{color:var(--emerald-700);opacity:.35}
+    .testimonial-card .quote-icon .material-symbols-outlined{font-size:28px}
+    .testimonial-card p{font-size:15px;line-height:1.8;color:var(--text);flex:1}
+    .testimonial-card .author{display:flex;align-items:center;gap:10px;font-size:12.5px;color:var(--text-soft);font-weight:600;padding-top:12px;border-top:1px dashed var(--border)}
+    .testimonial-avatar{width:34px;height:34px;border-radius:50%;flex-shrink:0;object-fit:cover;border:2px solid var(--emerald-100);background:var(--emerald-100)}
+    .testimonial-card.featured{grid-column:span 2;background:linear-gradient(155deg,var(--emerald-900),#052C1F);color:#fff;border-color:var(--emerald-900)}
+    @media (max-width:860px){.testimonial-card.featured{grid-column:auto}}
+    .testimonial-card.featured .quote-icon{color:var(--emerald-300);opacity:.55}
+    .testimonial-card.featured p{color:#F2FBF6;font-size:16.5px;line-height:1.9;font-weight:500}
+    .testimonial-card.featured .author{border-top-color:rgba(255,255,255,.15);color:rgba(255,255,255,.7)}
+    .testimonial-card.featured .testimonial-avatar{border-color:rgba(255,255,255,.25);background:rgba(255,255,255,.1)}
+
+    /* PROOF */
+    .proof{padding-block:var(--space-xl);background:var(--surface);border-block:1px solid var(--border);position:relative;overflow:hidden}
+    .proof-inner{position:relative;z-index:1}
+    .proof-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:var(--space-lg);margin-top:var(--space-lg)}
+    @media (max-width:880px){.proof-grid{grid-template-columns:1fr;gap:var(--space-md)}}
+    .proof-card{background:var(--surface-2);border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden;display:flex;flex-direction:column;cursor:pointer;transition:transform .3s,box-shadow .3s,border-color .3s;position:relative}
+    .proof-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg);border-color:var(--emerald-500)}
+    .proof-image-wrap{position:relative;width:100%;aspect-ratio:16/10;overflow:hidden;background:linear-gradient(135deg,var(--surface-3),var(--surface-2))}
+    .proof-image{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+    .proof-card:hover .proof-image{transform:scale(1.04)}
+    .proof-overlay{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 40%,rgba(0,0,0,.7) 100%);opacity:0;transition:opacity .3s;display:flex;align-items:flex-end;justify-content:center;padding:20px}
+    .proof-card:hover .proof-overlay{opacity:1}
+    .proof-overlay .material-symbols-outlined{color:#fff;font-size:38px;font-variation-settings:'FILL' 1}
+    .proof-badge-top{position:absolute;top:14px;inset-inline-start:14px;background:rgba(14,133,98,.95);color:#fff;font-size:11.5px;font-weight:700;padding:6px 12px;border-radius:var(--radius-full);display:flex;align-items:center;gap:6px;backdrop-filter:blur(6px);box-shadow:0 4px 12px rgba(0,0,0,.2);z-index:2}
+    .proof-badge-top .material-symbols-outlined{font-size:14px;font-variation-settings:'FILL' 1}
+    .proof-body{padding:var(--space-md);display:flex;flex-direction:column;gap:10px}
+    .proof-title{font-size:19px;font-weight:700;color:var(--text);line-height:1.4;display:flex;align-items:center;gap:8px}
+    .proof-title .material-symbols-outlined{font-size:22px;color:var(--emerald-700)}
+    .proof-desc{font-size:14.5px;color:var(--text-muted);line-height:1.7}
+    .proof-meta{display:flex;align-items:center;gap:14px;padding-top:12px;margin-top:4px;border-top:1px dashed var(--border);font-size:12.5px;font-weight:600;color:var(--text-soft)}
+    .proof-meta span{display:flex;align-items:center;gap:5px}
+    .proof-meta .material-symbols-outlined{font-size:16px;color:var(--emerald-700)}
+    .proof-cta{margin-top:var(--space-md);text-align:center}
+    .proof-cta .btn{display:inline-flex}
+    .proof-caption{font-size:12px;color:var(--text-soft);text-align:center;margin-top:14px;font-style:italic}
+
+    /* LIGHTBOX */
+    .lightbox{position:fixed;inset:0;background:rgba(0,0,0,.92);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;z-index:10001;padding:var(--space-md);cursor:zoom-out}
+    .lightbox.open{display:flex}
+    .lightbox-content{position:relative;max-width:min(1100px,95vw);max-height:90vh;display:flex;flex-direction:column;gap:14px;cursor:default}
+    .lightbox-img{max-width:100%;max-height:78vh;width:auto;height:auto;border-radius:var(--radius-md);box-shadow:0 30px 90px rgba(0,0,0,.6);object-fit:contain;background:#0a0a0a}
+    .lightbox-caption{color:#fff;text-align:center;font-size:15px;font-weight:600;padding:0 20px}
+    .lightbox-close{position:absolute;top:-52px;inset-inline-end:0;width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.25);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background .2s;backdrop-filter:blur(6px)}
+    .lightbox-close:hover{background:rgba(255,255,255,.3)}
+    .lightbox-close .material-symbols-outlined{font-size:22px}
+
+    /* HOW */
+    .how{padding-block:var(--space-xl);background:var(--surface-2);border-block:1px solid var(--border)}
+    .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--space-md);position:relative}
+    @media (max-width:980px){.steps{grid-template-columns:1fr 1fr}}
+    @media (max-width:560px){.steps{grid-template-columns:1fr}}
+    .step-line{position:absolute;top:38px;inset-inline-start:12%;inset-inline-end:12%;height:1px;background:repeating-linear-gradient(to right,var(--border) 0 8px,transparent 8px 16px);z-index:0}
+    @media (max-width:980px){.step-line{display:none}}
+    .step-card{position:relative;z-index:1;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:var(--space-md);transition:transform .25s,box-shadow .25s,border-color .25s}
+    .step-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-md);border-color:var(--emerald-500)}
+    .step-num{width:44px;height:44px;border-radius:12px;background:var(--emerald-100);color:var(--emerald-800);display:flex;align-items:center;justify-content:center;font-family:var(--font-mono);font-weight:600;font-size:16px;margin-bottom:16px}
+    .step-card .material-symbols-outlined.step-icon{color:var(--emerald-700);font-size:22px;margin-inline-end:8px;vertical-align:middle}
+    .step-card h3{font-size:17.5px;font-weight:700;display:inline}
+    .step-card p{margin-top:10px;color:var(--text-muted);font-size:14.5px;line-height:1.7}
+
+    /* COMP (All subjects - DYNAMIC) */
+    .comp{padding-block:var(--space-xl)}
+    .comp-head{display:flex;justify-content:space-between;align-items:flex-end;gap:var(--space-md);margin-bottom:var(--space-lg);padding-bottom:var(--space-sm);border-bottom:1px solid var(--border)}
+    .comp-head .section-head{margin-bottom:0}
+    .view-all{display:flex;align-items:center;gap:6px;font-weight:600;font-size:14.5px;color:var(--emerald-700);flex-shrink:0}
+    .view-all .material-symbols-outlined{font-size:19px}
+    @media (max-width:640px){.comp-head{flex-direction:column;align-items:flex-start}}
+    .comp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--space-md)}
+    @media (max-width:980px){.comp-grid{grid-template-columns:1fr 1fr}}
+    @media (max-width:640px){.comp-grid{grid-template-columns:1fr}}
+    .comp-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s,border-color .25s;cursor:pointer}
+    .comp-card:hover{transform:translateY(-5px);box-shadow:var(--shadow-md);border-color:var(--emerald-500)}
+    .comp-visual{height:120px;background:linear-gradient(135deg,var(--emerald-100),var(--surface-2));display:flex;align-items:center;justify-content:center;position:relative}
+    .comp-visual .material-symbols-outlined{font-size:44px;color:var(--emerald-700);opacity:.85}
+    .badge{position:absolute;top:12px;inset-inline-start:12px;font-size:12px;font-weight:700;padding:5px 12px;border-radius:var(--radius-full);display:flex;align-items:center;gap:6px}
+    .badge-open{background:var(--emerald-800);color:#fff}
+    .badge-flash{background:#DC2626;color:#fff;animation:flashPulse 2s ease-in-out infinite}
+    .comp-body{padding:var(--space-sm) var(--space-sm) var(--space-md);display:flex;flex-direction:column;gap:12px;flex:1}
+    .comp-body h3{font-size:18px;font-weight:700}
+    .comp-stats{display:flex;gap:16px;color:var(--text-muted);font-size:13.5px}
+    .comp-stats span{display:flex;align-items:center;gap:5px}
+    .comp-stats .material-symbols-outlined{font-size:17px}
+    .comp-footer{margin-top:auto;padding-top:14px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center}
+    .comp-price{font-family:var(--font-mono);font-weight:600;color:var(--emerald-800);font-size:15px}
+    .comp-price.flash{color:#DC2626}
+    html[data-theme="dark"] .comp-price{color:var(--emerald-300)}
+    html[data-theme="dark"] .comp-price.flash{color:#F87171}
+    .comp-price s{color:var(--text-soft);font-size:12px;margin-inline-start:4px;text-decoration-color:#DC2626}
+    .comp-empty{grid-column:1/-1;text-align:center;padding:60px 20px;color:var(--text-muted)}
+    .comp-empty .material-symbols-outlined{font-size:64px;color:var(--text-soft);opacity:.5;margin-bottom:16px}
+
+    /* PRICING */
+    .pricing{padding-block:var(--space-xl);position:relative;overflow:hidden}
+    .pricing-inner{position:relative;z-index:1}
+    .pricing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--space-md);align-items:stretch;margin-top:var(--space-lg)}
+    @media (max-width:1100px){.pricing-grid{grid-template-columns:1fr 1fr}}
+    @media (max-width:720px){.pricing-grid{grid-template-columns:1fr}}
+    .price-card{position:relative;background:var(--surface);border:1.5px solid var(--border);border-radius:var(--radius-lg);padding:var(--space-md);display:flex;flex-direction:column;gap:16px;transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
+    .price-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-md);border-color:var(--emerald-500)}
+    .price-card.featured{border:2px solid var(--emerald-700);box-shadow:var(--shadow-md)}
+    .price-card.featured::before{content:"";position:absolute;top:0;inset-inline:0;height:4px;background:linear-gradient(90deg,var(--emerald-700),var(--emerald-500));border-radius:var(--radius-lg) var(--radius-lg) 0 0}
+    .price-card.flash{border:2px solid #DC2626;box-shadow:0 8px 30px rgba(220,38,38,.2)}
+    .price-card.flash::before{content:"";position:absolute;top:0;inset-inline:0;height:4px;background:linear-gradient(90deg,#DC2626,#F59E0B);border-radius:var(--radius-lg) var(--radius-lg) 0 0}
+    .price-badge{position:absolute;top:-12px;inset-inline-end:22px;background:var(--emerald-700);color:#fff;font-size:11.5px;font-weight:700;padding:5px 14px;border-radius:var(--radius-full);box-shadow:var(--shadow-sm)}
+    .price-badge.flash{background:#DC2626;animation:flashPulse 2s ease-in-out infinite}
+    .price-header{display:flex;align-items:flex-start;gap:12px}
+    .price-icon{width:48px;height:48px;border-radius:14px;background:var(--emerald-100);color:var(--emerald-800);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+    html[data-theme="dark"] .price-icon{background:var(--surface-3);color:var(--emerald-300)}
+    .price-card.flash .price-icon{background:#FEE2E2;color:#DC2626}
+    html[data-theme="dark"] .price-card.flash .price-icon{background:#3F1210;color:#F87171}
+    .price-icon .material-symbols-outlined{font-size:26px;font-variation-settings:'FILL' 1}
+    .price-name{font-size:19px;font-weight:700;color:var(--text);line-height:1.3}
+    .price-tagline{font-size:13px;color:var(--text-soft);font-weight:600;margin-top:2px}
+    .price-amount-row{display:flex;align-items:baseline;gap:8px;padding-block:6px;border-bottom:1px dashed var(--border);flex-wrap:wrap}
+    .price-amount{font-family:var(--font-mono);font-size:40px;font-weight:700;color:var(--emerald-800);letter-spacing:-.02em;line-height:1}
+    html[data-theme="dark"] .price-amount{color:var(--emerald-300)}
+    .price-card.flash .price-amount{color:#DC2626}
+    html[data-theme="dark"] .price-card.flash .price-amount{color:#F87171}
+    .price-currency{font-size:16px;font-weight:700;color:var(--text-muted)}
+    .price-old{font-family:var(--font-mono);font-size:20px;font-weight:600;color:var(--text-soft);text-decoration:line-through;text-decoration-color:#DC2626;text-decoration-thickness:2px;margin-inline-start:4px}
+    .price-period{font-size:12.5px;color:var(--text-soft);font-weight:600;margin-inline-start:auto}
+    .price-features{display:flex;flex-direction:column;gap:11px;flex:1;padding-top:4px}
+    .price-feature{display:flex;align-items:flex-start;gap:10px;font-size:14.5px;line-height:1.55;color:var(--text-muted)}
+    .price-feature .material-symbols-outlined{font-size:20px;color:var(--emerald-700);flex-shrink:0;margin-top:1px}
+    .price-card.flash .price-feature .material-symbols-outlined{color:#DC2626}
+    html[data-theme="dark"] .price-feature .material-symbols-outlined{color:var(--emerald-300)}
+    html[data-theme="dark"] .price-card.flash .price-feature .material-symbols-outlined{color:#F87171}
+    .price-cta{margin-top:auto}
+    .price-cta .btn{width:100%;padding:14px 20px}
+    .price-card.flash .price-cta .btn{background:#DC2626}
+    .price-card.flash .price-cta .btn:hover{background:#B91C1C}
+
+    /* RESOURCES (DYNAMIC) */
+    .resources{padding-block:var(--space-xl);background:var(--surface);border-block:1px solid var(--border)}
+    .resources-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--space-md)}
+    @media (max-width:980px){.resources-grid{grid-template-columns:1fr 1fr}}
+    @media (max-width:640px){.resources-grid{grid-template-columns:1fr}}
+    .resource-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s,border-color .25s;cursor:pointer}
+    .resource-card:hover{transform:translateY(-5px);box-shadow:var(--shadow-md);border-color:var(--emerald-500)}
+    .resource-visual{height:140px;background:linear-gradient(135deg,var(--surface-3),var(--surface-2));display:flex;align-items:center;justify-content:center;position:relative}
+    .resource-visual .material-symbols-outlined{font-size:48px;color:var(--emerald-700);opacity:.8}
+    .resource-lock{position:absolute;top:12px;inset-inline-end:12px;background:rgba(0,0,0,.65);color:#fff;width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;backdrop-filter:blur(4px);border:1px solid rgba(255,255,255,.2)}
+    .resource-lock .material-symbols-outlined{font-size:18px;color:#fff;opacity:1}
+    .resource-body{padding:var(--space-md);display:flex;flex-direction:column;gap:10px;flex:1}
+    .resource-body h3{font-size:17px;font-weight:700;line-height:1.4}
+    .resource-desc{font-size:14px;color:var(--text-muted);line-height:1.6;flex:1;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+    .resource-meta{display:flex;gap:10px;font-size:12.5px;color:var(--text-soft);font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+    .resource-meta span{display:flex;align-items:center;gap:4px}
+    .resource-meta .material-symbols-outlined{font-size:15px}
+    .resource-footer{margin-top:auto;padding-top:12px;border-top:1px solid var(--border)}
+    .resource-footer .btn{width:100%;font-size:14px;padding:10px 16px}
+    .resource-empty{grid-column:1/-1;text-align:center;padding:60px 20px;color:var(--text-muted)}
+
+    /* FAQ */
+    .faq{padding-block:var(--space-xl);background:var(--surface-2);border-block:1px solid var(--border)}
+    .faq-list{max-width:760px;margin-inline:auto;display:flex;flex-direction:column;gap:10px}
+    .faq-item{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-md);overflow:hidden}
+    .faq-q{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 20px;background:none;border:none;text-align:start;font-size:16px;font-weight:600;color:var(--text)}
+    .faq-q .material-symbols-outlined{color:var(--text-soft);transition:transform .3s;flex-shrink:0}
+    .faq-item[data-open="true"] .faq-q .material-symbols-outlined{transform:rotate(180deg);color:var(--emerald-700)}
+    .faq-a{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s}
+    .faq-item[data-open="true"] .faq-a{grid-template-rows:1fr}
+    .faq-a-inner{overflow:hidden}
+    .faq-a p{padding:0 20px 20px;color:var(--text-muted);line-height:1.75;font-size:15px}
+
+    /* FINAL CTA */
+    .final-cta{margin:var(--space-xl) auto;max-width:var(--container);background:linear-gradient(155deg,var(--emerald-900),#052C1F);border-radius:28px;padding:var(--space-xl) var(--space-lg);text-align:center;color:#fff;position:relative;overflow:hidden}
+    .final-cta::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 30% 20%,rgba(143,220,185,.18),transparent 55%)}
+    .final-cta > *{position:relative;z-index:1}
+    .final-cta h2{font-size:clamp(28px,4vw,42px);font-weight:700;line-height:1.3;max-width:640px;margin-inline:auto}
+    .final-cta p{margin-top:16px;font-size:17px;color:rgba(255,255,255,.75)}
+    .final-cta .btn-primary{background:#fff;color:var(--emerald-900);margin-top:30px}
+
+    /* FOOTER */
+    footer{padding-block:var(--space-lg);border-top:1px solid var(--border)}
+    .footer-top{display:flex;justify-content:space-between;gap:var(--space-lg);flex-wrap:wrap;padding-bottom:var(--space-md)}
+    .footer-brand{max-width:320px}
+    .footer-brand .brand{margin-bottom:12px}
+    .footer-brand p{color:var(--text-muted);font-size:14.5px;line-height:1.7}
+    .footer-cols{display:flex;gap:var(--space-xl);flex-wrap:wrap}
+    .footer-col h4{font-size:13.5px;font-weight:700;color:var(--text-soft);text-transform:uppercase;letter-spacing:.04em;margin-bottom:14px}
+    .footer-col ul{display:flex;flex-direction:column;gap:10px}
+    .footer-col a{font-size:14.5px;color:var(--text-muted);transition:color .2s}
+    .footer-col a:hover{color:var(--emerald-700)}
+    .footer-bottom{padding-top:var(--space-md);border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;font-size:13.5px;color:var(--text-soft)}
+
+    .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s,transform .7s}
+    .reveal.in{opacity:1;transform:none}
+    @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}}
+    .visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+    /* ================= WHATSAPP MODAL ================= */
+    .wa-modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.6);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;z-index:10002;padding:var(--space-sm);overflow-y:auto}
+    .wa-modal-overlay.open{display:flex}
+    .wa-modal-box{background:var(--surface);border-radius:20px;max-width:520px;width:100%;overflow:hidden;box-shadow:0 30px 90px rgba(0,0,0,.5);border:1px solid var(--border);margin:auto;animation:waModalIn .3s cubic-bezier(.2,.9,.3,1.2)}
+    @keyframes waModalIn{from{transform:scale(.92);opacity:0}to{transform:scale(1);opacity:1}}
+    .wa-modal-header{padding:18px 22px;display:flex;align-items:center;justify-content:space-between;color:#fff;background:linear-gradient(135deg,var(--emerald-800),var(--emerald-700))}
+    .wa-modal-header .wa-title{display:flex;align-items:center;gap:10px;font-weight:700;font-size:17px}
+    .wa-modal-header .wa-close{background:rgba(255,255,255,.2);border:none;width:34px;height:34px;border-radius:50%;color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background .15s}
+    .wa-modal-header .wa-close:hover{background:rgba(255,255,255,.35)}
+    .wa-modal-body{padding:22px;display:flex;flex-direction:column;gap:14px;max-height:82vh;overflow-y:auto}
+
+    .wa-field label{display:block;font-size:13.5px;font-weight:700;color:var(--text);margin-bottom:6px}
+    .wa-field input,.wa-field select{width:100%;padding:12px 14px;border:1.5px solid var(--border);border-radius:10px;background:var(--surface);color:var(--text);font-family:inherit;font-size:15px;outline:none;transition:border-color .15s;cursor:pointer}
+    .wa-field input{cursor:text}
+    .wa-field input:focus,.wa-field select:focus{border-color:var(--emerald-700)}
+
+    .wa-summary{background:var(--emerald-100);border:1px solid var(--emerald-300);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:6px;position:relative;overflow:hidden}
+    html[data-theme="dark"] .wa-summary{background:var(--surface-3);border-color:var(--emerald-700)}
+    .wa-summary-name{font-size:16px;font-weight:700;color:var(--emerald-900)}
+    html[data-theme="dark"] .wa-summary-name{color:var(--emerald-300)}
+    .wa-summary-price{font-family:var(--font-mono);font-size:20px;font-weight:700;color:var(--emerald-700);display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
+    html[data-theme="dark"] .wa-summary-price{color:var(--emerald-300)}
+    .wa-summary-price s{font-size:14px;color:var(--text-soft);text-decoration-color:#DC2626;text-decoration-thickness:2px}
+
+    .wa-pay-title{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:700;color:var(--text);margin-top:4px}
+    .wa-pay-title .material-symbols-outlined{font-size:20px;color:var(--emerald-700)}
+    .wa-pay-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    @media (max-width:440px){.wa-pay-grid{grid-template-columns:1fr}}
+    .wa-pay-card{background:var(--surface);border:1.5px solid var(--border);border-radius:12px;padding:12px;display:flex;align-items:center;gap:10px;transition:border-color .2s,box-shadow .2s,background .2s;cursor:pointer;position:relative}
+    .wa-pay-card:hover{border-color:var(--emerald-500);box-shadow:0 4px 12px rgba(14,133,98,.08)}
+    .wa-pay-card.selected{border-color:var(--emerald-700);background:var(--emerald-100);box-shadow:0 0 0 2px var(--emerald-700)}
+    html[data-theme="dark"] .wa-pay-card.selected{background:var(--surface-3)}
+    .wa-pay-logo{width:42px;height:42px;border-radius:10px;flex-shrink:0;background:var(--surface-2);overflow:hidden;border:1px solid var(--border);display:flex;align-items:center;justify-content:center}
+    .wa-pay-logo img{width:100%;height:100%;object-fit:contain;padding:3px}
+    .wa-pay-info{flex:1;min-width:0}
+    .wa-pay-name{font-size:13.5px;font-weight:700;color:var(--text);margin-bottom:2px}
+    .wa-pay-num{font-family:var(--font-mono);font-size:13.5px;font-weight:600;color:var(--emerald-700);direction:ltr;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    html[data-theme="dark"] .wa-pay-num{color:var(--emerald-300)}
+    .wa-pay-card .material-symbols-outlined.copy-icon{font-size:18px;color:var(--text-soft);flex-shrink:0}
+    .wa-pay-card.copied{border-color:#10B981;background:#ECFDF5}
+    html[data-theme="dark"] .wa-pay-card.copied{background:#062E22;border-color:#10B981}
+    .wa-pay-card.copied .material-symbols-outlined.copy-icon{color:#10B981}
+
+    .wa-info{display:flex;align-items:flex-start;gap:8px;padding:10px 12px;background:var(--surface-2);border:1px solid var(--border);border-radius:10px;font-size:12.5px;line-height:1.6;color:var(--text-muted)}
+    .wa-info .material-symbols-outlined{font-size:18px;color:var(--emerald-700);flex-shrink:0;margin-top:1px}
+
+    .wa-send-btn{width:100%;background:#25D366;color:#fff;border:none;padding:14px;border-radius:12px;font-weight:700;font-size:15.5px;display:flex;align-items:center;justify-content:center;gap:10px;cursor:pointer;transition:background .18s,transform .18s}
+    .wa-send-btn:hover{background:#128C7E}
+    .wa-send-btn:active{transform:scale(.98)}
+    .wa-send-btn .material-symbols-outlined{font-size:22px}
+
+    /* COPY TOAST */
+    .copy-toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--emerald-800);color:#fff;padding:10px 20px;border-radius:999px;font-size:14px;font-weight:600;display:flex;align-items:center;gap:8px;box-shadow:0 10px 30px rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;z-index:10003}
+    .copy-toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  </style>
+</head>
+<body>
+
+<a href="#main" class="visually-hidden">تخطي إلى المحتوى الرئيسي</a>
+
+<div class="copy-toast" id="copyToast">
+  <span class="material-symbols-outlined icon-fill" style="font-size:18px;">check_circle</span>
+  <span>تم النسخ!</span>
+</div>
+
+<!-- ============ NAVBAR ============ -->
+<nav class="navbar" id="navbar">
+  <div class="wrap nav-inner">
+    <a href="{% url 'home' %}" class="brand">
+      <img class="brand-logo" src="https://res.cloudinary.com/dobbzalqp/image/upload/v1794746301/btnhrwqkgkwvmdlprr13.jpg" alt="Temhidi">
+      <span>
+        <span class="brand-ar">تمهيدي</span>
+        <span class="brand-latin">TEMHIDI</span>
+      </span>
+    </a>
+
+    <ul class="nav-links">
+      <li><a href="#upcoming">مواد أساسية</a></li>
+      <li><a href="#pricing">الأسعار</a></li>
+      <li><a href="#how">كيف يعمل</a></li>
+      <li><a href="#competitions">كل المواد</a></li>
+      <li><a href="#resources">الموارد</a></li>
+      <li><a href="#faq">الأسئلة الشائعة</a></li>
+    </ul>
+
+    <div class="nav-actions">
+      <div class="lang-switch" role="group" aria-label="اختيار اللغة">
+        <button type="button" data-lang="ar" class="active">AR</button>
+        <button type="button" data-lang="fr">FR</button>
+        <button type="button" data-lang="en">EN</button>
+      </div>
+      <button type="button" class="icon-btn" id="themeToggle" aria-label="تبديل الوضع الليلي">
+        <span class="material-symbols-outlined" id="themeIcon">dark_mode</span>
+      </button>
+      <a href="{% url 'login' %}" class="btn btn-ghost btn-sm">تسجيل الدخول</a>
+      <a href="{% url 'signup' %}" class="btn btn-primary btn-sm">تسجيل جديد</a>
+      <button class="hamburger" id="hamburgerBtn" aria-label="القائمة" aria-expanded="false" aria-controls="mobilePanel">
+        <span class="material-symbols-outlined" id="hamburgerIcon">menu</span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<div class="mobile-panel" id="mobilePanel">
+  <a href="#upcoming">مواد أساسية</a>
+  <a href="#pricing">الأسعار</a>
+  <a href="#how">كيف يعمل</a>
+  <a href="#competitions">كل المواد</a>
+  <a href="#resources">الموارد</a>
+  <a href="#faq">الأسئلة الشائعة</a>
+  <div class="mobile-panel-utils">
+    <div class="lang-switch" role="group" aria-label="اختيار اللغة">
+      <button type="button" data-lang="ar" class="active">AR</button>
+      <button type="button" data-lang="fr">FR</button>
+      <button type="button" data-lang="en">EN</button>
+    </div>
+    <button type="button" class="icon-btn" id="themeToggleMobile" aria-label="تبديل الوضع الليلي">
+      <span class="material-symbols-outlined" id="themeIconMobile">dark_mode</span>
+    </button>
+  </div>
+  <div class="mobile-panel-actions">
+    <a href="{% url 'login' %}" class="btn btn-secondary btn-block">تسجيل الدخول</a>
+    <a href="{% url 'signup' %}" class="btn btn-primary btn-block">تسجيل جديد</a>
+  </div>
+</div>
+
+<main id="main">
+
+<!-- ============ HERO ============ -->
+<header class="hero" id="top">
+  <video class="hero-video" autoplay muted loop playsinline preload="metadata"
+         poster="https://res.cloudinary.com/dobbzalqp/image/upload/v1794746301/btnhrwqkgkwvmdlprr13.jpg">
+    <source src="https://videos.pexels.com/video-files/3255275/3255275-uhd_2560_1440_25fps.mp4" type="video/mp4">
+  </video>
+  <div class="hero-video-overlay"></div>
+
+  <div class="wrap hero-inner">
+    <div class="hero-copy reveal">
+      <span class="eyebrow" style="background:rgba(143,220,185,.18);color:#8FDCB9;border:1px solid rgba(143,220,185,.35);">
+        <span class="material-symbols-outlined" style="font-size:16px;">school</span>
+        <span>كلية الاقتصاد والتسيير</span>
+      </span>
+      <h1 style="margin-top:20px;">
+        <span>استعد لموادك</span><br>
+        <span class="accent">بثقة، مع تمهيدي.</span>
+      </h1>
+      <p class="lead">منصة رقمية موريتانية تساعدك على التدرب ومحاكاة أسئلة الامتحانات بنظام QCM، تمامًا كما ستواجهها يوم الامتحان.</p>
+      <div class="hero-cta">
+        <a href="#flashSale" class="btn btn-primary" id="heroPrimaryCta">
+          <span>⚡ عرض فلاش — 50 MRU</span>
+          <span class="material-symbols-outlined" style="font-size:19px;">arrow_back</span>
+        </a>
+        <a href="#competitions" class="btn btn-secondary">استكشف المواد</a>
+      </div>
+      <div class="trust-strip">
+        <span class="trust-item"><span class="material-symbols-outlined">quiz</span><span>10 أسئلة عشوائية</span></span>
+        <span class="trust-item"><span class="material-symbols-outlined">timer</span><span>تصحيح فوري</span></span>
+        <span class="trust-item"><span class="material-symbols-outlined">insights</span><span>ملاحظة على 20</span></span>
+        <span class="trust-item"><span class="material-symbols-outlined">psychology</span><span>تمهيدي AI بالحسانية</span></span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ============ FLASH SALE BANNER (24H) ============ -->
+<section class="flash-sale" id="flashSale">
+  <div class="wrap flash-sale-inner">
+    <div class="flash-sale-content">
+      <span class="flash-sale-badge">
+        <span class="material-symbols-outlined icon-fill" style="font-size:18px;">bolt</span>
+        عرض فلاش محدود — 24 ساعة فقط
+      </span>
+      <h2 class="flash-sale-title">
+        كل مادة بـ <span class="flash-price">50 MRU</span> <s>150 MRU</s>
+      </h2>
+      <p class="flash-sale-sub">⏳ لا تفوّت الفرصة — اختر مادتك الآن قبل انتهاء العرض</p>
+    </div>
+    <div class="flash-countdown" id="flashCountdown" aria-live="polite">
+      <div class="cd-box"><b id="cdHours">24</b><small>ساعة</small></div>
+      <div class="cd-box"><b id="cdMinutes">00</b><small>دقيقة</small></div>
+      <div class="cd-box"><b id="cdSeconds">00</b><small>ثانية</small></div>
+    </div>
+    <button type="button" class="btn flash-sale-cta" onclick="openWhatsAppModal('', '50')">
+      <span class="material-symbols-outlined" style="font-size:20px;">shopping_cart</span>
+      <span>اشترِ الآن بـ 50 MRU</span>
+    </button>
+  </div>
+</section>
+
+<!-- ============ ESSENTIAL SUBJECTS (STATIC — FRENCH) ============ -->
+<section class="upcoming" id="upcoming">
+  <div class="wrap upcoming-inner">
+    <div class="upcoming-hero-banner reveal">
+      <span class="upcoming-hero-badge">
+        <span class="material-symbols-outlined">campaign</span>
+        <span>عاجل</span>
+      </span>
+      <div style="flex:1;min-width:260px;">
+        <h3>
+          <span>المواد الأساسية…</span>
+          <span class="highlight"> هل بدأت التحضير؟</span>
+        </h3>
+        <p>هذه أصعب المواد التي يواجه فيها الطلاب صعوبة — الفصل الأول. لا تنتظر — ابدأ التدريب من الآن.</p>
+      </div>
+      <a href="#competitions" class="btn btn-secondary" style="background:rgba(255,255,255,.15);color:#fff;border-color:rgba(255,255,255,.3);">
+        <span class="material-symbols-outlined" style="font-size:18px;">arrow_back</span>
+        <span>تصفّح الكل</span>
+      </a>
+    </div>
+
+    <div class="upcoming-grid reveal">
+      <!-- Mathématiques L1 -->
+      <div class="upcoming-card flash">
+        <span class="upcoming-card-badge flash">
+          <span class="material-symbols-outlined">bolt</span>
+          <span>عرض فلاش</span>
+        </span>
+        <div class="upcoming-card-icon"><span class="material-symbols-outlined">functions</span></div>
+        <h3 class="upcoming-card-title">Mathématiques — L1</h3>
+        <div class="upcoming-card-meta">
+          <span class="upcoming-card-positions">
+            <span class="material-symbols-outlined">quiz</span>
+            <span>20 سؤال</span>
+          </span>
+        </div>
+        <div class="upcoming-card-diploma">
+          <strong>الفصل :</strong>
+          <span>Fonctions d'une variable : limites et dérivation</span>
+        </div>
+        <div class="upcoming-card-price-row">
+          <span class="upcoming-card-price">50</span>
+          <span class="upcoming-card-currency">MRU</span>
+          <span class="upcoming-card-old-price">150 MRU</span>
+        </div>
+        <button type="button" class="upcoming-card-cta" onclick="openWhatsAppModal('Mathématiques — L1', '50')">
+          <span class="material-symbols-outlined">rocket_launch</span>
+          <span>ابدأ الآن</span>
+        </button>
+      </div>
+
+      <!-- Statistique descriptive L1 -->
+      <div class="upcoming-card flash">
+        <span class="upcoming-card-badge flash">
+          <span class="material-symbols-outlined">bolt</span>
+          <span>عرض فلاش</span>
+        </span>
+        <div class="upcoming-card-icon"><span class="material-symbols-outlined">bar_chart</span></div>
+        <h3 class="upcoming-card-title">Statistique descriptive — L1</h3>
+        <div class="upcoming-card-meta">
+          <span class="upcoming-card-positions">
+            <span class="material-symbols-outlined">quiz</span>
+            <span>20 سؤال</span>
+          </span>
+        </div>
+        <div class="upcoming-card-diploma">
+          <strong>الفصل :</strong>
+          <span>Terminologie et représentations graphiques</span>
+        </div>
+        <div class="upcoming-card-price-row">
+          <span class="upcoming-card-price">50</span>
+          <span class="upcoming-card-currency">MRU</span>
+          <span class="upcoming-card-old-price">150 MRU</span>
+        </div>
+        <button type="button" class="upcoming-card-cta" onclick="openWhatsAppModal('Statistique descriptive — L1', '50')">
+          <span class="material-symbols-outlined">rocket_launch</span>
+          <span>ابدأ الآن</span>
+        </button>
+      </div>
+
+      <!-- Comptabilité générale L1 -->
+      <div class="upcoming-card flash">
+        <span class="upcoming-card-badge flash">
+          <span class="material-symbols-outlined">bolt</span>
+          <span>عرض فلاش</span>
+        </span>
+        <div class="upcoming-card-icon"><span class="material-symbols-outlined">receipt_long</span></div>
+        <h3 class="upcoming-card-title">Comptabilité générale — L1</h3>
+        <div class="upcoming-card-meta">
+          <span class="upcoming-card-positions">
+            <span class="material-symbols-outlined">quiz</span>
+            <span>20 سؤال</span>
+          </span>
+        </div>
+        <div class="upcoming-card-diploma">
+          <strong>الفصل :</strong>
+          <span>Patrimoine et bilan</span>
+        </div>
+        <div class="upcoming-card-price-row">
+          <span class="upcoming-card-price">50</span>
+          <span class="upcoming-card-currency">MRU</span>
+          <span class="upcoming-card-old-price">150 MRU</span>
+        </div>
+        <button type="button" class="upcoming-card-cta" onclick="openWhatsAppModal('Comptabilité générale — L1', '50')">
+          <span class="material-symbols-outlined">rocket_launch</span>
+          <span>ابدأ الآن</span>
+        </button>
+      </div>
+
+      <!-- Probabilités L2 -->
+      <div class="upcoming-card flash">
+        <span class="upcoming-card-badge flash">
+          <span class="material-symbols-outlined">bolt</span>
+          <span>عرض فلاش</span>
+        </span>
+        <div class="upcoming-card-icon"><span class="material-symbols-outlined">percent</span></div>
+        <h3 class="upcoming-card-title">Probabilités — L2</h3>
+        <div class="upcoming-card-meta">
+          <span class="upcoming-card-positions">
+            <span class="material-symbols-outlined">quiz</span>
+            <span>20 سؤال</span>
+          </span>
+        </div>
+        <div class="upcoming-card-diploma">
+          <strong>الفصل :</strong>
+          <span>Dénombrement et probabilités élémentaires</span>
+        </div>
+        <div class="upcoming-card-price-row">
+          <span class="upcoming-card-price">50</span>
+          <span class="upcoming-card-currency">MRU</span>
+          <span class="upcoming-card-old-price">150 MRU</span>
+        </div>
+        <button type="button" class="upcoming-card-cta" onclick="openWhatsAppModal('Probabilités — L2', '50')">
+          <span class="material-symbols-outlined">rocket_launch</span>
+          <span>ابدأ الآن</span>
+        </button>
+      </div>
+
+      <!-- Comptabilité analytique L2 -->
+      <div class="upcoming-card flash">
+        <span class="upcoming-card-badge flash">
+          <span class="material-symbols-outlined">bolt</span>
+          <span>عرض فلاش</span>
+        </span>
+        <div class="upcoming-card-icon"><span class="material-symbols-outlined">account_balance</span></div>
+        <h3 class="upcoming-card-title">Comptabilité analytique — L2</h3>
+        <div class="upcoming-card-meta">
+          <span class="upcoming-card-positions">
+            <span class="material-symbols-outlined">quiz</span>
+            <span>20 سؤال</span>
+          </span>
+        </div>
+        <div class="upcoming-card-diploma">
+          <strong>الفصل :</strong>
+          <span>Fondamentaux : coûts et charges</span>
+        </div>
+        <div class="upcoming-card-price-row">
+          <span class="upcoming-card-price">50</span>
+          <span class="upcoming-card-currency">MRU</span>
+          <span class="upcoming-card-old-price">150 MRU</span>
+        </div>
+        <button type="button" class="upcoming-card-cta" onclick="openWhatsAppModal('Comptabilité analytique — L2', '50')">
+          <span class="material-symbols-outlined">rocket_launch</span>
+          <span>ابدأ الآن</span>
+        </button>
+      </div>
+
+      <!-- Droit administratif L2 -->
+      <div class="upcoming-card flash">
+        <span class="upcoming-card-badge flash">
+          <span class="material-symbols-outlined">bolt</span>
+          <span>عرض فلاش</span>
+        </span>
+        <div class="upcoming-card-icon"><span class="material-symbols-outlined">gavel</span></div>
+        <h3 class="upcoming-card-title">Droit administratif — L2</h3>
+        <div class="upcoming-card-meta">
+          <span class="upcoming-card-positions">
+            <span class="material-symbols-outlined">quiz</span>
+            <span>35 سؤال</span>
+          </span>
+        </div>
+        <div class="upcoming-card-diploma">
+          <strong>الفصل :</strong>
+          <span>Services publics</span>
+        </div>
+        <div class="upcoming-card-price-row">
+          <span class="upcoming-card-price">50</span>
+          <span class="upcoming-card-currency">MRU</span>
+          <span class="upcoming-card-old-price">150 MRU</span>
+        </div>
+        <button type="button" class="upcoming-card-cta" onclick="openWhatsAppModal('Droit administratif — L2', '50')">
+          <span class="material-symbols-outlined">rocket_launch</span>
+          <span>ابدأ الآن</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="upcoming-note reveal">
+      <span class="material-symbols-outlined icon-fill">info</span>
+      <span>⚡ عرض فلاش: كل مادة بـ <strong>50 MRU</strong> بدلاً من 150 MRU — 24 ساعة فقط! التصحيح فوري، وملاحظتك الأفضل تُحفظ على هاتفك لكل مادة.</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WHY ============ -->
+<section class="why" id="why">
+  <div class="wrap">
+    <div class="section-head center reveal">
+      <span class="eyebrow">
+        <span class="material-symbols-outlined" style="font-size:16px;">help</span>
+        <span>لماذا تمهيدي</span>
+      </span>
+      <h2>التحضير الحقيقي يبدأ بالتدرب، لا بالحفظ فقط</h2>
+      <p>تحويل المراجعة إلى تجربة تدريب عملية تشبه يوم الامتحان نفسه.</p>
+    </div>
+    <div class="why-grid">
+      <div class="why-card reveal">
+        <span class="tag">المشكلة</span>
+        <h3>الامتحانات تحتاج استعدادًا حقيقيًا</h3>
+        <p>النجاح في مواد كلية الاقتصاد والتسيير لا يعتمد فقط على المراجعة، بل على التدرب المتكرر، إدارة الوقت تحت الضغط، والتعرف المسبق على طريقة طرح الأسئلة.</p>
+      </div>
+      <div class="why-card solution reveal">
+        <span class="tag">الحل</span>
+        <h3>تمهيدي يحوّل التحضير إلى تدريب عملي</h3>
+        <p>بدلًا من الاكتفاء بالمراجعة النظرية، تتدرب داخل بيئة رقمية تحاكي أسئلة QCM الحقيقية، بتوقيت وضغط أقرب إلى يوم الامتحان.</p>
+        <div class="why-flow">
+          <span class="step">اختر المادة</span>
+          <span class="material-symbols-outlined">arrow_back</span>
+          <span class="step">تدرب</span>
+          <span class="material-symbols-outlined">arrow_back</span>
+          <span class="step">اختبر نفسك</span>
+          <span class="material-symbols-outlined">arrow_back</span>
+          <span class="step">راجع أخطاءك</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MISSION ============ -->
+<section class="mission" id="mission">
+  <div class="wrap">
+    <div class="mission-inner reveal">
+      <div class="mission-icon"><span class="material-symbols-outlined icon-fill">volunteer_activism</span></div>
+      <p class="mission-quote">نبني أشياء مفيدة يستطيع الناس فعلاً تحمّل تكلفتها والاستفادة منها، خصوصاً عندما يكون المال هو الحاجز بين الطالب والفرصة.</p>
+      <p class="mission-text">نؤمن في تمهيدي أن الأدوات الرقمية المفيدة لا يجب فقط أن تكون جيدة تقنياً، بل يجب أن تكون في متناول من يحتاجها فعلاً.</p>
+      <p class="mission-text">لهذا نحاول أن نجعل الوصول إلى أدوات التحضير والتدرب ممكناً لأكبر عدد من الطلاب، دون أن يكون السعر وحده سبباً في ضياع فرصة.</p>
+      <span class="mission-badge">
+        <span class="material-symbols-outlined" style="font-size:16px;">handshake</span>
+        <span>مبادرة "ادفع ما تستطيع" هي مثال على هذه الفلسفة</span>
+      </span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TESTIMONIALS ============ -->
+<section class="testimonials" id="testimonials">
+  <div class="wrap">
+    <div class="section-head center reveal">
+      <span class="eyebrow">
+        <span class="material-symbols-outlined" style="font-size:16px;">chat</span>
+        <span>من مستخدمينا</span>
+      </span>
+      <h2>ماذا يقول مستخدمونا؟</h2>
+      <p>رسائل حقيقية وصلتنا من مستخدمين على المنصة.</p>
+    </div>
+    <div class="testimonials-grid reveal">
+      <div class="testimonial-card featured" dir="rtl">
+        <div class="quote-icon"><span class="material-symbols-outlined icon-fill">format_quote</span></div>
+        <p>بخصوص عرض "ادفع ما تستطيع" فهو عرض مميز، كان لكم الأسبقية فيه على غيركم. وشهادة لله قد زرت الكثير من المنصات وكانت رسوم الدفع عائقاً أمام تسجيلي، إلا أن تلك المشكلة تلاشت بهذا العرض المتسامح.</p>
+        <div class="author">
+          <img class="testimonial-avatar" src="https://ui-avatars.com/api/?name=Ahmed+Ould+Mohamed&background=0B6B4F&color=fff&bold=true&size=128" alt="Ahmed" loading="lazy">
+          <span>Ahmed Ould Mohamed</span>
+        </div>
+      </div>
+      <div class="testimonial-card" dir="rtl">
+        <div class="quote-icon"><span class="material-symbols-outlined icon-fill">format_quote</span></div>
+        <p>ساويين السعر و أكثر</p>
+        <div class="author">
+          <img class="testimonial-avatar" src="https://ui-avatars.com/api/?name=Mohamed+Lemine&background=0B6B4F&color=fff&bold=true&size=128" alt="ML" loading="lazy">
+          <span>Mohamed Lemine</span>
+        </div>
+      </div>
+      <div class="testimonial-card" dir="rtl">
+        <div class="quote-icon"><span class="material-symbols-outlined icon-fill">format_quote</span></div>
+        <p>هذ مشالله يستحق أكثر من سعرو</p>
+        <div class="author">
+          <img class="testimonial-avatar" src="https://ui-avatars.com/api/?name=Selma+Mint+Moctar&background=0E8562&color=fff&bold=true&size=128" alt="SM" loading="lazy">
+          <span>Selma Mint Moctar</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROOF ============ -->
+<section class="proof" id="proof">
+  <div class="wrap proof-inner">
+    <div class="section-head center reveal">
+      <span class="eyebrow">
+        <span class="material-symbols-outlined" style="font-size:16px;">verified</span>
+        <span>أدلة حقيقية</span>
+      </span>
+      <h2>قصص نجاح حقيقية من مستخدمي تمهيدي</h2>
+      <p>لقطات شاشة ونتائج حقيقية وصلتنا من مستخدمين اجتازوا موادهم بعد التحضير على المنصة.</p>
+    </div>
+    <div class="proof-grid reveal">
+      <div class="proof-card" onclick="openLightbox('https://res.cloudinary.com/dobbzalqp/image/upload/v1791819474/xys88mxnvkkmlnre43hg.jpg', 'نجاح مستخدمي تمهيدي')">
+        <div class="proof-badge-top">
+          <span class="material-symbols-outlined">verified</span>
+          <span>دليل حقيقي</span>
+        </div>
+        <div class="proof-image-wrap">
+          <img class="proof-image" src="https://res.cloudinary.com/dobbzalqp/image/upload/v1791819474/xys88mxnvkkmlnre43hg.jpg" alt="قائمة الناجحين" loading="lazy">
+          <div class="proof-overlay"><span class="material-symbols-outlined">zoom_in</span></div>
+        </div>
+        <div class="proof-body">
+          <h3 class="proof-title"><span class="material-symbols-outlined">emoji_events</span><span>نجاح في المواد</span></h3>
+          <p class="proof-desc">قائمة الناجحين — من بينهم مستخدمون حضّروا عبر منصة تمهيدي واجتازوا بنجاح بفضل الله.</p>
+          <div class="proof-meta">
+            <span><span class="material-symbols-outlined">school</span><span>طلبة جامعيون</span></span>
+            <span><span class="material-symbols-outlined">date_range</span><span>نتائج رسمية</span></span>
+          </div>
+        </div>
+      </div>
+      <div class="proof-card" onclick="openLightbox('https://res.cloudinary.com/dobbzalqp/image/upload/v1791819466/ohmugs5fuis4p0um0ddk.jpg', 'رسائل نجاح وشكر')">
+        <div class="proof-badge-top">
+          <span class="material-symbols-outlined">verified</span>
+          <span>دليل حقيقي</span>
+        </div>
+        <div class="proof-image-wrap">
+          <img class="proof-image" src="https://res.cloudinary.com/dobbzalqp/image/upload/v1791819466/ohmugs5fuis4p0um0ddk.jpg" alt="رسائل واتساب" loading="lazy">
+          <div class="proof-overlay"><span class="material-symbols-outlined">zoom_in</span></div>
+        </div>
+        <div class="proof-body">
+          <h3 class="proof-title"><span class="material-symbols-outlined">chat</span><span>رسائل نجاح وشكر</span></h3>
+          <p class="proof-desc">لقطات من محادثات واتساب حقيقية وصلتنا من مستخدمين يعبّرون فيها عن سعادتهم بالنجاح وشكرهم لمنصة تمهيدي.</p>
+          <div class="proof-meta">
+            <span><span class="material-symbols-outlined">favorite</span><span>شهادات حقيقية</span></span>
+            <span><span class="material-symbols-outlined">handshake</span><span>دعم موثوق</span></span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="proof-caption">📸 انقر على أي صورة لعرضها بالحجم الكامل — هذه أدلة حقيقية من مستخدمين حقيقيين.</p>
+  </div>
+</section>
+
+<div class="lightbox" id="lightbox">
+  <div class="lightbox-content">
+    <button class="lightbox-close" onclick="closeLightbox()"><span class="material-symbols-outlined">close</span></button>
+    <img class="lightbox-img" id="lightboxImg" src="" alt="">
+    <div class="lightbox-caption" id="lightboxCaption"></div>
+  </div>
+</div>
+
+<!-- ============ HOW ============ -->
+<section class="how" id="how">
+  <div class="wrap">
+    <div class="section-head center reveal">
+      <span class="eyebrow">
+        <span class="material-symbols-outlined" style="font-size:16px;">route</span>
+        <span>آلية العمل</span>
+      </span>
+      <h2>كيف يعمل نظام تمهيدي؟</h2>
+      <p>أربع خطوات بسيطة تفصلك عن التدرب الفعلي.</p>
+    </div>
+    <div class="steps">
+      <div class="step-line" aria-hidden="true"></div>
+      <div class="step-card reveal">
+        <div class="step-num">01</div>
+        <span class="material-symbols-outlined step-icon">person_add</span>
+        <h3>أنشئ حسابك</h3>
+        <p>سجّل بياناتك الأساسية للبدء في رحلة التحضير على المنصة.</p>
+      </div>
+      <div class="step-card reveal">
+        <div class="step-num">02</div>
+        <span class="material-symbols-outlined step-icon">library_books</span>
+        <h3>اختر المادة</h3>
+        <p>تصفّح المواد المتاحة واختر ما يناسب مستواك.</p>
+      </div>
+      <div class="step-card reveal">
+        <div class="step-num">03</div>
+        <span class="material-symbols-outlined step-icon">quiz</span>
+        <h3>ابدأ التدرب</h3>
+        <p>10 أسئلة عشوائية في كل مرة — يمكنك إعادة المحاولة كما تريد.</p>
+      </div>
+      <div class="step-card reveal">
+        <div class="step-num">04</div>
+        <span class="material-symbols-outlined step-icon">insights</span>
+        <h3>راجع نتائجك</h3>
+        <p>تصحيح فوري، ملاحظة على 20، وملاحظتك الأفضل تُحفظ على هاتفك.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ALL SUBJECTS (DYNAMIC FROM DATABASE) ============ -->
+<section class="comp" id="competitions">
+  <div class="wrap">
+    <div class="comp-head reveal">
+      <div class="section-head">
+        <span class="eyebrow">
+          <span class="material-symbols-outlined" style="font-size:16px;">school</span>
+          <span>كل المواد</span>
+        </span>
+        <h2>كل المواد المتاحة</h2>
+        <p>الفصل الأول — L1 و L2 — حسب المتاح في قاعدة البيانات. ⚡ عرض فلاش: 50 MRU بدلاً من 150.</p>
+      </div>
+      {% if show_all_concours %}
+      <a href="{% url 'explore_concours' %}" class="view-all">
+        <span>عرض الكل ({{ total_concours }})</span>
+        <span class="material-symbols-outlined">arrow_back</span>
+      </a>
+      {% endif %}
+    </div>
+
+    <div class="comp-grid reveal">
+      {% for concours in concours_list %}
+      <div class="comp-card">
+        <div class="comp-visual">
+          <span class="badge badge-flash">🔥 50 MRU</span>
+          <span class="material-symbols-outlined">school</span>
+        </div>
+        <div class="comp-body">
+          <h3>{{ concours.name }}</h3>
+          {% if concours.description %}
+          <p style="color:var(--text-muted);font-size:13px;line-height:1.6;">{{ concours.description|truncatechars:60 }}</p>
+          {% endif %}
+          <div class="comp-stats">
+            <span><span class="material-symbols-outlined">quiz</span>{{ concours.question_count }} سؤال</span>
+          </div>
+          <div class="comp-footer">
+            <span class="comp-price flash">50 MRU <s>{{ concours.price|floatformat:0 }} MRU</s></span>
+            <button type="button" class="btn btn-primary btn-sm"
+                    onclick="openWhatsAppModal('{{ concours.name|escapejs }}', '50')">
+              <span>ابدأ</span>
+            </button>
+          </div>
+        </div>
+      </div>
+      {% empty %}
+      <div class="comp-empty">
+        <span class="material-symbols-outlined">inbox</span>
+        <p>لا توجد مواد متاحة حالياً. تحقق لاحقاً!</p>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- ============ PRICING ============ -->
+<section class="pricing" id="pricing">
+  <div class="wrap pricing-inner">
+    <div class="section-head center reveal">
+      <span class="eyebrow">
+        <span class="material-symbols-outlined" style="font-size:16px;">payments</span>
+        <span>الأسعار</span>
+      </span>
+      <h2>وصول كامل لكل موادك</h2>
+      <p>ادفع لكل مادة (عرض فلاش 50 MRU)، أو اختر باقة كاملة لتوفّر أكثر.</p>
+    </div>
+
+    <div class="pricing-grid reveal">
+      <!-- Single Subject — Flash Sale -->
+      <div class="price-card flash">
+        <span class="price-badge flash">⚡ عرض فلاش</span>
+        <div class="price-header">
+          <div class="price-icon"><span class="material-symbols-outlined">menu_book</span></div>
+          <div>
+            <div class="price-name">مادة واحدة</div>
+            <div class="price-tagline">اختر المادة التي تحتاجها</div>
+          </div>
+        </div>
+        <div class="price-amount-row">
+          <span class="price-amount">50</span>
+          <span class="price-currency">MRU</span>
+          <span class="price-old">150</span>
+          <span class="price-period">/ مادة</span>
+        </div>
+        <div class="price-features">
+          <div class="price-feature"><span class="material-symbols-outlined">check_circle</span><span>وصول إلى <strong>مادة كاملة واحدة</strong></span></div>
+          <div class="price-feature"><span class="material-symbols-outlined">check_circle</span><span>QCM غير محدود (10 أسئلة عشوائية)</span></div>
+          <div class="price-feature"><span class="material-symbols-outlined">check_circle</span><span>تصحيح فوري وشرح</span></div>
+          <div class="price-feature"><span class="material-symbols-outlined">check_circle</span><span>ملاحظة على 20 + أفضل ملاحظة محفوظة</span></div>
+        </div>
+        <div class="price-cta">
+          <button type="button" class="btn btn-primary" onclick="openWhatsAppModal('', '50')">اشترِ بـ 50 MRU</button>
+        </div>
+      </div>
+
+      <!-- Package L1/L2 -->
+      <div class="price-card featured">
+        <span class="price-badge">الأكثر اختياراً</span>
+        <div class="price-header">
+          <div class="price-icon"><span class="material-symbols-outlined">collections_bookmark</span></div>
+          <div>
+            <div class="price-name">باقة L1 أو L2</div>
+            <div class="price-tagline">كل مواد سنة كاملة</div>
+          </div>
+        </div>
+        <div class="price-amount-row">
+          <span class="price-amount">700</span>
+          <span class="price-currency">MRU</span>
+          <span class="price-period">/ باقة</span>
+        </div>
+        <div class="price-features">
+          <div class="price-feature"><span class="material-symbols-outlined">check_circle</span><span>وصول إلى <strong>كل مواد L1</strong></span></div>
+          <div class="price-feature"><span class="material-symbols-outlined">check_circle</span><span>أو <strong>كل مواد L2</strong></span></div>
+          <div class="price-feature"><span class="material-symbols-outlined">check_circle</span><span>وصول إلى تمهيدي AI (الحسانية)</span></div>
+          <div class="price-feature"><span class="material-symbols-outlined">check_circle</span><span>دعم أولوي عبر واتساب</span></div>
+        </div>
+        <div class="price-cta">
+          <button type="button" class="btn btn-primary" onclick="openWhatsAppModal('باقة L1 أو L2', '700')">اختر باقتك</button>
+        </div>
+      </div>
+
+      <!-- Full Access -->
+      <div class="price-card">
+        <div class="price-header">
+          <div class="price-icon"><span class="material-symbols-outlined">school</span></div>
+          <div>
+            <div class="price-name">وصول كامل</div>
+            <div class="price-tagline">L1 + L2 كامل</div>
+          </div>
+        </div>
+        <div class="price-amount-row">
+          <span class="price-amount">1200</span>
+          <span class="price-currency">MRU</span>
+          <span class="price-period">/ الكل</span>
+        </div>
+        <div class="price-features">
+          <div class="price-feature"><span class="material-symbols-outlined">check_circle</span><span><strong>كل المواد</strong> — L1 + L2</span></div>
+          <div class="price-feature"><span class="material-symbols-outlined">check_circle</span><span>توفير 450 MRU</span></div>
+          <div class="price-feature"><span class="material-symbols-outlined">check_circle</span><span>تمهيدي AI غير محدود</span></div>
+          <div class="price-feature"><span class="material-symbols-outlined">check_circle</span><span>ملفات PDF قابلة للتحميل</span></div>
+        </div>
+        <div class="price-cta">
+          <button type="button" class="btn btn-primary" onclick="openWhatsAppModal('وصول كامل — L1 + L2', '1200')">افتح كل شيء</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ RESOURCES (DYNAMIC FROM DATABASE) ============ -->
+<section class="resources" id="resources">
+  <div class="wrap">
+    <div class="section-head center reveal">
+      <span class="eyebrow">
+        <span class="material-symbols-outlined" style="font-size:16px;">folder_open</span>
+        <span>الموارد</span>
+      </span>
+      <h2>موارد مساعدة</h2>
+      <p>PDF، ملخصات وأدلة لتعميق كل مادة.</p>
+    </div>
+    <div class="resources-grid reveal">
+      {% for resource in standalone_resources %}
+      <div class="resource-card">
+        <div class="resource-visual">
+          <span class="resource-lock"><span class="material-symbols-outlined">lock</span></span>
+          <span class="material-symbols-outlined">{% if resource.resource_type == 'pdf' %}picture_as_pdf{% elif resource.resource_type == 'video' %}play_circle{% elif resource.resource_type == 'link' %}link{% else %}description{% endif %}</span>
+        </div>
+        <div class="resource-body">
+          <h3>{{ resource.title }}</h3>
+          {% if resource.description %}
+          <p class="resource-desc">{{ resource.description|truncatechars:80 }}</p>
+          {% endif %}
+          <div class="resource-meta">
+            <span><span class="material-symbols-outlined">description</span>{{ resource.get_resource_type_display }}</span>
+            {% if resource.category %}
+            <span><span class="material-symbols-outlined">folder</span>{{ resource.category }}</span>
+            {% endif %}
+          </div>
+          <div class="resource-footer">
+            <a href="{% url 'paid_resources' %}" class="btn btn-primary">افتح</a>
+          </div>
+        </div>
+      </div>
+      {% empty %}
+      <div class="resource-empty">
+        <span class="material-symbols-outlined" style="font-size:64px;opacity:.5;margin-bottom:16px;">folder_off</span>
+        <p>لا توجد موارد متاحة حالياً.</p>
+      </div>
+      {% endfor %}
+    </div>
+    {% if show_all_resources %}
+    <div class="section-cta reveal">
+      <a href="{% url 'paid_resources' %}" class="btn btn-secondary">
+        <span>عرض كل الموارد ({{ total_resources }})</span>
+        <span class="material-symbols-outlined">arrow_back</span>
+      </a>
+    </div>
+    {% endif %}
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="faq" id="faq">
+  <div class="wrap">
+    <div class="section-head center reveal">
+      <span class="eyebrow">
+        <span class="material-symbols-outlined" style="font-size:16px;">help</span>
+        <span>الأسئلة الشائعة</span>
+      </span>
+      <h2>أسئلة متكررة</h2>
+    </div>
+    <div class="faq-list reveal">
+      <div class="faq-item">
+        <button class="faq-q" type="button">
+          <span>كم تكلفة المادة؟</span>
+          <span class="material-symbols-outlined">expand_more</span>
+        </button>
+        <div class="faq-a"><div class="faq-a-inner"><p>⚡ <strong>عرض فلاش:</strong> كل مادة بـ <strong>50 MRU</strong> بدلاً من 150 MRU — لمدة 24 ساعة فقط! بعد انتهاء العرض، تعود الأسعار إلى 150 MRU للمادة الواحدة. يمكنك أيضاً اختيار باقة L1 (700 MRU)، أو باقة L2 (700 MRU)، أو الوصول الكامل L1+L2 (1200 MRU).</p></div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button">
+          <span>كيف يعمل QCM؟</span>
+          <span class="material-symbols-outlined">expand_more</span>
+        </button>
+        <div class="faq-a"><div class="faq-a-inner"><p>كل سلسلة تسحب <strong>10 أسئلة عشوائية</strong> من البنك. بعد كل إجابة، يظهر التصحيح والشرح. يمكنك إعادة المحاولة كما تريد.</p></div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button">
+          <span>كيف أدفع؟</span>
+          <span class="material-symbols-outlined">expand_more</span>
+        </button>
+        <div class="faq-a"><div class="faq-a-inner"><p>اضغط "ابدأ الآن" على أي مادة. سيظهر لك نموذج لاختيار المادة، إدخال اسمك ورقمك، واختيار طريقة الدفع. بعد التحويل، أرسل إثبات الدفع عبر واتساب إلى الرقم <strong dir="ltr">+222 31708835</strong>.</p></div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button">
+          <span>ما هو تمهيدي AI؟</span>
+          <span class="material-symbols-outlined">expand_more</span>
+        </button>
+        <div class="faq-a"><div class="faq-a-inner"><p>تمهيدي AI مساعد ذكي فريد في موريتانيا، يتحدث <strong>الحسانية</strong> ويمكنه مساعدتك على فهم أي مفهوم في الاقتصاد أو التسيير.</p></div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button">
+          <span>هل أفضل ملاحظة تُحفظ؟</span>
+          <span class="material-symbols-outlined">expand_more</span>
+        </button>
+        <div class="faq-a"><div class="faq-a-inner"><p>نعم، أفضل ملاحظة لكل مادة تُحفظ على هاتفك (عبر <code>localStorage</code>).</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FINAL CTA ============ -->
+<section class="final-cta">
+  <h2>⚡ عرض فلاش — 24 ساعة فقط!</h2>
+  <p>كل مادة بـ 50 MRU بدلاً من 150 MRU. لا تفوّت الفرصة!</p>
+  <a href="#flashSale" class="btn btn-primary" style="background:#FDE047;color:#7F1D1D;">
+    <span>اشترِ الآن بـ 50 MRU</span>
+    <span class="material-symbols-outlined" style="font-size:19px;">bolt</span>
+  </a>
+</section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="{% url 'home' %}" class="brand">
+          <img class="brand-logo" src="https://res.cloudinary.com/dobbzalqp/image/upload/v1794746301/btnhrwqkgkwvmdlprr13.jpg" alt="Temhidi">
+          <span>
+            <span class="brand-ar">تمهيدي</span>
+            <span class="brand-latin">TEMHIDI</span>
+          </span>
+        </a>
+        <p>منصة موريتانية للتحضير لمواد كلية الاقتصاد والتسيير. L1 و L2، الفصل الأول، تصحيح فوري.</p>
+      </div>
+      <div class="footer-cols">
+        <div class="footer-col">
+          <h4>المواد</h4>
+          <ul>
+            <li><a href="#competitions">كل المواد</a></li>
+            <li><a href="#pricing">الأسعار</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>المنصة</h4>
+          <ul>
+            <li><a href="#how">كيف يعمل</a></li>
+            <li><a href="#faq">الأسئلة الشائعة</a></li>
+            <li><a href="#resources">الموارد</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>الحساب</h4>
+          <ul>
+            <li><a href="{% url 'login' %}">تسجيل الدخول</a></li>
+            <li><a href="{% url 'signup' %}">تسجيل جديد</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© {% now "Y" %} Temhidi — تمهيدي. جميع الحقوق محفوظة.</span>
+      <span>كلية الاقتصاد والتسيير · موريتانيا 🇲🇷</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ============ WHATSAPP MODAL ============ -->
+<div class="wa-modal-overlay" id="waModal" onclick="if(event.target===this) closeWaModal()">
+  <div class="wa-modal-box">
+    <div class="wa-modal-header">
+      <div class="wa-title">
+        <span class="material-symbols-outlined icon-fill">school</span>
+        <span>اطلب الآن — عرض فلاش ⚡</span>
+      </div>
+      <button type="button" class="wa-close" onclick="closeWaModal()" aria-label="إغلاق">
+        <span class="material-symbols-outlined">close</span>
+      </button>
+    </div>
+    <div class="wa-modal-body">
+
+      <!-- Subject Selector -->
+      <div class="wa-field">
+        <label for="waSubject">اختر المادة</label>
+        <select id="waSubject" onchange="updateWaSummary()">
+          <option value="">— اختر المادة —</option>
+          <optgroup label="مواد أساسية">
+            <option value="Mathématiques — L1" data-price="50">Mathématiques — L1 — 50 MRU</option>
+            <option value="Statistique descriptive — L1" data-price="50">Statistique descriptive — L1 — 50 MRU</option>
+            <option value="Comptabilité générale — L1" data-price="50">Comptabilité générale — L1 — 50 MRU</option>
+            <option value="Probabilités — L2" data-price="50">Probabilités — L2 — 50 MRU</option>
+            <option value="Comptabilité analytique — L2" data-price="50">Comptabilité analytique — L2 — 50 MRU</option>
+            <option value="Droit administratif — L2" data-price="50">Droit administratif — L2 — 50 MRU</option>
+          </optgroup>
+          <optgroup label="باقات">
+            <option value="باقة L1 أو L2" data-price="700">باقة L1 أو L2 — 700 MRU</option>
+            <option value="وصول كامل — L1 + L2" data-price="1200">وصول كامل — L1 + L2 — 1200 MRU</option>
+          </optgroup>
+          {% if concours_list %}
+          <optgroup label="مواد إضافية">
+            {% for concours in concours_list %}
+            <option value="{{ concours.name|escapejs }}" data-price="50">{{ concours.name }} — 50 MRU</option>
+            {% endfor %}
+          </optgroup>
+          {% endif %}
+        </select>
+      </div>
+
+      <!-- Summary -->
+      <div class="wa-summary">
+        <div class="wa-summary-name" id="waItemName">—</div>
+        <div class="wa-summary-price">
+          <span id="waItemPrice">—</span> MRU
+          <s id="waItemOldPrice" style="display:none;">150 MRU</s>
+        </div>
+      </div>
+
+      <!-- Name -->
+      <div class="wa-field">
+        <label for="waName">الاسم الكامل</label>
+        <input type="text" id="waName" placeholder="مثال: محمد أحمد" autocomplete="name">
+      </div>
+
+      <!-- Phone -->
+      <div class="wa-field">
+        <label for="waPhone">رقم الهاتف</label>
+        <input type="tel" id="waPhone" placeholder="3XXXXXXX" dir="ltr" autocomplete="tel">
+      </div>
+
+      <!-- Payment Method -->
+      <div class="wa-pay-title">
+        <span class="material-symbols-outlined">payments</span>
+        <span>اختر طريقة الدفع</span>
+      </div>
+
+      <div class="wa-pay-grid">
+        <div class="wa-pay-card selected" data-method="Bankily" data-number="31708835" onclick="selectPaymentCard(this)">
+          <div class="wa-pay-logo"><img src="https://res.cloudinary.com/dobbzalqp/image/upload/v1784469744/rdhnjzqxyp4qmqsm40ck.png" alt="Bankily"></div>
+          <div class="wa-pay-info">
+            <div class="wa-pay-name">بنكيلي</div>
+            <div class="wa-pay-num" dir="ltr">31708835</div>
+          </div>
+          <span class="material-symbols-outlined copy-icon">content_copy</span>
+        </div>
+        <div class="wa-pay-card" data-method="Masrivi" data-number="31708835" onclick="selectPaymentCard(this)">
+          <div class="wa-pay-logo"><img src="https://res.cloudinary.com/dobbzalqp/image/upload/v1784469739/wftfghzhkm16ndfcpuud.avif" alt="Masrivi"></div>
+          <div class="wa-pay-info">
+            <div class="wa-pay-name">مصرفي</div>
+            <div class="wa-pay-num" dir="ltr">31708835</div>
+          </div>
+          <span class="material-symbols-outlined copy-icon">content_copy</span>
+        </div>
+        <div class="wa-pay-card" data-method="BIM Bank" data-number="31708835" onclick="selectPaymentCard(this)">
+          <div class="wa-pay-logo"><img src="https://res.cloudinary.com/dobbzalqp/image/upload/v1784469733/ay8ln66pk15asfkvp28h.jpg" alt="BIM"></div>
+          <div class="wa-pay-info">
+            <div class="wa-pay-name">بيم بانك</div>
+            <div class="wa-pay-num" dir="ltr">31708835</div>
+          </div>
+          <span class="material-symbols-outlined copy-icon">content_copy</span>
+        </div>
+        <div class="wa-pay-card" data-method="Sedad" data-number="41882214" onclick="selectPaymentCard(this)">
+          <div class="wa-pay-logo"><img src="https://res.cloudinary.com/dobbzalqp/image/upload/v1789464497/yau8yruich0sebr18qax.jpg" alt="Sedad"></div>
+          <div class="wa-pay-info">
+            <div class="wa-pay-name">سداد</div>
+            <div class="wa-pay-num" dir="ltr">41882214</div>
+          </div>
+          <span class="material-symbols-outlined copy-icon">content_copy</span>
+        </div>
+      </div>
+
+      <div class="wa-info">
+        <span class="material-symbols-outlined">info</span>
+        <span>اضغط على بطاقة الدفع لاختيارها ونسخ الرقم. بعد التحويل، أرسل إثبات الدفع عبر واتساب إلى الرقم <strong dir="ltr">+222 31708835</strong>.</span>
+      </div>
+
+      <button type="button" class="wa-send-btn" onclick="sendWhatsApp()">
+        <span class="material-symbols-outlined icon-fill">chat</span>
+        إرسال الطلب عبر واتساب
+      </button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ============ THEME ============
+const themeToggle = document.getElementById('themeToggle');
+const themeToggleMobile = document.getElementById('themeToggleMobile');
+const themeIcon = document.getElementById('themeIcon');
+const themeIconMobile = document.getElementById('themeIconMobile');
+
+function applyTheme(theme) {
+  document.documentElement.setAttribute('data-theme', theme);
+  const icon = theme === 'dark' ? 'light_mode' : 'dark_mode';
+  if (themeIcon) themeIcon.textContent = icon;
+  if (themeIconMobile) themeIconMobile.textContent = icon;
+  localStorage.setItem('temhidi-theme', theme);
+}
+applyTheme(localStorage.getItem('temhidi-theme') || 'light');
+[themeToggle, themeToggleMobile].forEach(btn => {
+  btn?.addEventListener('click', () => {
+    const current = document.documentElement.getAttribute('data-theme');
+    applyTheme(current === 'dark' ? 'light' : 'dark');
+  });
+});
+
+// ============ MOBILE MENU ============
+const hamburger = document.getElementById('hamburgerBtn');
+const mobilePanel = document.getElementById('mobilePanel');
+const hamburgerIcon = document.getElementById('hamburgerIcon');
+hamburger?.addEventListener('click', () => {
+  const isOpen = mobilePanel.classList.toggle('open');
+  hamburger.setAttribute('aria-expanded', isOpen);
+  if (hamburgerIcon) hamburgerIcon.textContent = isOpen ? 'close' : 'menu';
+});
+mobilePanel?.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+  mobilePanel.classList.remove('open');
+  if (hamburgerIcon) hamburgerIcon.textContent = 'menu';
+}));
+
+// ============ SCROLL REVEAL ============
+const revealEls = document.querySelectorAll('.reveal');
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+}, { threshold: 0.1 });
+revealEls.forEach(el => io.observe(el));
+
+// ============ LIGHTBOX ============
+const lightbox = document.getElementById('lightbox');
+const lightboxImg = document.getElementById('lightboxImg');
+const lightboxCaption = document.getElementById('lightboxCaption');
+function openLightbox(src, caption) {
+  if (!lightbox || !lightboxImg) return;
+  lightboxImg.src = src;
+  lightboxCaption.textContent = caption || '';
+  lightbox.classList.add('open');
+}
+function closeLightbox() { lightbox?.classList.remove('open'); }
+lightbox?.addEventListener('click', (e) => { if (e.target === lightbox) closeLightbox(); });
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') { closeLightbox(); closeWaModal(); }
+});
+
+// ============ FAQ ACCORDION ============
+document.querySelectorAll('.faq-q').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const item = btn.parentElement;
+    const isOpen = item.getAttribute('data-open') === 'true';
+    document.querySelectorAll('.faq-item').forEach(i => i.setAttribute('data-open', 'false'));
+    item.setAttribute('data-open', isOpen ? 'false' : 'true');
+  });
+});
+
+// ============ NAVBAR SHRINK ============
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  navbar?.classList.toggle('is-compact', window.scrollY > 20);
+}, { passive: true });
+
+// ============ FLASH SALE COUNTDOWN ============
+const FLASH_KEY = 'temhidi-flash-start';
+const FLASH_DURATION = 24 * 60 * 60 * 1000;
+let flashEndTime;
+let flashTimer;
+
+function initFlashSale() {
+  let start = parseInt(localStorage.getItem(FLASH_KEY) || '0', 10);
+  if (!start || isNaN(start)) {
+    start = Date.now();
+    localStorage.setItem(FLASH_KEY, String(start));
+  }
+  flashEndTime = start + FLASH_DURATION;
+  updateFlashCountdown();
+  flashTimer = setInterval(updateFlashCountdown, 1000);
+}
+
+function updateFlashCountdown() {
+  const diff = flashEndTime - Date.now();
+  const hEl = document.getElementById('cdHours');
+  const mEl = document.getElementById('cdMinutes');
+  const sEl = document.getElementById('cdSeconds');
+  if (!hEl || !mEl || !sEl) return;
+
+  if (diff <= 0) {
+    hEl.textContent = '00';
+    mEl.textContent = '00';
+    sEl.textContent = '00';
+    clearInterval(flashTimer);
+    return;
+  }
+  const hours = Math.floor(diff / (1000 * 60 * 60));
+  const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+  const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+  hEl.textContent = String(hours).padStart(2, '0');
+  mEl.textContent = String(minutes).padStart(2, '0');
+  sEl.textContent = String(seconds).padStart(2, '0');
+}
+initFlashSale();
+
+// ============ WHATSAPP MODAL ============
+const WA_NUMBER = '22231708835';
+let waCurrentItem = { name: '', price: '50' };
+let selectedPayment = { method: 'Bankily', number: '31708835' };
+
+function updateWaSummary() {
+  const sel = document.getElementById('waSubject');
+  const opt = sel.options[sel.selectedIndex];
+  const name = sel.value;
+  const price = opt?.dataset?.price || '50';
+  document.getElementById('waItemName').textContent = name || '—';
+  document.getElementById('waItemPrice').textContent = name ? price : '—';
+  // Show strikethrough old price only for flash subjects (50)
+  const oldPriceEl = document.getElementById('waItemOldPrice');
+  if (oldPriceEl) {
+    if (name && price === '50') {
+      oldPriceEl.style.display = 'inline';
+    } else {
+      oldPriceEl.style.display = 'none';
+    }
+  }
+  waCurrentItem = { name: name, price: price };
+}
+
+function openWhatsAppModal(name, price) {
+  const sel = document.getElementById('waSubject');
+  // Try to pre-select the subject
+  let found = false;
+  if (name) {
+    for (let i = 0; i < sel.options.length; i++) {
+      if (sel.options[i].value === name) {
+        sel.selectedIndex = i;
+        found = true;
+        break;
+      }
+    }
+  }
+  if (!found) sel.selectedIndex = 0;
+  updateWaSummary();
+  document.getElementById('waName').value = '';
+  document.getElementById('waPhone').value = '';
+  document.querySelectorAll('.wa-pay-card').forEach(c => {
+    c.classList.remove('copied');
+    c.classList.remove('selected');
+  });
+  // Default select Bankily
+  const firstCard = document.querySelector('.wa-pay-card');
+  if (firstCard) {
+    firstCard.classList.add('selected');
+    selectedPayment = {
+      method: firstCard.dataset.method,
+      number: firstCard.dataset.number
+    };
+  }
+  document.getElementById('waModal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeWaModal() {
+  document.getElementById('waModal').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function selectPaymentCard(card) {
+  // Set selected
+  document.querySelectorAll('.wa-pay-card').forEach(c => c.classList.remove('selected'));
+  card.classList.add('selected');
+  selectedPayment = {
+    method: card.dataset.method,
+    number: card.dataset.number
+  };
+  // Copy number
+  copyPayNumber(card.dataset.number, card);
+}
+
+function copyPayNumber(num, card) {
+  const showToast = () => {
+    const toast = document.getElementById('copyToast');
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 1500);
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(num).then(() => {
+      card.classList.add('copied');
+      showToast();
+    }).catch(() => fallbackCopy(num, card, showToast));
+  } else {
+    fallbackCopy(num, card, showToast);
+  }
+}
+
+function fallbackCopy(num, card, showToast) {
+  const ta = document.createElement('textarea');
+  ta.value = num;
+  ta.style.position = 'fixed';
+  ta.style.opacity = '0';
+  document.body.appendChild(ta);
+  ta.select();
+  try { document.execCommand('copy'); card.classList.add('copied'); showToast(); } catch(e) {}
+  document.body.removeChild(ta);
+}
+
+function sendWhatsApp() {
+  const name = document.getElementById('waName').value.trim();
+  const phone = document.getElementById('waPhone').value.trim();
+  const subjectName = waCurrentItem.name;
+  const subjectPrice = waCurrentItem.price;
+
+  if (!subjectName) {
+    alert('الرجاء اختيار المادة أولاً.');
+    document.getElementById('waSubject').focus();
+    return;
+  }
+  if (!name) {
+    alert('الرجاء إدخال الاسم الكامل.');
+    document.getElementById('waName').focus();
+    return;
+  }
+  if (!phone || phone.replace(/\D/g,'').length < 8) {
+    alert('الرجاء إدخال رقم هاتف صحيح (8 أرقام على الأقل).');
+    document.getElementById('waPhone').focus();
+    return;
+  }
+
+  const isFlash = subjectPrice === '50';
+  const flashLine = isFlash ? '🔥 عرض فلاش: 50 MRU بدلاً من 150 MRU\n' : '';
+
+  const msg =
+`مرحباً، أريد الاشتراك في "${subjectName}".
+
+👤 الاسم: ${name}
+📞 رقم الهاتف: ${phone}
+📚 المادة/الباقة: ${subjectName}
+💰 السعر: ${subjectPrice} أوقية جديدة
+${flashLine}💳 طريقة الدفع: ${selectedPayment.method} (${selectedPayment.number})
+
+✅ سأرسل إثبات الدفع بعد التحويل.`;
+
+  const url = 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(msg);
+  window.open(url, '_blank');
+  closeWaModal();
+}
+
+// ============ LANGUAGE SWITCHER ============
+document.querySelectorAll('.lang-switch button').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const lang = btn.dataset.lang;
+    document.querySelectorAll('.lang-switch').forEach(sw => {
+      sw.querySelectorAll('button').forEach(b => b.classList.toggle('active', b.dataset.lang === lang));
+    });
+    if (typeof window.setLanguage === 'function') {
+      window.setLanguage(lang);
+    } else if (typeof window.i18n === 'object' && typeof window.i18n.setLanguage === 'function') {
+      window.i18n.setLanguage(lang);
+    } else {
+      document.documentElement.lang = lang;
+      document.documentElement.dir = (lang === 'ar') ? 'rtl' : 'ltr';
+    }
+  });
+});
+</script>
+
+</body>
+</html>

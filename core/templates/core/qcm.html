@@ -1,0 +1,613 @@
+{% extends 'core/base.html' %}
+{% load static %}
+
+{% block title %}{{ concours.name }} - الامتحان التجريبي - تمهيدي{% endblock %}
+
+{% block extra_head %}
+<style>
+    .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+    .material-symbols-outlined.fill { font-variation-settings: 'FILL' 1; }
+    
+    .tablet-scroll::-webkit-scrollbar { width: 6px; }
+    .tablet-scroll::-webkit-scrollbar-track { background: transparent; }
+    .tablet-scroll::-webkit-scrollbar-thumb { background-color: #bccac0; border-radius: 4px; }
+
+    .option-btn {
+        transition: all 0.2s ease;
+        cursor: pointer;
+    }
+    .option-btn:hover:not(.selected) {
+        border-color: #006948;
+        background-color: #eff4ff;
+    }
+    .option-btn.selected {
+        border-color: #006948 !important;
+        background-color: #d1fae5 !important;
+        border-width: 2px !important;
+    }
+    .option-btn.selected .option-letter {
+        background-color: #006948 !important;
+        color: white !important;
+    }
+    
+    .question-map-btn { transition: all 0.2s ease; cursor: pointer; }
+    .question-map-btn:hover:not(.answered):not(.current) { transform: scale(1.05); }
+    .question-map-btn.answered { background-color: #006948; color: white; border-color: #006948; }
+    .question-map-btn.current {
+        border-color: #006948; border-width: 3px;
+        box-shadow: 0 0 0 2px rgba(0,105,72,0.2);
+        background-color: #f8f9ff; color: #0b1c30;
+    }
+    .question-map-btn.flagged { position: relative; }
+    .question-map-btn.flagged::after {
+        content: ''; position: absolute; top: -4px; right: -4px;
+        width: 10px; height: 10px; background: #ba1a1a;
+        border-radius: 50%; border: 2px solid white;
+    }
+    .question-map-btn.unanswered { background-color: #f8f9ff; color: #0b1c30; border-color: #bccac0; }
+
+    .difficulty-card { transition: all 0.3s ease; position: relative; overflow: hidden; }
+    .difficulty-card.clickable { cursor: pointer; }
+    .difficulty-card.clickable:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(0,105,72,0.15); }
+    .difficulty-card.completed { border-color: #006948; background: linear-gradient(135deg, #ECFDF5 0%, #D1FAE5 100%); }
+    .difficulty-card.easy { border-top: 4px solid #22C55E; }
+    .difficulty-card.medium { border-top: 4px solid #F59E0B; }
+    .difficulty-card.hard { border-top: 4px solid #EF4444; }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="flex-1 relative flex items-center justify-center p-2 sm:p-md overflow-hidden bg-surface-container">
+    <div class="absolute inset-0 z-0 pointer-events-none">
+        <div class="absolute inset-0 bg-cover bg-center bg-no-repeat blur-sm opacity-50" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBKniaNVYZvM3P2Ay0GP_S0QMl7m1ErV6HJEGyKusGaIZUL5g2zmYWG7FPc_-bbHwxsr_reUoaYoL4YevEDidsLOkvvd-BrMJXJiFJ1mmkPhc0uYfFd8Lafo-3-eaH5bQqo28GSMAsyV1a_ZcqxjbJRZhhxtZSagRXeijkgVM7NufPYWZVsZzI8SZktoad7lbz84hEby765NG0vFlB9GswMdoypvahMmKAsa47egZ1B9p2L4fXNs95SCQ');"></div>
+        <div class="absolute inset-0 bg-surface/60 mix-blend-multiply"></div>
+    </div>
+
+    <div class="relative z-10 w-full max-w-[1024px] h-[calc(100vh-120px)] sm:h-[720px] bg-inverse-surface sm:rounded-[2.5rem] sm:p-3 shadow-2xl flex flex-col ring-1 ring-white/20">
+        <div class="flex-1 bg-surface-container-lowest sm:rounded-[2rem] overflow-hidden flex flex-col relative shadow-inner">
+
+            {% if show_difficulty_selection %}
+            <!-- ============================================ -->
+            <!-- DIFFICULTY SELECTION SCREEN - ALL LEVELS OPEN -->
+            <!-- ============================================ -->
+            <div class="flex-1 flex flex-col items-center justify-center p-4 sm:p-lg overflow-y-auto">
+                <div class="max-w-3xl w-full">
+                    <div class="text-center mb-8">
+                        <h1 class="font-display-lg text-2xl sm:text-3xl font-bold text-on-surface mb-2">
+                            اختر مستوى الصعوبة
+                        </h1>
+                        <p class="text-secondary font-body-md">{{ concours.name }}</p>
+                        <p class="text-secondary font-label-md mt-2">
+                            جميع المستويات مفتوحة — اختر أي مستوى تريد البدء به
+                        </p>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                        
+                        <!-- ============ EASY ============ -->
+                        <div class="difficulty-card easy bg-surface-container-lowest border-2 border-outline-variant rounded-2xl p-5 
+                                    {% if easy_complete %}completed{% endif %}
+                                    {% if not easy_complete and easy_total > 0 %}clickable{% endif %}"
+                             {% if not easy_complete and easy_total > 0 %}
+                             onclick="window.location.href='{% url 'qcm' %}?attempt_id={{ attempt.id }}&view=qcm&difficulty=easy'"
+                             {% endif %}>
+                            <div class="flex items-center justify-between mb-4">
+                                <div class="w-12 h-12 rounded-xl bg-green-100 flex items-center justify-center">
+                                    <span class="material-symbols-outlined text-green-600 text-2xl">sentiment_satisfied</span>
+                                </div>
+                                {% if easy_complete %}
+                                <span class="material-symbols-outlined text-primary text-2xl fill">check_circle</span>
+                                {% else %}
+                                <span class="material-symbols-outlined text-primary text-2xl">play_circle</span>
+                                {% endif %}
+                            </div>
+                            <h3 class="font-headline-md text-lg font-bold text-on-surface mb-1">سهل</h3>
+                            <p class="text-secondary text-sm mb-3">أسئلة أساسية للمبتدئين</p>
+                            {% if easy_total > 0 %}
+                            <div class="flex items-center justify-between text-sm">
+                                <span class="text-secondary">{{ easy_answered }}/{{ easy_total }} سؤال</span>
+                                {% if easy_complete %}<span class="text-primary font-bold">مكتمل ✓</span>{% endif %}
+                            </div>
+                            <div class="w-full bg-surface-container-high rounded-full h-1.5 mt-2">
+                                <div class="bg-green-500 h-1.5 rounded-full" style="width: {% widthratio easy_answered easy_total 100 %}%"></div>
+                            </div>
+                            {% else %}
+                            <p class="text-xs text-secondary mt-3">لا توجد أسئلة</p>
+                            {% endif %}
+                        </div>
+                        
+                        <!-- ============ MEDIUM ============ -->
+                        <div class="difficulty-card medium bg-surface-container-lowest border-2 border-outline-variant rounded-2xl p-5 
+                                    {% if medium_complete %}completed{% endif %}
+                                    {% if not medium_complete and medium_total > 0 %}clickable{% endif %}"
+                             {% if not medium_complete and medium_total > 0 %}
+                             onclick="window.location.href='{% url 'qcm' %}?attempt_id={{ attempt.id }}&view=qcm&difficulty=medium'"
+                             {% endif %}>
+                            <div class="flex items-center justify-between mb-4">
+                                <div class="w-12 h-12 rounded-xl bg-amber-100 flex items-center justify-center">
+                                    <span class="material-symbols-outlined text-amber-600 text-2xl">sentiment_neutral</span>
+                                </div>
+                                {% if medium_complete %}
+                                <span class="material-symbols-outlined text-primary text-2xl fill">check_circle</span>
+                                {% else %}
+                                <span class="material-symbols-outlined text-primary text-2xl">play_circle</span>
+                                {% endif %}
+                            </div>
+                            <h3 class="font-headline-md text-lg font-bold text-on-surface mb-1">متوسط</h3>
+                            <p class="text-secondary text-sm mb-3">أسئلة متقدمة قليلاً</p>
+                            {% if medium_total > 0 %}
+                            <div class="flex items-center justify-between text-sm">
+                                <span class="text-secondary">{{ medium_answered }}/{{ medium_total }} سؤال</span>
+                                {% if medium_complete %}<span class="text-primary font-bold">مكتمل ✓</span>{% endif %}
+                            </div>
+                            <div class="w-full bg-surface-container-high rounded-full h-1.5 mt-2">
+                                <div class="bg-amber-500 h-1.5 rounded-full" style="width: {% widthratio medium_answered medium_total 100 %}%"></div>
+                            </div>
+                            {% else %}
+                            <p class="text-xs text-secondary mt-3">لا توجد أسئلة</p>
+                            {% endif %}
+                        </div>
+                        
+                        <!-- ============ HARD ============ -->
+                        <div class="difficulty-card hard bg-surface-container-lowest border-2 border-outline-variant rounded-2xl p-5 
+                                    {% if hard_complete %}completed{% endif %}
+                                    {% if not hard_complete and hard_total > 0 %}clickable{% endif %}"
+                             {% if not hard_complete and hard_total > 0 %}
+                             onclick="window.location.href='{% url 'qcm' %}?attempt_id={{ attempt.id }}&view=qcm&difficulty=hard'"
+                             {% endif %}>
+                            <div class="flex items-center justify-between mb-4">
+                                <div class="w-12 h-12 rounded-xl bg-red-100 flex items-center justify-center">
+                                    <span class="material-symbols-outlined text-red-600 text-2xl">local_fire_department</span>
+                                </div>
+                                {% if hard_complete %}
+                                <span class="material-symbols-outlined text-primary text-2xl fill">check_circle</span>
+                                {% else %}
+                                <span class="material-symbols-outlined text-primary text-2xl">play_circle</span>
+                                {% endif %}
+                            </div>
+                            <h3 class="font-headline-md text-lg font-bold text-on-surface mb-1">صعب</h3>
+                            <p class="text-secondary text-sm mb-3">أسئلة تحدي للمتقدمين</p>
+                            {% if hard_total > 0 %}
+                            <div class="flex items-center justify-between text-sm">
+                                <span class="text-secondary">{{ hard_answered }}/{{ hard_total }} سؤال</span>
+                                {% if hard_complete %}<span class="text-primary font-bold">مكتمل ✓</span>{% endif %}
+                            </div>
+                            <div class="w-full bg-surface-container-high rounded-full h-1.5 mt-2">
+                                <div class="bg-red-500 h-1.5 rounded-full" style="width: {% widthratio hard_answered hard_total 100 %}%"></div>
+                            </div>
+                            {% else %}
+                            <p class="text-xs text-secondary mt-3">لا توجد أسئلة</p>
+                            {% endif %}
+                        </div>
+                        
+                    </div>
+                    
+                    {% if all_answered %}
+                    <div class="mt-8 p-5 bg-green-50 border border-green-300 rounded-xl text-center">
+                        <span class="material-symbols-outlined text-4xl text-green-600 mb-2">verified</span>
+                        <h3 class="font-headline-md text-lg font-bold text-green-800 mb-1">
+                            🎉 مبروك! لقد أكملت جميع المستويات المتاحة
+                        </h3>
+                        <p class="text-green-700 text-sm mb-4">
+                            لقد أتممت جميع الأسئلة في كل المستويات. سيتم إضافة مستويات جديدة قريباً!
+                        </p>
+                        <form method="post" action="{% url 'qcm_feedback' %}">
+                            {% csrf_token %}
+                            <input type="hidden" name="attempt_id" value="{{ attempt.id }}">
+                            <button type="submit" class="bg-primary text-on-primary font-label-md px-6 py-3 rounded-xl hover:bg-primary-container transition-all shadow-md inline-flex items-center gap-2">
+                                <span class="material-symbols-outlined">flag</span>
+                                عرض النتائج النهائية
+                            </button>
+                        </form>
+                    </div>
+                    
+                    {% elif no_categories_available %}
+                    <div class="mt-8 p-5 bg-surface-container-low border border-outline-variant rounded-xl text-center">
+                        <span class="material-symbols-outlined text-4xl text-secondary mb-2">hourglass_empty</span>
+                        <p class="text-secondary font-body-md mb-4">
+                            لا توجد مستويات متاحة حالياً. سيتم إضافة المزيد قريباً.
+                        </p>
+                        <a href="{% url 'dashboard' %}" class="bg-primary text-on-primary font-label-md px-6 py-3 rounded-xl inline-flex items-center gap-2">
+                            <span class="material-symbols-outlined">arrow_forward</span>
+                            العودة للوحة التحكم
+                        </a>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+
+            {% elif question %}
+            <!-- ============================================ -->
+            <!-- QCM INTERFACE -->
+            <!-- ============================================ -->
+            <header class="flex justify-between items-center w-full px-4 sm:px-lg py-sm rtl bg-surface-container-lowest border-b-2 border-primary-container shadow-sm z-20 shrink-0">
+                <div class="flex items-center gap-2 sm:gap-sm">
+                    <a href="{% url 'qcm' %}?attempt_id={{ attempt.id }}&view=select" 
+                       class="p-2 text-on-surface-variant hover:bg-surface-container-high rounded-full transition-colors flex items-center justify-center" 
+                       title="العودة لاختيار المستوى">
+                        <span class="material-symbols-outlined">arrow_forward</span>
+                    </a>
+                    <div class="flex items-baseline gap-1 sm:gap-xs">
+                        <span class="font-headline-md text-lg sm:text-headline-md text-primary">السؤال {{ current_question_index|add:1 }}</span>
+                        <span class="font-numeral-md text-sm sm:text-numeral-md text-secondary hidden sm:inline">/ {{ total_questions }}</span>
+                    </div>
+                    <span class="px-2 py-1 rounded-lg text-xs font-bold
+                        {% if selected_difficulty == 'easy' %}bg-green-100 text-green-700
+                        {% elif selected_difficulty == 'medium' %}bg-amber-100 text-amber-700
+                        {% else %}bg-red-100 text-red-700{% endif %}">
+                        {{ selected_difficulty_display }}
+                    </span>
+                </div>
+
+                <div class="flex items-center gap-1 sm:gap-xs font-numeral-xl text-xl sm:text-numeral-xl text-on-surface bg-surface-container py-1 sm:py-2 px-3 sm:px-6 rounded-full shadow-inner">
+                    <span class="material-symbols-outlined text-primary text-xl sm:text-3xl">timer</span>
+                    <span id="timer-text">{{ time_remaining }}</span>
+                </div>
+
+                <div class="flex items-center gap-2 sm:gap-sm">
+                    <button class="flex items-center gap-xs px-2 sm:px-sm py-1 sm:py-2 rounded-xl border border-outline-variant text-secondary hover:bg-surface-container-high transition-colors group" id="flag-toggle">
+                        <span class="material-symbols-outlined group-hover:text-tertiary transition-colors" id="flag-icon">flag</span>
+                        <span class="font-label-md text-label-md hidden md:inline">تحديد للمراجعة</span>
+                    </button>
+
+                    <!-- ✅ Top action button (mobile only) -->
+                    {% if difficulty_complete %}
+                    <form method="post" action="{% url 'qcm_feedback' %}" class="md:hidden">
+                        {% csrf_token %}
+                        <input type="hidden" name="attempt_id" value="{{ attempt.id }}">
+                        <input type="hidden" name="difficulty" value="{{ selected_difficulty }}">
+                        <button type="submit" class="flex items-center gap-1 px-3 py-1.5 rounded-full bg-primary text-on-primary font-label-md text-sm hover:bg-primary-container transition-all shadow-sm">
+                            <span>عرض النتائج</span>
+                        </button>
+                    </form>
+                    {% else %}
+                    <button onclick="goToQuestion({{ current_question_index|add:'1' }})"
+                            class="md:hidden flex items-center gap-1 px-3 py-1.5 rounded-full bg-primary text-on-primary font-label-md text-sm hover:bg-primary-container transition-all shadow-sm">
+                        <span>التالي</span>
+                        <span class="material-symbols-outlined text-sm">chevron_left</span>
+                    </button>
+                    {% endif %}
+
+                    <button class="md:hidden p-2 text-on-surface-variant hover:bg-surface-container-high rounded-full transition-colors" id="map-drawer-btn">
+                        <span class="material-symbols-outlined">grid_view</span>
+                    </button>
+                </div>
+            </header>
+
+            <div class="flex-1 flex overflow-hidden w-full relative flex-col md:flex-row">
+                <section class="flex-1 flex flex-col p-4 sm:p-lg overflow-y-auto tablet-scroll bg-surface relative z-10 w-full">
+                    <div class="flex flex-wrap gap-2 mb-md">
+                        <span class="px-3 py-1 bg-surface-container-low text-secondary font-label-md text-label-md rounded-lg border border-outline-variant">عام</span>
+                        <span class="px-3 py-1 bg-surface-container-low text-secondary font-label-md text-label-md rounded-lg border border-outline-variant">
+                            {% if selected_difficulty == 'easy' %}سهل
+                            {% elif selected_difficulty == 'medium' %}متوسط
+                            {% else %}صعب{% endif %}
+                        </span>
+                        {% if question.points %}
+                        <span class="px-3 py-1 bg-primary-container text-on-primary-fixed-variant font-label-md text-label-md rounded-lg border border-primary-container">{{ question.points }} نقطة</span>
+                        {% endif %}
+                    </div>
+
+                    <div class="mb-xl" id="current-question" data-question-id="{{ question.id }}">
+                        <h2 class="font-headline-md sm:font-headline-lg text-xl sm:text-headline-lg text-on-surface leading-tight">
+                            {{ question.question_text }}
+                        </h2>
+                    </div>
+
+                    <!-- ✅ OPTIONS CONTAINER -->
+                    <div class="flex flex-col gap-sm mt-auto pb-lg" id="options-container">
+                        {% for choice in choices %}
+                        <button class="option-btn w-full text-right p-3 sm:p-md rounded-xl border border-outline-variant bg-surface-container-lowest transition-all flex items-start gap-3 sm:gap-md 
+                               {% if user_answer and user_answer.selected_choice_id == choice.id %}selected{% endif %}" 
+                                data-choice-id="{{ choice.id }}"
+                                onclick="selectOption({{ choice.id }})">
+                            <div class="w-8 h-8 sm:w-10 sm:h-10 shrink-0 rounded-lg bg-surface-container flex items-center justify-center font-numeral-md text-numeral-md text-secondary transition-colors option-letter">
+                                {{ forloop.counter|add:"64"|stringformat:"c" }}
+                            </div>
+                            <div class="flex-1 font-body-md sm:font-body-lg text-body-md sm:text-body-lg text-on-surface pt-1 sm:pt-2">
+                                {{ choice.text }}
+                            </div>
+                            <div class="check-container shrink-0 pt-1 sm:pt-2 {% if not user_answer or user_answer.selected_choice_id != choice.id %}hidden{% endif %}">
+                                <span class="material-symbols-outlined text-primary fill">check_circle</span>
+                            </div>
+                        </button>
+                        {% empty %}
+                        <div class="text-center py-8 text-secondary">
+                            <span class="material-symbols-outlined text-4xl">quiz</span>
+                            <p class="font-body-md text-body-md mt-2">لا توجد خيارات لهذا السؤال</p>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </section>
+
+                <aside class="absolute md:relative left-0 top-0 h-full w-[280px] bg-surface-container-lowest border-r border-outline-variant flex flex-col shrink-0 z-50 shadow-2xl md:shadow-[-4px_0_12px_rgba(15,23,42,0.03)] transform -translate-x-full md:translate-x-0 transition-transform duration-300" id="map-drawer">
+                    <div class="p-md border-b border-outline-variant bg-surface/50 backdrop-blur-sm sticky top-0">
+                        <div class="flex justify-between items-center">
+                            <h3 class="font-headline-md text-headline-md text-on-surface">خريطة الأسئلة</h3>
+                            <button class="md:hidden text-on-surface-variant hover:bg-surface-container rounded-full p-1" id="close-map-btn">
+                                <span class="material-symbols-outlined">close</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="p-md overflow-y-auto tablet-scroll flex-1">
+                        <div class="grid grid-cols-5 gap-2 dir-ltr">
+                            {% for q in all_questions %}
+                            <button class="question-map-btn w-10 h-10 rounded border text-sm font-numeral-md flex items-center justify-center
+                                   {% if q.id == question.id %}current border-primary{% endif %}
+                                   {% if q.id in answered_question_ids %}answered{% else %}unanswered{% endif %}
+                                   {% if q.id in flagged_question_ids %}flagged{% endif %}"
+                                   onclick="goToQuestion({{ forloop.counter0 }})"
+                                   data-q-index="{{ forloop.counter0 }}"
+                                   data-q-id="{{ q.id }}">
+                                {{ forloop.counter }}
+                            </button>
+                            {% endfor %}
+                        </div>
+                    </div>
+                    
+                    <div class="p-md border-t border-outline-variant bg-surface/50">
+                        <div class="flex justify-between text-xs mb-1">
+                            <span class="text-secondary">{{ selected_difficulty_display }}:</span>
+                            <span class="font-bold text-primary"><span id="answered-count-text">{{ answered_count }}</span>/{{ total_questions }}</span>
+                        </div>
+                        <div class="w-full bg-surface-container-high rounded-full h-1.5">
+                            <div id="sidebar-progress-bar" class="bg-primary h-1.5 rounded-full" style="width: {{ progress_percentage }}%"></div>
+                        </div>
+                    </div>
+                </aside>
+            </div>
+
+            <footer class="w-full px-4 sm:px-lg py-sm bg-surface-container-lowest border-t border-outline-variant flex justify-between items-center z-20 shrink-0 shadow-[0_-4px_12px_rgba(15,23,42,0.02)]">
+                <button class="flex items-center gap-xs px-4 sm:px-xl py-2 sm:py-3 rounded-full border-2 border-outline-variant text-on-surface-variant font-label-md text-sm sm:text-label-md hover:bg-surface-container hover:border-outline transition-all {% if current_question_index == 0 %}opacity-50 cursor-not-allowed{% endif %}" 
+                        {% if current_question_index > 0 %}onclick="goToQuestion({{ current_question_index|add:'-1' }})"{% endif %}>
+                    <span class="material-symbols-outlined text-sm sm:text-base">chevron_right</span>
+                    <span>السابق</span>
+                </button>
+
+                <div class="hidden lg:flex items-center gap-sm">
+                    <div class="h-2 w-32 bg-surface-container rounded-full overflow-hidden">
+                        <div id="footer-progress-bar" class="h-full bg-primary rounded-full" style="width: {{ progress_percentage }}%"></div>
+                    </div>
+                    <span class="font-label-md text-label-md text-secondary"><span id="footer-count-text">{{ answered_count }}</span>/{{ total_questions }}</span>
+                </div>
+
+                <div class="flex items-center gap-2 sm:gap-md">
+                    {% if difficulty_complete %}
+                    <!-- ✅ INSTANT FEEDBACK per level -->
+                    <form method="post" action="{% url 'qcm_feedback' %}">
+                        {% csrf_token %}
+                        <input type="hidden" name="attempt_id" value="{{ attempt.id }}">
+                        <input type="hidden" name="difficulty" value="{{ selected_difficulty }}">
+                        <button type="submit" class="flex items-center gap-xs px-4 sm:px-xl py-2 sm:py-3 rounded-full bg-primary text-on-primary font-label-md text-sm sm:text-label-md hover:bg-primary-container transition-all shadow-sm">
+                            <span class="material-symbols-outlined text-sm sm:text-base">flag</span>
+                            <span>عرض النتائج</span>
+                        </button>
+                    </form>
+                    {% else %}
+                    <button class="flex items-center gap-xs px-4 sm:px-xl py-2 sm:py-3 rounded-full bg-primary text-on-primary font-label-md text-sm sm:text-label-md hover:bg-primary-container transition-all shadow-sm" 
+                            onclick="goToQuestion({{ current_question_index|add:'1' }})">
+                        <span>التالي</span>
+                        <span class="material-symbols-outlined text-sm sm:text-base">chevron_left</span>
+                    </button>
+                    {% endif %}
+                </div>
+            </footer>
+            
+            {% else %}
+            <div class="flex-1 flex items-center justify-center p-8">
+                <div class="text-center">
+                    <span class="material-symbols-outlined text-6xl text-secondary">error</span>
+                    <p class="text-secondary mt-4">حدث خطأ غير متوقع</p>
+                    <a href="{% url 'dashboard' %}" class="mt-4 inline-block bg-primary text-on-primary px-6 py-3 rounded-xl">
+                        العودة للوحة التحكم
+                    </a>
+                </div>
+            </div>
+            {% endif %}
+            
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+{% if question and not show_difficulty_selection %}
+<script>
+    const currentQuestionIndex = {{ current_question_index|default:0 }};
+    const totalQuestions = {{ total_questions|default:0 }};
+    const attemptId = {{ attempt.id }};
+    let answeredCount = {{ answered_count|default:0 }};
+    const selectedDifficulty = "{{ selected_difficulty|default:'' }}";
+    const currentQuestionId = {{ question.id }};
+    const isAlreadyAnswered = {% if user_answer %}true{% else %}false{% endif %};
+    const difficultyComplete = {% if difficulty_complete %}true{% else %}false{% endif %};
+
+    let seconds = {{ time_seconds|default:3600 }};
+    const timerDisplay = document.getElementById('timer-text');
+    let isSubmitting = false;
+    let feedbackRedirecting = false;
+
+    // ============================================================
+    // ✅ LIVE UI UPDATER
+    // ============================================================
+    function updateLiveCounters(newAnsweredCount) {
+        answeredCount = newAnsweredCount;
+        const progress = Math.round((answeredCount / totalQuestions) * 100);
+
+        const sbText = document.getElementById('answered-count-text');
+        const sbBar = document.getElementById('sidebar-progress-bar');
+        if (sbText) sbText.textContent = answeredCount;
+        if (sbBar) sbBar.style.width = progress + '%';
+
+        const ftText = document.getElementById('footer-count-text');
+        const ftBar = document.getElementById('footer-progress-bar');
+        if (ftText) ftText.textContent = answeredCount;
+        if (ftBar) ftBar.style.width = progress + '%';
+    }
+
+    // ============================================================
+    // ✅ AUTO-SUBMIT FEEDBACK FORM (instant feedback per level)
+    // ============================================================
+    function goToFeedback() {
+        if (feedbackRedirecting) return;
+        feedbackRedirecting = true;
+        const form = document.createElement('form');
+        form.method = 'POST';
+        form.action = "{% url 'qcm_feedback' %}";
+        form.innerHTML = `
+            <input type="hidden" name="csrfmiddlewaretoken" value="{{ csrf_token }}">
+            <input type="hidden" name="attempt_id" value="${attemptId}">
+            <input type="hidden" name="difficulty" value="${selectedDifficulty}">
+        `;
+        document.body.appendChild(form);
+        form.submit();
+    }
+
+    // ============================================================
+    // TIMER
+    // ============================================================
+    function updateTimer() {
+        if (!timerDisplay) return;
+        const hours = Math.floor(seconds / 3600);
+        const minutes = Math.floor((seconds % 3600) / 60);
+        const secs = seconds % 60;
+        timerDisplay.textContent = `${String(hours).padStart(2, '0')}:${String(minutes).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+        seconds--;
+        if (seconds < 0) {
+            goToFeedback();
+        }
+    }
+    if (timerDisplay) setInterval(updateTimer, 1000);
+
+    // ============================================================
+    // ✅ SELECT OPTION — with instant feedback redirect
+    // ============================================================
+    function selectOption(choiceId) {
+        const btn = document.querySelector(`[data-choice-id="${choiceId}"]`);
+        if (!btn) return Promise.resolve(false);
+
+        isSubmitting = true;
+
+        document.querySelectorAll('.option-btn').forEach(b => {
+            b.classList.remove('selected');
+            const cc = b.querySelector('.check-container');
+            if (cc) cc.classList.add('hidden');
+        });
+        
+        btn.classList.add('selected');
+        const checkContainer = btn.querySelector('.check-container');
+        if (checkContainer) checkContainer.classList.remove('hidden');
+
+        return fetch("{% url 'qcm' %}", {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/x-www-form-urlencoded',
+                'X-CSRFToken': '{{ csrf_token }}'
+            },
+            body: new URLSearchParams({
+                'action': 'select',
+                'attempt_id': attemptId,
+                'question_id': currentQuestionId,
+                'choice_id': choiceId
+            })
+        })
+        .then(r => r.json())
+        .then(data => {
+            isSubmitting = false;
+            if (data.success) {
+                if (data.answered_count !== undefined) {
+                    updateLiveCounters(data.answered_count);
+                }
+
+                const mapBtn = document.querySelector(`.question-map-btn[data-q-id="${currentQuestionId}"]`);
+                if (mapBtn) {
+                    mapBtn.classList.remove('unanswered');
+                    mapBtn.classList.add('answered');
+                }
+
+                // ✅ INSTANT FEEDBACK when level complete
+                if (data.difficulty_complete) {
+                    setTimeout(() => goToFeedback(), 700);
+                }
+
+                return true;
+            } else {
+                btn.classList.remove('selected');
+                if (checkContainer) checkContainer.classList.add('hidden');
+                return false;
+            }
+        })
+        .catch(err => {
+            isSubmitting = false;
+            console.error('Select error:', err);
+            return false;
+        });
+    }
+
+    // ============================================================
+    // NAVIGATE
+    // ============================================================
+    function goToQuestion(index) {
+        if (index < 0 || index >= totalQuestions) return;
+        if (feedbackRedirecting) return;
+        
+        const doNavigate = () => {
+            window.location.href = `{% url 'qcm' %}?attempt_id=${attemptId}&view=qcm&difficulty=${selectedDifficulty}&question=${index}`;
+        };
+        
+        if (isSubmitting) {
+            let waited = 0;
+            const interval = setInterval(() => {
+                waited += 100;
+                if (!isSubmitting || waited >= 1500) {
+                    clearInterval(interval);
+                    doNavigate();
+                }
+            }, 100);
+        } else {
+            doNavigate();
+        }
+    }
+
+    // ============================================================
+    // FLAG TOGGLE
+    // ============================================================
+    document.getElementById('flag-toggle')?.addEventListener('click', function() {
+        fetch("{% url 'qcm' %}", {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/x-www-form-urlencoded',
+                'X-CSRFToken': '{{ csrf_token }}'
+            },
+            body: new URLSearchParams({
+                'action': 'flag',
+                'attempt_id': attemptId,
+                'question_id': currentQuestionId
+            })
+        })
+        .then(r => r.json())
+        .then(data => {
+            if (data.success) {
+                const icon = document.getElementById('flag-icon');
+                icon.style.fontVariationSettings = data.flagged ? "'FILL' 1" : "'FILL' 0";
+                document.querySelectorAll('.question-map-btn').forEach((btn) => {
+                    if (btn.dataset.qIndex == currentQuestionIndex) btn.classList.toggle('flagged');
+                });
+            }
+        });
+    });
+
+    // ============================================================
+    // MOBILE MAP DRAWER
+    // ============================================================
+    document.getElementById('map-drawer-btn')?.addEventListener('click', function() {
+        document.getElementById('map-drawer')?.classList.remove('-translate-x-full');
+    });
+
+    document.getElementById('close-map-btn')?.addEventListener('click', function() {
+        document.getElementById('map-drawer')?.classList.add('-translate-x-full');
+    });
+</script>
+{% endif %}
+{% endblock %}

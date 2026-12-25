@@ -1,0 +1,85 @@
+{% extends 'admin/admin_base.html' %}
+
+{% block title %}{{ title }} | Naje7 Admin{% endblock %}
+
+{% block content %}
+<div class="max-w-2xl mx-auto">
+    <!-- Page Header -->
+    <div class="flex items-center gap-4 mb-6">
+        <a href="{% url 'admin_concours_resources' concours.id %}" class="p-2 bg-surface-container-lowest rounded-lg border border-outline-variant hover:bg-surface-container transition-colors">
+            <span class="material-symbols-outlined">arrow_back</span>
+        </a>
+        <div>
+            <h1 class="font-headline-lg text-headline-lg text-on-surface">{{ title }}</h1>
+            <p class="font-body-md text-body-md text-on-surface-variant mt-1">{{ concours.name }}</p>
+        </div>
+    </div>
+
+    <!-- Form -->
+    <div class="bg-surface-container-lowest rounded-xl border border-outline-variant shadow-sm overflow-hidden">
+        <form method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+            
+            <div class="p-md space-y-lg">
+                <div>
+                    <label class="block font-label-md text-label-md text-on-surface mb-1">عنوان المصدر *</label>
+                    {{ form.title }}
+                    {% if form.title.errors %}
+                    <p class="text-error text-sm mt-1">{{ form.title.errors }}</p>
+                    {% endif %}
+                </div>
+                
+                <div>
+                    <label class="block font-label-md text-label-md text-on-surface mb-1">نوع المصدر</label>
+                    {{ form.resource_type }}
+                    {% if form.resource_type.errors %}
+                    <p class="text-error text-sm mt-1">{{ form.resource_type.errors }}</p>
+                    {% endif %}
+                </div>
+                
+                <div>
+                    <label class="block font-label-md text-label-md text-on-surface mb-1">الوصف</label>
+                    {{ form.description }}
+                    {% if form.description.errors %}
+                    <p class="text-error text-sm mt-1">{{ form.description.errors }}</p>
+                    {% endif %}
+                </div>
+                
+                <div>
+                    <label class="block font-label-md text-label-md text-on-surface mb-1">الرابط (URL)</label>
+                    {{ form.url }}
+                    {% if form.url.errors %}
+                    <p class="text-error text-sm mt-1">{{ form.url.errors }}</p>
+                    {% endif %}
+                </div>
+                
+                <div>
+                    <label class="block font-label-md text-label-md text-on-surface mb-1">ملف</label>
+                    {{ form.file }}
+                    {% if form.file.errors %}
+                    <p class="text-error text-sm mt-1">{{ form.file.errors }}</p>
+                    {% endif %}
+                </div>
+                
+                {% if form.non_field_errors %}
+                <div class="bg-error-container rounded-lg p-sm">
+                    {% for error in form.non_field_errors %}
+                    <p class="text-error text-sm">{{ error }}</p>
+                    {% endfor %}
+                </div>
+                {% endif %}
+            </div>
+            
+            <!-- Form Actions -->
+            <div class="bg-surface p-md border-t border-outline-variant flex justify-end gap-3">
+                <a href="{% url 'admin_concours_resources' concours.id %}" class="px-4 py-2 rounded-lg border border-outline-variant text-on-surface-variant hover:bg-surface-container transition-colors font-label-md text-label-md">
+                    إلغاء
+                </a>
+                <button type="submit" class="px-6 py-2 rounded-lg bg-primary text-on-primary hover:bg-primary-container transition-colors font-label-md text-label-md font-bold">
+                    حفظ المصدر
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

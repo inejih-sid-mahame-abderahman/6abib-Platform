@@ -1,0 +1,251 @@
+{% extends 'admin/admin_base.html' %}
+{% load static %}
+
+{% block title %}Naje7 Admin - الإشعارات{% endblock %}
+
+{% block content %}
+<div class="flex flex-col gap-lg">
+
+    <!-- Header -->
+    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-end gap-md">
+        <div>
+            <h2 class="font-headline-lg text-headline-lg text-on-surface">الإشعارات</h2>
+            <p class="font-body-lg text-body-lg text-on-surface-variant mt-1">
+                أنشئ وأدر الإشعارات التي تظهر لكل المستخدمين فوراً
+            </p>
+        </div>
+        <a href="{% url 'admin_notification_create' %}"
+           class="bg-primary text-on-primary px-lg py-2.5 rounded-lg font-label-md text-label-md flex items-center gap-xs hover:bg-primary-container transition-colors shadow-sm font-bold">
+            <span class="material-symbols-outlined text-[20px]">add_alert</span>
+            إشعار جديد
+        </a>
+    </div>
+
+    <!-- Stats Cards -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-sm">
+        <div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-md flex flex-col justify-between h-28 hover:border-primary transition-colors">
+            <div class="flex justify-between items-start">
+                <span class="font-label-md text-label-md text-on-surface-variant">إجمالي الإشعارات</span>
+                <span class="material-symbols-outlined text-primary bg-primary/10 rounded-full p-1">campaign</span>
+            </div>
+            <div class="flex items-baseline gap-2 mt-auto">
+                <span class="font-numeral-xl text-numeral-xl text-on-surface numeral">{{ total_count }}</span>
+            </div>
+        </div>
+
+        <div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-md flex flex-col justify-between h-28 hover:border-primary transition-colors">
+            <div class="flex justify-between items-start">
+                <span class="font-label-md text-label-md text-on-surface-variant">نشطة</span>
+                <span class="material-symbols-outlined text-emerald-600 bg-emerald-500/10 rounded-full p-1">check_circle</span>
+            </div>
+            <div class="flex items-baseline gap-2 mt-auto">
+                <span class="font-numeral-xl text-numeral-xl text-emerald-700 numeral">{{ active_count }}</span>
+            </div>
+        </div>
+
+        <div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-md flex flex-col justify-between h-28 hover:border-error transition-colors">
+            <div class="flex justify-between items-start">
+                <span class="font-label-md text-label-md text-on-surface-variant">متوقفة</span>
+                <span class="material-symbols-outlined text-error bg-error/10 rounded-full p-1">pause_circle</span>
+            </div>
+            <div class="flex items-baseline gap-2 mt-auto">
+                <span class="font-numeral-xl text-numeral-xl text-error numeral">{{ inactive_count }}</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notifications List -->
+    <div class="bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden">
+        <div class="p-md border-b border-outline-variant bg-surface-container-low/50">
+            <h3 class="font-headline-md text-headline-md text-on-surface">قائمة الإشعارات</h3>
+        </div>
+
+        {% if enriched_notifications %}
+        <div class="divide-y divide-outline-variant/40">
+            {% for item in enriched_notifications %}
+            {% with n=item.notification %}
+            <div class="p-md hover:bg-surface-container-low/50 transition-colors" id="notif-row-{{ n.id }}">
+                <div class="flex items-start gap-md">
+
+                    <!-- Icon -->
+                    <div class="w-12 h-12 rounded-xl flex items-center justify-center shrink-0
+                        {% if n.notification_type == 'offer' %}bg-amber-100 text-amber-700
+                        {% elif n.notification_type == 'concours' %}bg-primary-container text-primary
+                        {% elif n.notification_type == 'payment' %}bg-emerald-100 text-emerald-700
+                        {% elif n.notification_type == 'system' %}bg-surface-container-high text-on-surface-variant
+                        {% else %}bg-secondary-container text-on-secondary-container{% endif %}">
+                        <span class="material-symbols-outlined text-2xl">{{ item.type_icon }}</span>
+                    </div>
+
+                    <!-- Content -->
+                    <div class="flex-1 min-w-0">
+                        <div class="flex items-start justify-between gap-2 mb-1 flex-wrap">
+                            <h4 class="font-headline-md text-headline-md text-on-surface text-lg">
+                                {{ n.title }}
+                            </h4>
+                            <div class="flex items-center gap-2">
+                                {% if n.is_active %}
+                                <span class="bg-emerald-100 text-emerald-700 text-xs font-bold px-2 py-0.5 rounded-full flex items-center gap-1">
+                                    <span class="w-1.5 h-1.5 bg-emerald-500 rounded-full"></span>
+                                    نشط
+                                </span>
+                                {% else %}
+                                <span class="bg-error-container text-error text-xs font-bold px-2 py-0.5 rounded-full flex items-center gap-1">
+                                    <span class="w-1.5 h-1.5 bg-error rounded-full"></span>
+                                    متوقف
+                                </span>
+                                {% endif %}
+                            </div>
+                        </div>
+
+                        <p class="font-body-md text-body-md text-on-surface-variant mb-3 line-clamp-2">
+                            {{ n.message }}
+                        </p>
+
+                        <!-- Meta chips -->
+                        <div class="flex flex-wrap items-center gap-2 mb-3">
+                            <span class="bg-surface-container-high text-on-surface-variant text-xs px-2 py-1 rounded-full flex items-center gap-1">
+                                <span class="material-symbols-outlined text-[14px]">category</span>
+                                {{ n.get_notification_type_display }}
+                            </span>
+                            <span class="bg-surface-container-high text-on-surface-variant text-xs px-2 py-1 rounded-full flex items-center gap-1">
+                                <span class="material-symbols-outlined text-[14px]">groups</span>
+                                {{ n.get_target_audience_display }}
+                            </span>
+                            <span class="bg-surface-container-high text-on-surface-variant text-xs px-2 py-1 rounded-full flex items-center gap-1">
+                                <span class="material-symbols-outlined text-[14px]">schedule</span>
+                                {{ n.created_at|timesince }} مضت
+                            </span>
+                            {% if n.link_url %}
+                            <span class="bg-surface-container-high text-on-surface-variant text-xs px-2 py-1 rounded-full flex items-center gap-1 max-w-[220px]">
+                                <span class="material-symbols-outlined text-[14px]">link</span>
+                                <span class="truncate">{{ n.link_url }}</span>
+                            </span>
+                            {% endif %}
+                        </div>
+
+                        <!-- Engagement bar -->
+                        <div class="flex items-center gap-3">
+                            <div class="flex items-center gap-1.5 text-xs text-on-surface-variant whitespace-nowrap">
+                                <span class="material-symbols-outlined text-[16px] text-primary">visibility</span>
+                                <span class="numeral font-bold">{{ item.read_count }}</span> / <span class="numeral">{{ item.audience_count }}</span>
+                                <span>قرأوه</span>
+                            </div>
+                            <div class="flex-1 max-w-xs bg-surface-container-high rounded-full h-2 overflow-hidden">
+                                <div class="bg-primary h-2 rounded-full transition-all" style="width: {{ item.read_percent }}%"></div>
+                            </div>
+                            <span class="text-xs font-bold text-primary numeral">{{ item.read_percent }}%</span>
+                        </div>
+                    </div>
+
+                    <!-- Actions -->
+                    <div class="flex flex-col gap-1 shrink-0">
+                        <a href="{% url 'admin_notification_edit' n.id %}"
+                           class="w-9 h-9 rounded-lg bg-surface-container-high hover:bg-primary hover:text-on-primary text-on-surface-variant flex items-center justify-center transition-colors"
+                           title="تعديل">
+                            <span class="material-symbols-outlined text-[18px]">edit</span>
+                        </a>
+
+                        <button type="button"
+                                onclick="toggleNotif({{ n.id }})"
+                                class="w-9 h-9 rounded-lg bg-surface-container-high hover:bg-amber-500 hover:text-white text-on-surface-variant flex items-center justify-center transition-colors"
+                                title="{% if n.is_active %}إيقاف{% else %}تفعيل{% endif %}"
+                                id="toggle-btn-{{ n.id }}">
+                            <span class="material-symbols-outlined text-[18px]" id="toggle-icon-{{ n.id }}">
+                                {% if n.is_active %}pause{% else %}play_arrow{% endif %}
+                            </span>
+                        </button>
+
+                        <button type="button"
+                                onclick="relaunchNotif({{ n.id }})"
+                                class="w-9 h-9 rounded-lg bg-surface-container-high hover:bg-emerald-500 hover:text-white text-on-surface-variant flex items-center justify-center transition-colors"
+                                title="إعادة إطلاق">
+                            <span class="material-symbols-outlined text-[18px]">refresh</span>
+                        </button>
+
+                        <a href="{% url 'admin_notification_delete' n.id %}"
+                           class="w-9 h-9 rounded-lg bg-error-container text-error hover:bg-error hover:text-on-error flex items-center justify-center transition-colors"
+                           title="حذف">
+                            <span class="material-symbols-outlined text-[18px]">delete</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            {% endwith %}
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="p-2xl text-center py-16">
+            <span class="material-symbols-outlined text-6xl text-on-surface-variant opacity-40">notifications_off</span>
+            <h3 class="font-headline-md text-headline-md text-on-surface mt-4 mb-2">لا توجد إشعارات بعد</h3>
+            <p class="font-body-md text-body-md text-on-surface-variant mb-6">ابدأ بإنشاء أول إشعار لمستخدمي منصة ناجح</p>
+            <a href="{% url 'admin_notification_create' %}"
+               class="inline-flex items-center gap-xs bg-primary text-on-primary px-lg py-3 rounded-lg font-label-md text-label-md hover:bg-primary-container transition-colors font-bold">
+                <span class="material-symbols-outlined">add_alert</span>
+                إضافة أول إشعار
+            </a>
+        </div>
+        {% endif %}
+    </div>
+</div>
+
+<!-- Toast -->
+<div id="adminNotifToast"
+     class="fixed bottom-6 left-1/2 -translate-x-1/2 translate-y-4 bg-emerald-700 text-white px-5 py-2.5 rounded-full text-sm font-bold shadow-2xl opacity-0 pointer-events-none transition-all z-[10000] flex items-center gap-2">
+    <span class="material-symbols-outlined icon-fill" style="font-size:18px;">check_circle</span>
+    <span id="adminNotifToastText">تم!</span>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+function getCSRF() {
+    const m = document.cookie.match(/csrftoken=([^;]+)/);
+    return m ? m[1] : '';
+}
+function showToast(msg) {
+    const t = document.getElementById('adminNotifToast');
+    document.getElementById('adminNotifToastText').textContent = msg;
+    t.classList.remove('opacity-0', 'translate-y-4');
+    t.classList.add('opacity-100', 'translate-y-0');
+    clearTimeout(window._nToast);
+    window._nToast = setTimeout(() => {
+        t.classList.add('opacity-0', 'translate-y-4');
+        t.classList.remove('opacity-100', 'translate-y-0');
+    }, 2200);
+}
+
+async function toggleNotif(id) {
+    try {
+        const res = await fetch(`/manage/notifications/${id}/toggle/`, {
+            method: 'POST',
+            headers: { 'X-CSRFToken': getCSRF(), 'X-Requested-With': 'XMLHttpRequest' },
+        });
+        const data = await res.json();
+        if (data.success) {
+            const icon = document.getElementById(`toggle-icon-${id}`);
+            if (icon) icon.textContent = data.is_active ? 'pause' : 'play_arrow';
+            showToast(data.message);
+            setTimeout(() => window.location.reload(), 700);
+        }
+    } catch (e) { showToast('حدث خطأ'); }
+}
+
+async function relaunchNotif(id) {
+    if (!confirm('إعادة إطلاق هذا الإشعار لكل المستخدمين المستهدفين؟ سيظهر لهم كإشعار غير مقروء من جديد.')) return;
+    try {
+        const res = await fetch(`/manage/notifications/${id}/relaunch/`, {
+            method: 'POST',
+            headers: { 'X-CSRFToken': getCSRF(), 'X-Requested-With': 'XMLHttpRequest' },
+        });
+        const data = await res.json();
+        if (data.success) {
+            showToast(data.message);
+            setTimeout(() => window.location.reload(), 900);
+        } else {
+            showToast(data.error || 'حدث خطأ');
+        }
+    } catch (e) { showToast('حدث خطأ'); }
+}
+</script>
+{% endblock %}

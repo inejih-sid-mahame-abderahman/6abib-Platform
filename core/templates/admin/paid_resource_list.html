@@ -1,0 +1,104 @@
+{% extends 'admin/admin_base.html' %}
+
+{% block title %}الموارد المدفوعة — Naje7 Admin{% endblock %}
+
+{% block content %}
+<div class="flex flex-col gap-lg">
+
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-md">
+        <div>
+            <h2 class="font-headline-lg text-headline-lg font-bold text-on-surface">الموارد المدفوعة</h2>
+            <p class="font-body-md text-body-md text-secondary mt-1">سجّل وقائع بيع الموارد المدفوعة هنا.</p>
+        </div>
+        <a href="{% url 'admin_paid_resource_create' %}"
+           class="inline-flex items-center gap-2 bg-primary text-on-primary px-md py-3 rounded-lg font-label-md text-label-md font-bold hover:opacity-90 transition-opacity">
+            <span class="material-symbols-outlined">add</span>
+            تسجيل دفعة جديدة
+        </a>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-md">
+        <div class="bg-surface-container-lowest rounded-xl border border-outline-variant p-md">
+            <div class="flex items-center gap-sm mb-2">
+                <span class="material-symbols-outlined text-primary bg-primary-container p-xs rounded-lg">inventory_2</span>
+                <span class="font-label-md text-label-md text-secondary">إجمالي المبيعات</span>
+            </div>
+            <div class="font-numeral-xl text-numeral-xl font-bold text-on-surface">{{ total_count }}</div>
+        </div>
+        <div class="bg-surface-container-lowest rounded-xl border border-outline-variant p-md">
+            <div class="flex items-center gap-sm mb-2">
+                <span class="material-symbols-outlined text-primary bg-primary-container p-xs rounded-lg">payments</span>
+                <span class="font-label-md text-label-md text-secondary">إجمالي المبلغ</span>
+            </div>
+            <div class="font-numeral-xl text-numeral-xl font-bold text-on-surface">{{ total_amount }} <span class="text-sm">MRU</span></div>
+        </div>
+        <div class="bg-surface-container-lowest rounded-xl border border-outline-variant p-md">
+            <div class="flex items-center gap-sm mb-2">
+                <span class="material-symbols-outlined text-primary bg-primary-container p-xs rounded-lg">description</span>
+                <span class="font-label-md text-label-md text-secondary">ملاحظة</span>
+            </div>
+            <div class="font-body-md text-body-md text-secondary text-sm">سجلات فقط — غير مرتبطة بإجمالي الأرباح.</div>
+        </div>
+    </div>
+
+    <form method="get" class="bg-surface-container-lowest rounded-xl border border-outline-variant p-md flex flex-col md:flex-row gap-3">
+        <select name="resource" class="flex-1 bg-surface-container-low border border-outline-variant rounded-lg px-4 py-2.5 font-body-md text-body-md">
+            <option value="">كل الموارد</option>
+            {% for r in resources %}
+            <option value="{{ r.id }}" {% if resource_filter == r.id|stringformat:"s" %}selected{% endif %}>{{ r.title }}</option>
+            {% endfor %}
+        </select>
+        <button type="submit" class="bg-primary text-on-primary px-lg py-2.5 rounded-lg font-label-md text-label-md font-bold">تصفية</button>
+    </form>
+
+    <div class="bg-surface-container-lowest rounded-xl border border-outline-variant overflow-hidden">
+        {% if payments %}
+        <div class="overflow-x-auto">
+            <table class="w-full">
+                <thead class="bg-surface-container-low">
+                    <tr>
+                        <th class="text-right px-md py-sm font-label-md text-label-md text-secondary">المورد</th>
+                        <th class="text-right px-md py-sm font-label-md text-label-md text-secondary">طريقة الدفع</th>
+                        <th class="text-right px-md py-sm font-label-md text-label-md text-secondary">المبلغ</th>
+                        <th class="text-right px-md py-sm font-label-md text-label-md text-secondary">الإيصال</th>
+                        <th class="text-right px-md py-sm font-label-md text-label-md text-secondary">التاريخ</th>
+                        <th class="text-right px-md py-sm font-label-md text-label-md text-secondary">إجراءات</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-outline-variant">
+                    {% for p in payments %}
+                    <tr class="hover:bg-surface-container-low transition-colors">
+                        <td class="px-md py-sm font-body-md text-body-md text-on-surface font-bold">{{ p.resource.title }}</td>
+                        <td class="px-md py-sm font-body-md text-body-md text-secondary">{{ p.payment_method|default:"—" }}</td>
+                        <td class="px-md py-sm font-numeral-md text-numeral-md text-primary font-bold">{{ p.amount|floatformat:0 }} MRU</td>
+                        <td class="px-md py-sm">
+                            {% if p.receipt_url %}
+                            <a href="{{ p.receipt_url }}" target="_blank" class="text-primary hover:underline font-label-md text-label-md flex items-center gap-1">
+                                <span class="material-symbols-outlined text-[18px]">image</span>
+                                عرض
+                            </a>
+                            {% else %}
+                            <span class="text-secondary text-sm">—</span>
+                            {% endif %}
+                        </td>
+                        <td class="px-md py-sm font-label-md text-label-md text-secondary whitespace-nowrap">{{ p.created_at|date:"Y-m-d H:i" }}</td>
+                        <td class="px-md py-sm">
+                            <a href="{% url 'admin_paid_resource_delete' p.id %}" class="text-error hover:bg-error-container/30 p-2 rounded-lg inline-flex">
+                                <span class="material-symbols-outlined text-[20px]">delete</span>
+                            </a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <div class="text-center py-12">
+            <span class="material-symbols-outlined text-5xl text-secondary opacity-50">inbox</span>
+            <p class="font-body-md text-body-md text-secondary mt-3">لا توجد سجلات بعد.</p>
+            <a href="{% url 'admin_paid_resource_create' %}" class="inline-block mt-3 text-primary font-bold font-label-md text-label-md">سجّل أول دفعة →</a>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

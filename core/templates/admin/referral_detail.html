@@ -1,0 +1,97 @@
+{% extends 'admin/admin_base.html' %}
+{% load static %}
+
+{% block title %}تفاصيل الإحالة | Naje7 Admin{% endblock %}
+
+{% block content %}
+<div class="max-w-[1200px] mx-auto">
+    <a href="{% url 'admin_referral_list' %}" class="text-secondary hover:text-primary font-label-md text-label-md mb-lg inline-flex items-center gap-1">
+        <span class="material-symbols-outlined text-sm">arrow_back</span>
+        العودة
+    </a>
+    
+    <!-- User Info -->
+    <div class="bg-surface-container-lowest rounded-xl border border-outline-variant p-lg mb-lg">
+        <div class="flex items-center gap-4">
+            <div class="w-16 h-16 rounded-full bg-primary-container flex items-center justify-center text-primary text-2xl font-bold">
+                {{ user.first_name|first|default:user.username|first|upper }}
+            </div>
+            <div>
+                <h1 class="font-headline-lg text-headline-lg text-on-surface">{{ user.get_full_name|default:user.username }}</h1>
+                <p class="font-body-md text-body-md text-secondary" dir="ltr">{{ user.phone_number }}</p>
+                {% if referral_code %}
+                <p class="font-label-md text-label-md text-primary mt-1">كود الإحالة: <code>{{ referral_code.code }}</code></p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    
+    <!-- Stats -->
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-md mb-lg">
+        <div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-md text-center">
+            <p class="font-numeral-xl text-numeral-xl text-primary font-bold">{{ total_referred }}</p>
+            <p class="font-label-md text-label-md text-secondary mt-1">المدعوون</p>
+        </div>
+        <div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-md text-center">
+            <p class="font-numeral-xl text-numeral-xl text-[#059669] font-bold">{{ qualified_count }}</p>
+            <p class="font-label-md text-label-md text-secondary mt-1">المؤهلون</p>
+        </div>
+        <div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-md text-center">
+            <p class="font-numeral-xl text-numeral-xl text-primary font-bold">{{ credit.balance|floatformat:2 }}</p>
+            <p class="font-label-md text-label-md text-secondary mt-1">الرصيد (MRU)</p>
+        </div>
+        <div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-md text-center">
+            <p class="font-numeral-xl text-numeral-xl text-secondary font-bold">{{ credit.available_rewards }}</p>
+            <p class="font-label-md text-label-md text-secondary mt-1">المكافآت المتاحة</p>
+        </div>
+    </div>
+    
+    <!-- Referred Users -->
+    <div class="bg-surface-container-lowest rounded-xl border border-outline-variant overflow-hidden mb-lg">
+        <div class="p-md border-b border-outline-variant">
+            <h2 class="font-headline-md text-headline-md text-on-surface">المستخدمون المدعوون</h2>
+        </div>
+        <div class="divide-y divide-outline-variant">
+            {% for referral in referrals %}
+            <div class="p-md flex justify-between items-center">
+                <div>
+                    <p class="font-body-md text-body-md font-bold text-on-surface">{{ referral.referred_user.get_full_name|default:referral.referred_user.username }}</p>
+                    <p class="font-label-md text-label-md text-secondary text-xs">انضم: {{ referral.created_at|date:"d M Y" }}</p>
+                </div>
+                <div class="text-left">
+                    {% if referral.is_qualified %}
+                    <span class="inline-flex px-2 py-1 rounded-full text-xs font-semibold bg-[#d1fae5] text-[#065f46]">🟢 مؤهل</span>
+                    {% else %}
+                    <span class="inline-flex px-2 py-1 rounded-full text-xs font-semibold bg-[#fef3c7] text-[#92400e]">🟡 غير مؤهل</span>
+                    {% endif %}
+                </div>
+            </div>
+            {% empty %}
+            <div class="p-md text-center py-8 text-secondary">لا يوجد مستخدمون مدعوون</div>
+            {% endfor %}
+        </div>
+    </div>
+    
+    <!-- Credit Transactions -->
+    <div class="bg-surface-container-lowest rounded-xl border border-outline-variant overflow-hidden">
+        <div class="p-md border-b border-outline-variant">
+            <h2 class="font-headline-md text-headline-md text-on-surface">سجل الرصيد</h2>
+        </div>
+        <div class="divide-y divide-outline-variant">
+            {% for transaction in transactions %}
+            <div class="p-md flex justify-between items-center">
+                <div>
+                    <p class="font-body-md text-body-md text-on-surface">{{ transaction.description }}</p>
+                    <p class="font-label-md text-label-md text-secondary text-xs">{{ transaction.created_at|date:"d M Y H:i" }}</p>
+                </div>
+                <span class="font-numeral-md {% if transaction.amount > 0 %}text-primary{% else %}text-error{% endif %}">
+                    {% if transaction.amount > 0 %}+{% endif %}{{ transaction.amount|floatformat:2 }} MRU
+                </span>
+            </div>
+            {% empty %}
+            <div class="p-md text-center py-8 text-secondary">لا توجد معاملات</div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endblock %}

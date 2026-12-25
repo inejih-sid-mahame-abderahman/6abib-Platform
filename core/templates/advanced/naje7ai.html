@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+
+<html dir="rtl" lang="ar"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>توليد اختبار ذكي من ملف PDF</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;family=IBM+Plex+Sans:wght@400;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "surface-dim": "#cbdbf5",
+                      "on-secondary-container": "#5c647a",
+                      "surface-container-lowest": "#ffffff",
+                      "on-error-container": "#93000a",
+                      "surface-container": "#e5eeff",
+                      "surface": "#f8f9ff",
+                      "background": "#f8f9ff",
+                      "on-tertiary-fixed-variant": "#005236",
+                      "surface-variant": "#d3e4fe",
+                      "primary-fixed-dim": "#68dba9",
+                      "surface-container-highest": "#d3e4fe",
+                      "secondary-container": "#dae2fd",
+                      "tertiary": "#006947",
+                      "tertiary-fixed-dim": "#4edea3",
+                      "on-surface-variant": "#3d4a42",
+                      "on-tertiary": "#ffffff",
+                      "on-primary": "#ffffff",
+                      "inverse-primary": "#68dba9",
+                      "on-primary-fixed": "#002114",
+                      "error-container": "#ffdad6",
+                      "primary": "#006948",
+                      "on-tertiary-container": "#f5fff6",
+                      "on-background": "#0b1c30",
+                      "error": "#ba1a1a",
+                      "on-surface": "#0b1c30",
+                      "on-secondary": "#ffffff",
+                      "on-secondary-fixed-variant": "#3f465c",
+                      "secondary-fixed-dim": "#bec6e0",
+                      "inverse-on-surface": "#eaf1ff",
+                      "on-tertiary-fixed": "#002113",
+                      "on-error": "#ffffff",
+                      "surface-container-high": "#dce9ff",
+                      "surface-tint": "#006c4a",
+                      "tertiary-fixed": "#6ffbbe",
+                      "primary-container": "#00855d",
+                      "secondary": "#565e74",
+                      "tertiary-container": "#00855b",
+                      "inverse-surface": "#213145",
+                      "outline-variant": "#bccac0",
+                      "on-primary-fixed-variant": "#005137",
+                      "outline": "#6d7a72",
+                      "secondary-fixed": "#dae2fd",
+                      "surface-bright": "#f8f9ff",
+                      "surface-container-low": "#eff4ff",
+                      "on-primary-container": "#f5fff7",
+                      "primary-fixed": "#85f8c4",
+                      "on-secondary-fixed": "#131b2e"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {
+                      "xl": "48px",
+                      "xs": "8px",
+                      "sidebar-width": "280px",
+                      "md": "24px",
+                      "lg": "32px",
+                      "container-max": "1280px",
+                      "sm": "16px",
+                      "base": "4px"
+              },
+              "fontFamily": {
+                      "label-md": [
+                              "IBM Plex Sans Arabic"
+                      ],
+                      "headline-lg": [
+                              "IBM Plex Sans Arabic"
+                      ],
+                      "body-lg": [
+                              "IBM Plex Sans Arabic"
+                      ],
+                      "numeral-xl": [
+                              "IBM Plex Sans"
+                      ],
+                      "headline-md": [
+                              "IBM Plex Sans Arabic"
+                      ],
+                      "body-md": [
+                              "IBM Plex Sans Arabic"
+                      ],
+                      "display-lg": [
+                              "IBM Plex Sans Arabic"
+                      ],
+                      "numeral-md": [
+                              "IBM Plex Sans"
+                      ]
+              },
+              "fontSize": {
+                      "label-md": [
+                              "14px",
+                              {
+                                      "lineHeight": "1.2",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "headline-lg": [
+                              "32px",
+                              {
+                                      "lineHeight": "1.3",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "body-lg": [
+                              "18px",
+                              {
+                                      "lineHeight": "1.6",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "numeral-xl": [
+                              "40px",
+                              {
+                                      "lineHeight": "1",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "headline-md": [
+                              "24px",
+                              {
+                                      "lineHeight": "1.4",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "body-md": [
+                              "16px",
+                              {
+                                      "lineHeight": "1.5",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "display-lg": [
+                              "48px",
+                              {
+                                      "lineHeight": "1.2",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "numeral-md": [
+                              "18px",
+                              {
+                                      "lineHeight": "1",
+                                      "fontWeight": "600"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'IBM Plex Sans Arabic', sans-serif;
+            background-color: #f8f9ff;
+        }
+        .drag-active {
+            border-color: #006948 !important;
+            background-color: #e5eeff !important;
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface flex min-h-screen rtl">
+<!-- SideNavBar -->
+<nav class="hidden md:flex flex-col h-full w-sidebar-width right-0 fixed bg-surface-container-low border-l border-outline-variant p-sm z-40">
+<div class="mb-lg px-sm pt-sm flex items-center gap-sm">
+<div class="w-10 h-10 rounded-lg bg-primary flex items-center justify-center text-on-primary font-bold text-lg">
+<span class="material-symbols-outlined">school</span>
+</div>
+<div>
+<h1 class="font-headline-md text-headline-md text-primary">Naje7 Platform</h1>
+<p class="font-label-md text-label-md text-secondary">Academic Achievement</p>
+</div>
+</div>
+<ul class="flex flex-col gap-xs flex-1">
+<li>
+<a class="flex items-center gap-sm px-md py-3 text-on-surface-variant hover:bg-surface-variant rounded-xl transition-all" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label-md text-label-md">Dashboard</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-sm px-md py-3 text-on-surface-variant hover:bg-surface-variant rounded-xl transition-all" href="#">
+<span class="material-symbols-outlined">military_tech</span>
+<span class="font-label-md text-label-md">Contests</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-sm px-md py-3 text-on-surface-variant hover:bg-surface-variant rounded-xl transition-all" href="#">
+<span class="material-symbols-outlined">assignment</span>
+<span class="font-label-md text-label-md">Exams</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-sm px-md py-3 bg-primary-container text-on-primary-container font-bold rounded-xl transition-all active:translate-x-1 duration-200" href="#">
+<span class="material-symbols-outlined">smart_toy</span>
+<span class="font-label-md text-label-md">Naje7 AI</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-sm px-md py-3 text-on-surface-variant hover:bg-surface-variant rounded-xl transition-all" href="#">
+<span class="material-symbols-outlined">leaderboard</span>
+<span class="font-label-md text-label-md">Statistics</span>
+</a>
+</li>
+</ul>
+<div class="mt-auto mb-lg">
+<button class="w-full bg-primary text-on-primary py-3 rounded-lg font-label-md text-label-md hover:bg-primary-container hover:text-on-primary-container transition-colors shadow-sm">
+                Start Practice
+            </button>
+</div>
+<ul class="flex flex-col gap-xs border-t border-outline-variant pt-sm">
+<li>
+<a class="flex items-center gap-sm px-md py-3 text-on-surface-variant hover:bg-surface-variant rounded-xl transition-all" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-label-md text-label-md">Settings</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-sm px-md py-3 text-on-surface-variant hover:bg-surface-variant rounded-xl transition-all" href="#">
+<span class="material-symbols-outlined">logout</span>
+<span class="font-label-md text-label-md">Logout</span>
+</a>
+</li>
+</ul>
+</nav>
+<!-- Main Content Area -->
+<div class="flex-1 flex flex-col md:mr-[280px] min-w-0 transition-all duration-300">
+<!-- TopNavBar -->
+<header class="flex justify-between items-center w-full px-md h-16 bg-surface border-b border-outline-variant sticky top-0 z-50">
+<!-- Mobile Menu Button & Title -->
+<div class="flex items-center gap-sm md:hidden">
+<button class="text-on-surface p-2 rounded-full hover:bg-surface-variant transition-colors">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<span class="font-headline-md text-headline-md text-primary font-bold">Naje7</span>
+</div>
+<!-- Search Bar -->
+<div class="hidden md:flex flex-1 max-w-md">
+<div class="relative w-full">
+<div class="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none">
+<span class="material-symbols-outlined text-secondary">search</span>
+</div>
+<input class="block w-full pr-10 pl-3 py-2 border border-outline-variant rounded-full leading-5 bg-surface-container-low text-on-surface placeholder-secondary focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary font-body-md text-body-md sm:text-sm transition duration-150 ease-in-out" placeholder="بحث..." type="text"/>
+</div>
+</div>
+<!-- Actions & Profile -->
+<div class="flex items-center gap-xs">
+<button class="p-2 text-secondary hover:bg-surface-container rounded-full transition-colors active:scale-95 duration-150">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="p-2 text-secondary hover:bg-surface-container rounded-full transition-colors active:scale-95 duration-150 hidden sm:block">
+<span class="material-symbols-outlined">help</span>
+</button>
+<div class="ml-sm pr-sm border-r border-outline-variant hidden sm:flex items-center gap-2 cursor-pointer hover:bg-surface-container p-1 rounded-full pr-3 transition-colors">
+<span class="font-label-md text-label-md text-on-surface">Profile</span>
+<img alt="User profile picture" class="w-8 h-8 rounded-full border border-outline-variant object-cover" data-alt="A small, circular avatar image of a user profile picture, professional and modern, isolated on a light background, suitable for a corporate educational platform UI." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCsWuBskfkp_6CINVZymBHE_vl5q8ReU05gsIIY-AkuavzdWE_YVMacPJImnYvXGLoMqUzIBQcd0wWHyGRIm-9NDCcV_9MaHzY1WCV37RE5ScsU1ucrwfzaL58SDuCMDqPpE24GuG2f5ZuuV3kt2iIRO9G4bQVsJLl5wZxEk4eY4Bq5-r0thbz1Ma-OQXnW3CjcO-9PA7a-cGfrgvZcIeOKLebHvqQI51IUhrIR9tNmJ4EaQdGrPF6S0g"/>
+</div>
+</div>
+</header>
+<!-- Canvas -->
+<main class="flex-1 p-sm md:p-lg overflow-y-auto">
+<div class="max-w-4xl mx-auto space-y-lg">
+<!-- Hero Section -->
+<div class="bg-white rounded-2xl p-lg border border-outline-variant shadow-sm relative overflow-hidden">
+<div class="absolute top-0 left-0 w-full h-2 bg-primary"></div>
+<div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-lg relative z-10">
+<div class="flex-1">
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-surface-container text-primary text-sm font-medium mb-4">
+<span class="material-symbols-outlined text-sm">auto_awesome</span>
+<span>Naje7 AI Assistant</span>
+</div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface mb-3">توليد اختبار ذكي من ملف PDF</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl">
+                                قم برفع المواد الدراسية، المذكرات، أو الملخصات بصيغة PDF، وسيقوم الذكاء الاصطناعي الخاص بنا بتحليل المحتوى وتوليد أسئلة اختيار من متعدد (QCM) مطابقة لمعايير المسابقات الوطنية الموريتانية لمساعدتك في التحضير الفعال.
+                            </p>
+</div>
+<div class="hidden md:block w-32 h-32 opacity-20 text-primary">
+<span class="material-symbols-outlined" style="font-size: 128px;">document_scanner</span>
+</div>
+</div>
+</div>
+<!-- Warning Card -->
+<div class="bg-error-container border border-error/20 rounded-xl p-md flex items-start gap-4">
+<span class="material-symbols-outlined text-error mt-1" style="font-variation-settings: 'FILL' 1;">warning</span>
+<div>
+<h4 class="font-label-md text-label-md font-bold text-on-error-container mb-1">تنبيه هام</h4>
+<p class="font-body-md text-body-md text-on-error-container/90">
+                            تحذير: يرجى رفع ملفات تعليمية ذات صلة بالمسابقات فقط لضمان دقة الأسئلة المولدة. الملفات العشوائية أو غير المطابقة للمعايير سيتم رفضها من قبل نظام الإدارة الآلي.
+                        </p>
+</div>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-lg">
+<!-- Upload Form Area -->
+<div class="lg:col-span-2 space-y-md">
+<div class="bg-white rounded-2xl p-md md:p-lg border border-outline-variant shadow-sm">
+<!-- Drag and Drop Zone -->
+<div class="border-2 border-dashed border-outline-variant rounded-xl p-xl flex flex-col items-center justify-center text-center cursor-pointer hover:bg-surface-container-low transition-colors mb-lg group" id="drop-zone">
+<div class="w-16 h-16 rounded-full bg-surface-container flex items-center justify-center text-primary mb-4 group-hover:scale-110 transition-transform duration-300">
+<span class="material-symbols-outlined text-3xl">upload_file</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-2">اسحب وأفلت ملف PDF هنا</h3>
+<p class="font-body-md text-body-md text-secondary mb-4">أو انقر لاختيار ملف من جهازك (الحد الأقصى 10 ميغابايت)</p>
+<button class="px-6 py-2 bg-white border-2 border-outline-variant text-primary font-label-md text-label-md rounded-lg hover:border-primary transition-colors">
+                                    تصفح الملفات
+                                </button>
+<input accept=".pdf" class="hidden" id="file-input" type="file"/>
+</div>
+<!-- Selected File Indicator (Hidden by default) -->
+<div class="hidden flex items-center justify-between p-4 bg-surface-container border border-outline-variant rounded-lg mb-lg" id="file-selected">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-error text-2xl" style="font-variation-settings: 'FILL' 1;">picture_as_pdf</span>
+<div>
+<p class="font-label-md text-label-md text-on-surface" id="filename">cours_mathematiques_bac.pdf</p>
+<p class="font-body-md text-body-md text-secondary text-sm" id="filesize">2.4 MB</p>
+</div>
+</div>
+<button class="text-secondary hover:text-error p-2 rounded-full hover:bg-white transition-colors" id="remove-file">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<!-- Form Fields -->
+<div class="space-y-sm">
+<div>
+<label class="block font-label-md text-label-md text-on-surface mb-2 text-right">المسابقة المستهدفة</label>
+<div class="relative">
+<select class="block w-full pl-3 pr-10 py-3 border border-outline-variant rounded-lg bg-white text-on-surface focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary font-body-md text-body-md appearance-none">
+<option disabled="" selected="" value="">اختر المسابقة...</option>
+<option>مسابقة دخول إعداديات الامتياز</option>
+<option>مسابقة دخول ثانويات الامتياز</option>
+<option>الباكالوريا الوطنية (شعبة العلوم الطبيعية)</option>
+<option>الباكالوريا الوطنية (شعبة الرياضيات)</option>
+<option>مسابقة المدرسة الوطنية للإدارة والصحافة والقضاء</option>
+</select>
+<div class="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none">
+<span class="material-symbols-outlined text-secondary">expand_more</span>
+</div>
+</div>
+</div>
+<div>
+<label class="block font-label-md text-label-md text-on-surface mb-2 text-right">نوع المحتوى</label>
+<div class="relative">
+<select class="block w-full pl-3 pr-10 py-3 border border-outline-variant rounded-lg bg-white text-on-surface focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary font-body-md text-body-md appearance-none">
+<option disabled="" selected="" value="">اختر التخصص...</option>
+<option>الرياضيات</option>
+<option>العلوم الطبيعية</option>
+<option>الفيزياء والكيمياء</option>
+<option>اللغة العربية</option>
+<option>التربية الإسلامية</option>
+<option>التاريخ والجغرافيا</option>
+<option>ثقافة عامة</option>
+</select>
+<div class="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none">
+<span class="material-symbols-outlined text-secondary">expand_more</span>
+</div>
+</div>
+</div>
+<div>
+<label class="block font-label-md text-label-md text-on-surface mb-2 text-right">وصف الملف (اختياري)</label>
+<textarea class="block w-full p-3 border border-outline-variant rounded-lg bg-white text-on-surface focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary font-body-md text-body-md resize-none" placeholder="أضف وصفاً موجزاً عن محتوى الملف لمساعدة الذكاء الاصطناعي في توجيه الأسئلة..." rows="3"></textarea>
+</div>
+</div>
+<div class="mt-lg pt-sm border-t border-outline-variant flex justify-end">
+<button class="px-8 py-3 bg-primary text-on-primary font-label-md text-label-md rounded-lg hover:bg-primary-container transition-colors shadow-sm flex items-center gap-2 opacity-50 cursor-not-allowed" disabled="" id="submit-btn">
+<span class="material-symbols-outlined text-sm">memory</span>
+                                    توليد الاختبار الآن
+                                </button>
+</div>
+</div>
+</div>
+<!-- Side Panel / Instructions -->
+<div class="space-y-md">
+<!-- AI Process Info Card -->
+<div class="bg-white rounded-2xl p-md border border-outline-variant shadow-sm relative overflow-hidden group">
+<div class="absolute -right-10 -top-10 w-32 h-32 bg-primary-container rounded-full opacity-20 group-hover:scale-150 transition-transform duration-700"></div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-4 relative z-10">كيف يعمل النظام؟</h3>
+<ul class="space-y-4 relative z-10">
+<li class="flex items-start gap-3">
+<div class="w-8 h-8 rounded-full bg-surface-container flex items-center justify-center text-primary flex-shrink-0 mt-1">
+<span class="font-numeral-md text-numeral-md">1</span>
+</div>
+<div>
+<p class="font-label-md text-label-md text-on-surface mb-1">تحليل النص</p>
+<p class="font-body-md text-body-md text-secondary text-sm">يقوم محرك AI بقراءة وفهم المفاهيم الأساسية في الملف.</p>
+</div>
+</li>
+<li class="flex items-start gap-3">
+<div class="w-8 h-8 rounded-full bg-surface-container flex items-center justify-center text-primary flex-shrink-0 mt-1">
+<span class="font-numeral-md text-numeral-md">2</span>
+</div>
+<div>
+<p class="font-label-md text-label-md text-on-surface mb-1">استخراج المعرفة</p>
+<p class="font-body-md text-body-md text-secondary text-sm">تحديد النقاط المحورية المطابقة لمنهجية المسابقات المختارة.</p>
+</div>
+</li>
+<li class="flex items-start gap-3">
+<div class="w-8 h-8 rounded-full bg-surface-container flex items-center justify-center text-primary flex-shrink-0 mt-1">
+<span class="font-numeral-md text-numeral-md">3</span>
+</div>
+<div>
+<p class="font-label-md text-label-md text-on-surface mb-1">صياغة الأسئلة</p>
+<p class="font-body-md text-body-md text-secondary text-sm">توليد أسئلة QCM احترافية مع خيارات مضللة منطقية لزيادة التحدي.</p>
+</div>
+</li>
+</ul>
+</div>
+<!-- Success/In-Review Overlay (Hidden initially, triggered on submit) -->
+<div class="hidden bg-surface-container-low rounded-2xl p-md border-2 border-primary shadow-md text-center" id="success-card">
+<div class="w-16 h-16 rounded-full bg-primary mx-auto flex items-center justify-center text-on-primary mb-4">
+<span class="material-symbols-outlined text-3xl">hourglass_empty</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-primary mb-2">الملف قيد المراجعة والمعالجة</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-4">
+                                جاري تحليل المحتوى وتوليد الأسئلة. ستتلقى إشعاراً فور جاهزية الاختبار الخاص بك. تستغرق العملية عادةً بضع دقائق.
+                            </p>
+<div class="w-full bg-outline-variant h-2 rounded-full overflow-hidden">
+<div class="bg-primary h-full w-1/3 animate-pulse rounded-full"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+<script>
+        // Simple interactions for demonstration purposes
+        document.addEventListener('DOMContentLoaded', () => {
+            const dropZone = document.getElementById('drop-zone');
+            const fileInput = document.getElementById('file-input');
+            const fileSelected = document.getElementById('file-selected');
+            const removeFileBtn = document.getElementById('remove-file');
+            const submitBtn = document.getElementById('submit-btn');
+            const successCard = document.getElementById('success-card');
+            
+            // Drag events
+            ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => {
+                dropZone.addEventListener(eventName, preventDefaults, false);
+            });
+
+            function preventDefaults(e) {
+                e.preventDefault();
+                e.stopPropagation();
+            }
+
+            ['dragenter', 'dragover'].forEach(eventName => {
+                dropZone.addEventListener(eventName, () => {
+                    dropZone.classList.add('drag-active');
+                }, false);
+            });
+
+            ['dragleave', 'drop'].forEach(eventName => {
+                dropZone.addEventListener(eventName, () => {
+                    dropZone.classList.remove('drag-active');
+                }, false);
+            });
+
+            dropZone.addEventListener('drop', (e) => {
+                let dt = e.dataTransfer;
+                let files = dt.files;
+                handleFiles(files);
+            }, false);
+
+            dropZone.addEventListener('click', () => {
+                fileInput.click();
+            });
+
+            fileInput.addEventListener('change', function() {
+                handleFiles(this.files);
+            });
+
+            function handleFiles(files) {
+                if(files.length > 0) {
+                    const file = files[0];
+                    if(file.type === "application/pdf") {
+                        document.getElementById('filename').textContent = file.name;
+                        // Rough size formatting
+                        let size = (file.size / (1024*1024)).toFixed(2) + " MB";
+                        if(file.size < 1024*1024) size = (file.size / 1024).toFixed(0) + " KB";
+                        document.getElementById('filesize').textContent = size;
+                        
+                        dropZone.classList.add('hidden');
+                        fileSelected.classList.remove('hidden');
+                        fileSelected.classList.add('flex');
+                        
+                        // Enable button for demo
+                        submitBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+                        submitBtn.removeAttribute('disabled');
+                    } else {
+                        alert("يرجى رفع ملف بصيغة PDF فقط.");
+                    }
+                }
+            }
+
+            removeFileBtn.addEventListener('click', () => {
+                fileInput.value = '';
+                dropZone.classList.remove('hidden');
+                fileSelected.classList.add('hidden');
+                fileSelected.classList.remove('flex');
+                
+                submitBtn.classList.add('opacity-50', 'cursor-not-allowed');
+                submitBtn.setAttribute('disabled', 'true');
+            });
+
+            submitBtn.addEventListener('click', () => {
+                // Simulate submission
+                submitBtn.innerHTML = '<span class="material-symbols-outlined text-sm animate-spin">sync</span> جاري المعالجة...';
+                submitBtn.classList.add('opacity-75');
+                
+                setTimeout(() => {
+                    successCard.classList.remove('hidden');
+                    // Scroll to top of side panel for visibility on mobile
+                    if(window.innerWidth < 1024) {
+                         successCard.scrollIntoView({ behavior: 'smooth' });
+                    }
+                }, 1000);
+            });
+        });
+    </script>
+</body></html>
