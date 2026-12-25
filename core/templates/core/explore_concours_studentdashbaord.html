@@ -1,7 +1,7 @@
 {% extends 'core/base.html' %}
 {% load static %}
 
-{% block title %}استكشف المواد | تمهيدي{% endblock %}
+{% block title %}استكشف المواد الطبية | 6abibi{% endblock %}
 
 {% block content %}
 <div class="max-w-6xl mx-auto">
@@ -10,9 +10,9 @@
         <div class="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-primary-container text-primary mb-4">
             <span class="material-symbols-outlined text-3xl icon-fill">explore</span>
         </div>
-        <h1 class="font-headline-lg text-headline-lg text-on-surface mb-2">استكشف المواد</h1>
+        <h1 class="font-headline-lg text-headline-lg text-on-surface mb-2">استكشف المواد الطبية</h1>
         <p class="font-body-md text-body-md text-secondary max-w-2xl mx-auto">
-            جميع المواد المتاحة على المنصة
+            جميع المواد الطبية المتاحة على منصة 6abibi
         </p>
     </div>
 
@@ -46,7 +46,7 @@
         <div class="flex flex-col md:flex-row gap-3">
             <div class="flex-1 relative">
                 <span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-secondary">search</span>
-                <input type="text" id="searchInput" placeholder="ابحث عن مادة..."
+                <input type="text" id="searchInput" placeholder="ابحث عن مادة طبية..."
                     class="w-full bg-surface-container-low border border-outline-variant rounded-xl px-4 pr-10 py-2.5 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary font-body-md text-body-md text-on-surface"/>
             </div>
             <select id="statusFilter" class="bg-surface-container-low border border-outline-variant rounded-xl px-4 py-2.5 focus:outline-none focus:border-primary font-body-md text-body-md text-on-surface">
@@ -63,13 +63,13 @@
         <div class="group bg-surface rounded-2xl border border-outline-variant overflow-hidden hover:shadow-lg hover:border-primary/50 transition-all concours-card"
              data-name="{{ concours.name|lower }}" data-status="{{ concours.status }}">
 
-            <!-- Gradient header (redesigned) -->
+            <!-- Gradient header -->
             <div class="relative h-24 bg-gradient-to-br from-primary/15 via-primary/8 to-transparent flex items-center justify-between px-md overflow-hidden border-b border-outline-variant">
                 <div class="absolute -top-6 -left-6 w-24 h-24 bg-primary/10 rounded-full blur-2xl pointer-events-none"></div>
 
                 <div class="relative flex items-center gap-3 min-w-0">
                     <div class="w-12 h-12 rounded-xl bg-primary text-on-primary flex items-center justify-center shrink-0 shadow-sm group-hover:scale-110 transition-transform">
-                        <span class="material-symbols-outlined icon-fill">menu_book</span>
+                        <span class="material-symbols-outlined icon-fill">medical_services</span>
                     </div>
                     <div class="flex-1 min-w-0">
                         <h3 class="font-headline-md text-headline-md text-on-surface text-base font-bold truncate">{{ concours.name }}</h3>
@@ -128,7 +128,7 @@
             <div class="w-20 h-20 mx-auto mb-4 rounded-2xl bg-primary-container text-primary flex items-center justify-center">
                 <span class="material-symbols-outlined text-4xl">inbox</span>
             </div>
-            <p class="font-body-md text-body-md text-secondary">لا توجد مواد متاحة حالياً</p>
+            <p class="font-body-md text-body-md text-secondary">لا توجد مواد طبية متاحة حالياً</p>
         </div>
         {% endfor %}
     </div>
