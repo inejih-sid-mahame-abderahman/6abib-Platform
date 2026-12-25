@@ -4,8 +4,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>جميع المواد | تمهيدي Temhidi</title>
-  <meta name="description" content="تصفح جميع المواد المتاحة على منصة تمهيدي والتحضير لها بأفضل طريقة.">
+  <title>جميع المواد الطبية | 6abibi</title>
+  <meta name="description" content="تصفح جميع المواد الطبية المتاحة على منصة 6abibi والتحضير لها بأفضل طريقة.">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -14,12 +14,12 @@
 
   <style>
     :root {
-      --emerald-900: #063C2B;
-      --emerald-800: #0B6B4F;
-      --emerald-700: #0E8562;
-      --emerald-500: #2FA97C;
-      --emerald-300: #8FDCB9;
-      --emerald-100: #E4F5EC;
+      --emerald-900: #003D52;
+      --emerald-800: #006A85;
+      --emerald-700: #0085AD;
+      --emerald-500: #2FA0C4;
+      --emerald-300: #8FD9F0;
+      --emerald-100: #E4F5FC;
       --bg: #F6F4EE;
       --surface: #FFFFFF;
       --surface-2: #EFEDE4;
@@ -143,7 +143,7 @@
       display: flex; align-items: center; gap: 6px;
     }
     .badge-open { background: var(--emerald-800); color: #fff; }
-    .badge-open::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #8FDCB9; }
+    .badge-open::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #8FD9F0; }
     .badge-soon { background: var(--surface-3); color: var(--text-muted); border: 1px solid var(--border); }
 
     .comp-body { padding: 20px; display: flex; flex-direction: column; gap: 12px; flex: 1; }
@@ -191,11 +191,11 @@
   <div class="wrap nav-inner">
     <a href="{% url 'home' %}" class="brand">
       <img class="brand-logo"
-           src="https://res.cloudinary.com/dobbzalqp/image/upload/v1794746301/btnhrwqkgkwvmdlprr13.jpg"
-           alt="Temhidi"/>
+           src="https://res.cloudinary.com/dobbzalqp/image/upload/v1798213448/srn6qqxcy9zto1biqmny.png"
+           alt="6abibi"/>
       <span>
-        <span class="brand-text-ar">تمهيدي</span>
-        <span class="brand-latin">TEMHIDI</span>
+        <span class="brand-text-ar">6abibi</span>
+        <span class="brand-latin">6ABIBI PLATFORM</span>
       </span>
     </a>
     <div style="display:flex; gap:10px; align-items:center;">
@@ -212,11 +212,11 @@
 <header class="hero-mini">
   <div class="wrap">
     <span class="eyebrow">
-      <span class="material-symbols-outlined" style="font-size:16px;">menu_book</span>
-      جميع المواد
+      <span class="material-symbols-outlined" style="font-size:16px;">medical_services</span>
+      جميع المواد الطبية
     </span>
-    <h1>تصفّح كل المواد المتاحة</h1>
-    <p>{{ total_concours }} مادة جاهزة للتحضير والتدريب</p>
+    <h1>تصفّح كل المواد الطبية المتاحة</h1>
+    <p>{{ total_concours }} مادة طبية جاهزة للتحضير والتدريب</p>
   </div>
 </header>
 
@@ -231,7 +231,7 @@
           {% else %}
             <span class="badge badge-soon">قريبًا</span>
           {% endif %}
-          <span class="material-symbols-outlined">menu_book</span>
+          <span class="material-symbols-outlined">medical_services</span>
         </div>
         <div class="comp-body">
           <h3>{{ concours.name }}</h3>
@@ -262,15 +262,15 @@
     {% empty %}
       <div class="empty-state">
         <span class="material-symbols-outlined">event_busy</span>
-        <p style="margin-top:12px; font-size:18px; font-weight:600;">لا توجد مواد متاحة حالياً</p>
-        <p style="margin-top:6px;">عُد قريباً لمشاهدة المواد الجديدة</p>
+        <p style="margin-top:12px; font-size:18px; font-weight:600;">لا توجد مواد طبية متاحة حالياً</p>
+        <p style="margin-top:6px;">عُد قريباً لمشاهدة المواد الطبية الجديدة</p>
       </div>
     {% endfor %}
   </div>
 </main>
 
 <footer>
-  <div class="wrap">© 2026 تمهيدي — جميع الحقوق محفوظة</div>
+  <div class="wrap">© 2026 6abibi — جميع الحقوق محفوظة</div>
 </footer>
 
 </body>
