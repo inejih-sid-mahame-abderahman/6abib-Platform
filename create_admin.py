@@ -36,7 +36,7 @@ def assert_neon():
 
 def create_admin():
     phone    = '31708835'
-    password = 'temhidi2026'
+    password = '6abib2026'
 
     existing = User.objects.filter(phone_number=phone).first()
 

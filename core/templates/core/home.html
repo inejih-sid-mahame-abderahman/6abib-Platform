@@ -207,10 +207,13 @@
     html[data-theme="dark"] .upcoming-note{background:var(--surface-3);border-color:var(--emerald-700);color:var(--emerald-300)}
     .upcoming-note .material-symbols-outlined{font-size:20px;flex-shrink:0}
 
-    /* SUBJECTS & MODULES (STATIC) */
+    /* SUBJECTS & MODULES (STATIC — 3 CARDS) */
     .modules{padding-block:var(--space-xl);background:var(--bg)}
-    .modules-grid{display:grid;grid-template-columns:1fr;gap:var(--space-md)}
-    .module-subject{background:var(--surface);border:1.5px solid var(--border);border-radius:var(--radius-lg);padding:var(--space-md);display:flex;flex-direction:column;gap:14px;position:relative;overflow:hidden}
+    .modules-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--space-md)}
+    @media (max-width:980px){.modules-grid{grid-template-columns:1fr 1fr}}
+    @media (max-width:640px){.modules-grid{grid-template-columns:1fr}}
+    .module-subject{background:var(--surface);border:1.5px solid var(--border);border-radius:var(--radius-lg);padding:var(--space-md);display:flex;flex-direction:column;gap:14px;position:relative;overflow:hidden;transition:transform .25s,box-shadow .25s,border-color .25s}
+    .module-subject:hover{transform:translateY(-4px);box-shadow:var(--shadow-md);border-color:var(--emerald-500)}
     .module-subject::before{content:"";position:absolute;top:0;inset-inline:0;height:4px;background:linear-gradient(90deg,var(--emerald-700),var(--emerald-500));border-radius:var(--radius-lg) var(--radius-lg) 0 0}
     .module-subject-name{font-size:19px;font-weight:700;color:var(--text);font-family:var(--font-latin);display:flex;align-items:center;gap:10px}
     .module-subject-name .material-symbols-outlined{font-size:24px;color:var(--emerald-700)}
@@ -638,7 +641,7 @@
   </div>
 </section>
 
-<!-- ============ ESSENTIAL SUBJECTS (STATIC — MEDICINE) ============ -->
+<!-- ============ ESSENTIAL SUBJECTS ============ -->
 <section class="upcoming" id="upcoming">
   <div class="wrap upcoming-inner">
     <div class="upcoming-hero-banner reveal">
@@ -726,7 +729,7 @@
   </div>
 </section>
 
-<!-- ============ SUBJECTS & MODULES (STATIC — S1 FIRST) ============ -->
+<!-- ============ SUBJECTS & MODULES — 3 CARDS (Anatomie / Histologie / Biochimie) ============ -->
 <section class="modules" id="subjects-modules">
   <div class="wrap">
     <div class="section-head center reveal">
@@ -735,44 +738,53 @@
         <span>المواد والوحدات</span>
       </span>
       <h2>المواد ووحداتها</h2>
-      <p>كل مادة ووحداتها (modules) — S1 أولاً ثم L1.</p>
+      <p>ثلاث مواد جديدة — كل مادة ووحداتها (modules).</p>
     </div>
 
     <div class="modules-grid reveal">
-      <!-- Subject 1 — S1 (first) -->
+
+      <!-- 1. Anatomie -->
       <div class="module-subject">
         <div class="module-subject-name">
-          <span class="material-symbols-outlined">medical_services</span>
-          <span>S1 — Médecine</span>
+          <span class="material-symbols-outlined">biotech</span>
+          <span>Anatomie</span>
         </div>
         <div class="module-list">
-          <!-- Modules from DMOCUELS -->
           <div class="module-item">
-            <span class="material-symbols-outlined">biotech</span>
+            <span class="material-symbols-outlined">accessibility_new</span>
             <span class="module-name">Anatomie générale</span>
-          </div>
-          <div class="module-item">
-            <span class="material-symbols-outlined">science</span>
-            <span class="module-name">Biochimie</span>
-          </div>
-          <div class="module-item">
-            <span class="material-symbols-outlined">cell_tower</span>
-            <span class="module-name">Biologie cellulaire</span>
-          </div>
-          <div class="module-item">
-            <span class="material-symbols-outlined">cardiology</span>
-            <span class="module-name">Physiologie</span>
-          </div>
-          <div class="module-item">
-            <span class="material-symbols-outlined">biotech</span>
-            <span class="module-name">Histologie</span>
-          </div>
-          <div class="module-item">
-            <span class="material-symbols-outlined">translate</span>
-            <span class="module-name">Terminologie médicale</span>
           </div>
         </div>
       </div>
+
+      <!-- 2. Histologie -->
+      <div class="module-subject">
+        <div class="module-subject-name">
+          <span class="material-symbols-outlined">microscope</span>
+          <span>Histologie</span>
+        </div>
+        <div class="module-list">
+          <div class="module-item">
+            <span class="material-symbols-outlined">cell_tower</span>
+            <span class="module-name">Histologie générale</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. Biochimie -->
+      <div class="module-subject">
+        <div class="module-subject-name">
+          <span class="material-symbols-outlined">science</span>
+          <span>Biochimie</span>
+        </div>
+        <div class="module-list">
+          <div class="module-item">
+            <span class="material-symbols-outlined">biotech</span>
+            <span class="module-name">Biochimie</span>
+          </div>
+        </div>
+      </div>
+
     </div>
   </div>
 </section>
@@ -1299,6 +1311,9 @@
           <optgroup label="مواد أساسية">
             <option value="S1 — Médecine" data-price="50">S1 — Médecine — 50 MRU</option>
             <option value="L1 — Médecine" data-price="50">L1 — Médecine — 50 MRU</option>
+            <option value="Anatomie" data-price="50">Anatomie — 50 MRU</option>
+            <option value="Histologie" data-price="50">Histologie — 50 MRU</option>
+            <option value="Biochimie" data-price="50">Biochimie — 50 MRU</option>
           </optgroup>
           <optgroup label="باقات">
             <option value="باقة S1 أو L1" data-price="700">باقة S1 أو L1 — 700 MRU</option>
