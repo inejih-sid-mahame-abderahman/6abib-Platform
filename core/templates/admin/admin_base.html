@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8"/>
     <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-    <title>{% block title %}Temhidi Admin{% endblock %}</title>
+    <title>{% block title %}6abibi Admin{% endblock %}</title>
     <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
     <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
@@ -16,35 +16,35 @@
               "colors": {
                 "outline-variant": "#bccac0",
                 "surface-container-high": "#dce9ff",
-                "on-primary-fixed": "#002114",
+                "on-primary-fixed": "#001f2a",
                 "secondary-container": "#dae2fd",
                 "error-container": "#ffdad6",
-                "on-tertiary-fixed-variant": "#005236",
-                "primary-fixed": "#85f8c4",
+                "on-tertiary-fixed-variant": "#003d52",
+                "primary-fixed": "#85e6ff",
                 "secondary": "#565e74",
-                "on-primary-container": "#f5fff7",
-                "on-tertiary-container": "#f5fff6",
-                "tertiary-fixed": "#6ffbbe",
+                "on-primary-container": "#f5fbff",
+                "on-tertiary-container": "#f5fbff",
+                "tertiary-fixed": "#6fd6ff",
                 "surface-variant": "#d3e4fe",
-                "on-primary-fixed-variant": "#005137",
-                "primary": "#006948",
+                "on-primary-fixed-variant": "#003d52",
+                "primary": "#006A85",
                 "outline": "#6d7a72",
-                "on-tertiary-fixed": "#002113",
+                "on-tertiary-fixed": "#001f2a",
                 "on-secondary-container": "#5c647a",
-                "primary-container": "#00855d",
-                "primary-fixed-dim": "#68dba9",
+                "primary-container": "#0085AD",
+                "primary-fixed-dim": "#6fd6ff",
                 "on-primary": "#ffffff",
                 "surface-container-highest": "#d3e4fe",
-                "tertiary-fixed-dim": "#4edea3",
+                "tertiary-fixed-dim": "#4ec8e3",
                 "secondary-fixed": "#dae2fd",
-                "tertiary-container": "#00855b",
+                "tertiary-container": "#0085AD",
                 "surface-container": "#e5eeff",
                 "surface-bright": "#f8f9ff",
                 "inverse-surface": "#213145",
                 "on-surface": "#0b1c30",
-                "tertiary": "#006947",
+                "tertiary": "#006A85",
                 "inverse-on-surface": "#eaf1ff",
-                "inverse-primary": "#68dba9",
+                "inverse-primary": "#6fd6ff",
                 "surface-dim": "#cbdbf5",
                 "on-surface-variant": "#3d4a42",
                 "secondary-fixed-dim": "#bec6e0",
@@ -54,7 +54,7 @@
                 "surface": "#f8f9ff",
                 "background": "#f8f9ff",
                 "error": "#ba1a1a",
-                "surface-tint": "#006c4a",
+                "surface-tint": "#006a85",
                 "on-tertiary": "#ffffff",
                 "on-error-container": "#93000a",
                 "on-secondary-fixed-variant": "#3f465c",
@@ -107,8 +107,8 @@
         body { font-family: 'IBM Plex Sans Arabic', sans-serif; }
         .numeral { font-family: 'IBM Plex Sans', sans-serif; }
         .sidebar-link-active {
-            background-color: #00855d;
-            color: #f5fff7;
+            background-color: #0085AD;
+            color: #f5fbff;
             font-weight: 700;
         }
         .sidebar-link-active .material-symbols-outlined {
@@ -122,7 +122,7 @@
             border-radius: 4px;
         }
         .scrollable-content::-webkit-scrollbar-thumb {
-            background: #006948;
+            background: #006A85;
             border-radius: 4px;
         }
     </style>
@@ -133,11 +133,11 @@
 <!-- SideNavBar -->
 <aside class="fixed right-0 top-0 h-screen w-sidebar-width bg-surface-container-lowest border-l border-outline-variant flex flex-col py-md px-sm gap-xs z-50">
     <div class="mb-lg px-xs flex items-center gap-2">
-        <img src="https://res.cloudinary.com/dobbzalqp/image/upload/v1794746301/btnhrwqkgkwvmdlprr13.jpg"
-             alt="Temhidi Admin"
+        <img src="https://res.cloudinary.com/dobbzalqp/image/upload/v1798213448/srn6qqxcy9zto1biqmny.png"
+             alt="6abibi Admin"
              class="w-10 h-10 rounded-lg object-cover shadow-sm"/>
         <div>
-            <h1 class="font-headline-md text-headline-md font-bold text-primary leading-tight">Temhidi Admin</h1>
+            <h1 class="font-headline-md text-headline-md font-bold text-primary leading-tight">6abibi Admin</h1>
             <p class="font-label-md text-label-md text-on-surface-variant mt-1">لوحة التحكم الإدارية</p>
         </div>
     </div>
@@ -168,10 +168,10 @@
             <span class="font-label-md text-label-md">الإحالات</span>
         </a>
 
-        <!-- Subjects (was Concours) -->
+        <!-- Subjects -->
         <a href="{% url 'admin_concours_list' %}" class="flex items-center gap-xs px-sm py-xs {% if 'concours' in request.resolver_match.url_name %}sidebar-link-active{% else %}text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high{% endif %} transition-colors rounded-xl">
-            <span class="material-symbols-outlined">menu_book</span>
-            <span class="font-label-md text-label-md">المواد</span>
+            <span class="material-symbols-outlined">medical_services</span>
+            <span class="font-label-md text-label-md">المواد الطبية</span>
         </a>
 
         <!-- Payments -->

@@ -1,7 +1,7 @@
 {% extends 'admin/admin_base.html' %}
 {% load static %}
 
-{% block title %}Temhidi Admin - نظرة عامة{% endblock %}
+{% block title %}6abibi Admin - نظرة عامة{% endblock %}
 
 {% block content %}
 <div class="flex flex-col gap-lg">
@@ -55,11 +55,11 @@
             </div>
         </div>
 
-        <!-- Total Subjects (was Competitions) -->
+        <!-- Total Subjects -->
         <div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-md flex flex-col justify-between h-32 hover:border-primary transition-colors">
             <div class="flex justify-between items-start">
-                <span class="font-label-md text-label-md text-on-surface-variant">المواد المتاحة</span>
-                <span class="material-symbols-outlined text-secondary bg-secondary/10 rounded-full p-1">menu_book</span>
+                <span class="font-label-md text-label-md text-on-surface-variant">المواد الطبية المتاحة</span>
+                <span class="material-symbols-outlined text-secondary bg-secondary/10 rounded-full p-1">medical_services</span>
             </div>
             <div class="flex items-baseline gap-2 mt-auto">
                 <span class="font-numeral-xl text-numeral-xl text-on-surface numeral">{{ total_concours|default:0|floatformat:0 }}</span>
@@ -223,7 +223,7 @@
         <!-- Total Paid Resource Sales -->
         <div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-md flex flex-col justify-between h-28 hover:border-primary transition-colors">
             <div class="flex justify-between items-start">
-                <span class="font-label-md text-label-md text-on-surface-variant">مبيعات الموارد المدفوعة</span>
+                <span class="font-label-md text-label-md text-on-surface-variant">مبيعات الموارد الطبية المدفوعة</span>
                 <span class="material-symbols-outlined text-primary bg-primary/10 rounded-full p-1">inventory_2</span>
             </div>
             <div class="flex items-baseline gap-2 mt-auto">
@@ -277,7 +277,7 @@
         <!-- Top 5 Selling Resources -->
         <div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-md flex flex-col">
             <div class="flex justify-between items-center mb-md">
-                <h3 class="font-headline-md text-headline-md text-on-surface">أكثر الموارد المدفوعة مبيعاً</h3>
+                <h3 class="font-headline-md text-headline-md text-on-surface">أكثر الموارد الطبية المدفوعة مبيعاً</h3>
                 <a href="{% url 'admin_paid_resource_list' %}" class="font-label-md text-label-md text-primary hover:underline">عرض الكل</a>
             </div>
             {% if top_paid_resources %}
@@ -432,7 +432,7 @@
         <!-- Top Subjects -->
         <div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-md flex flex-col">
             <div class="flex justify-between items-center mb-md">
-                <h3 class="font-headline-md text-headline-md text-on-surface">أكثر المواد اشتراكاً</h3>
+                <h3 class="font-headline-md text-headline-md text-on-surface">أكثر المواد الطبية اشتراكاً</h3>
                 <a href="{% url 'admin_concours_list' %}" class="font-label-md text-label-md text-primary hover:underline">عرض الكل</a>
             </div>
             {% if top_concours %}
@@ -454,7 +454,7 @@
             </div>
             {% else %}
             <div class="text-center py-8 text-secondary">
-                <span class="material-symbols-outlined text-4xl">menu_book</span>
+                <span class="material-symbols-outlined text-4xl">medical_services</span>
                 <p class="font-body-md text-body-md mt-2">لا توجد مواد</p>
             </div>
             {% endif %}
